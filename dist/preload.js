@@ -1,5 +1,5 @@
-// Suncord a0e5555
-// Version: 1.0.3
+// Suncord a1ba048
+// Version: 1.0.4
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
