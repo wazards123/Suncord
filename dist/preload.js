@@ -1,5 +1,5 @@
-// Sunnycord a477546
-// Version: 1.0.6
+// Sunnycord b5bc06b
+// Version: 1.0.7
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
