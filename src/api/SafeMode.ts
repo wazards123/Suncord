@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,7 +21,7 @@ function begin(): BootState {
     if (IS_REPORTER) return NORMAL_BOOT;
 
     try {
-        return SuncordNative.boot?.begin() ?? NORMAL_BOOT;
+        return SunnycordNative.boot?.begin() ?? NORMAL_BOOT;
     } catch (err) {
         logger.error("Couldn't read the start record", err);
         return NORMAL_BOOT;
@@ -33,7 +33,7 @@ export const bootState = begin();
 /** Plugins, themes and Custom CSS are off for this session, see @shared/bootGuard */
 export const IS_SAFE_MODE = bootState.safeMode;
 
-/** Plugins a person turns on and off themselves: not the ones Suncord needs, nor the APIs that come with others */
+/** Plugins a person turns on and off themselves: not the ones Sunnycord needs, nor the APIs that come with others */
 export const isChoosablePlugin = (name: string) => name in Plugins && !getPluginFlag(name, "required") && !name.endsWith("API");
 
 /** The plugins someone turned on. Read by name, so plugins that are off stay unloaded */
@@ -57,7 +57,7 @@ let onGoodStart: (() => void) | undefined;
 function scheduleConfirm() {
     clearTimeout(healthyTimer);
     healthyTimer = setTimeout(() => {
-        SuncordNative.boot?.confirm(getChosenPlugins()).catch(() => { });
+        SunnycordNative.boot?.confirm(getChosenPlugins()).catch(() => { });
         onGoodStart?.();
         onGoodStart = undefined;
     }, HEALTHY_AFTER);
@@ -89,7 +89,7 @@ export function noteCrash(error: unknown) {
     clearTimeout(healthyTimer);
 
     const suspects = findSuspects(error);
-    if (suspects.length) SuncordNative.boot?.reportCrash(suspects).catch(() => { });
+    if (suspects.length) SunnycordNative.boot?.reportCrash(suspects).catch(() => { });
 }
 
 /** The crash screen was closed and Discord works again */
@@ -99,6 +99,6 @@ export function noteRecovered() {
 }
 
 export async function restartInSafeMode() {
-    await SuncordNative.boot?.requestSafeMode().catch(() => { });
+    await SunnycordNative.boot?.requestSafeMode().catch(() => { });
     relaunch();
 }

@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api/HeaderBar";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t as translateText } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import { ModalCloseButton,ModalContent, ModalHeader, ModalRoot, openModal } from "@utils/modal";
@@ -81,7 +81,7 @@ const PERSISTENT_TYPES = new Set(["ping", "message_delete", "message_edit", "fri
 const NOTIF_TYPES = new Set(["ping", "friend_add", "friend_remove", "friend_request", "friend_request_cancel", "block"]);
 const unreadLogEntries = new Set<LogEntry>();
 
-const LOGS_KEY = "suncord_logs";
+const LOGS_KEY = "sunnycord_logs";
 
 function loadPersistLogs() {
     try {
@@ -520,7 +520,7 @@ function LogsModal({ rootProps }: { rootProps: any; }) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = `suncord_logs_${new Date().toISOString().slice(0, 10)}.txt`;
+            a.download = `sunnycord_logs_${new Date().toISOString().slice(0, 10)}.txt`;
             a.click();
             URL.revokeObjectURL(url);
             showToast({ text: t("Logs saved!"), variant: "success" });
@@ -530,7 +530,7 @@ function LogsModal({ rootProps }: { rootProps: any; }) {
     }, [filtered, t]);
 
     return (
-        <ModalRoot {...rootProps} className={SUNCORD_THEME} size="large">
+        <ModalRoot {...rootProps} className={SUNNYCORD_THEME} size="large">
             <ModalHeader separator={false}>
                 <Forms.FormTitle tag="h4" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8, color: "#ffffff" }}>
                     {translateText("Logs")}{" "}<span className="el-count">{logs.length}</span>
@@ -835,11 +835,11 @@ export default definePlugin({
         } catch { }
         loadPersistLogs();
         window.addEventListener("beforeunload", flushPersist);
-        addHeaderBarButton("suncord-event-logs", () => <LogsButton />, 7);
+        addHeaderBarButton("sunnycord-event-logs", () => <LogsButton />, 7);
         subscribeToEvents();
     },
     stop() {
-        removeHeaderBarButton("suncord-event-logs");
+        removeHeaderBarButton("sunnycord-event-logs");
         unsubs.forEach(fn => fn()); unsubs = [];
         if (flushTimer !== null) { clearTimeout(flushTimer); flushTimer = null; }
         window.removeEventListener("beforeunload", flushPersist);

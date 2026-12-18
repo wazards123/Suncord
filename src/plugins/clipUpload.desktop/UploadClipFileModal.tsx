@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,8 @@ import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import type { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import type { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Checkbox, FluxDispatcher, MessageActions, openModal, PendingReplyStore, showToast, Toasts, useEffect, useState } from "@webpack/common";
 
@@ -106,7 +106,7 @@ function UploadClipFileModal({ modalProps, channelId, clip }: { modalProps: Rend
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={t("Upload Clip File")}
             notice={notice}
@@ -155,6 +155,6 @@ function UploadClipFileModal({ modalProps, channelId, clip }: { modalProps: Rend
                     <BooleanField label={t("Thumbnail")} value={thumbnail} onChange={setThumbnail} disabled={uploading} />
                 </Flex>
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

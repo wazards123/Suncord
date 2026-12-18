@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import { playAudio } from "@api/AudioPlayer";
 import { showNotification } from "@api/Notifications";
 import { getQuestifySettings } from "@plugins/questify/settings/access";
 import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
-import type { Quest } from "@suncord/discord-types";
+import type { Quest } from "@sunnycord/discord-types";
 import { sleep } from "@utils/misc";
 import type { PluginNative } from "@utils/types";
 import { findByCodeLazy } from "@webpack";
@@ -20,7 +20,7 @@ import { QL } from "./logging";
 import { isQuestHidden } from "./questState";
 import { QUEST_PAGE } from "./ui";
 
-const QuestifyNative = SuncordNative?.pluginHelpers?.Questify as PluginNative<typeof import("../native")> | undefined;
+const QuestifyNative = SunnycordNative?.pluginHelpers?.Questify as PluginNative<typeof import("../native")> | undefined;
 
 export function snakeToCamel(obj: any): any {
     if (Array.isArray(obj)) {

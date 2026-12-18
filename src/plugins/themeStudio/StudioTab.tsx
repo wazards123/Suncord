@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -122,7 +122,7 @@ function StudioTab() {
     }
 
     function exportFile() {
-        saveFile(new File([toThemeFile(getThemeCss(design))], "suncord-studio.theme.css", { type: "text/css" }));
+        saveFile(new File([toThemeFile(getThemeCss(design))], "sunnycord-studio.theme.css", { type: "text/css" }));
     }
 
     return (
@@ -235,7 +235,7 @@ function StudioTab() {
 
             <section className={Margins.bottom20}>
                 <HeadingSecondary>{t("Share")}</HeadingSecondary>
-                <Paragraph className={Margins.bottom8}>{t("A short code for this look. Anyone with Suncord can paste it here to get the same one.")}</Paragraph>
+                <Paragraph className={Margins.bottom8}>{t("A short code for this look. Anyone with Sunnycord can paste it here to get the same one.")}</Paragraph>
                 <div className={cl("share")}>
                     <TextInput placeholder="ECS1:..." value={code} onChange={setCode} />
                     <Button size="small" disabled={!code.trim()} onClick={applyCode}>{t("Apply")}</Button>

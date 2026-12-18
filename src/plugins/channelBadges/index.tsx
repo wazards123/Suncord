@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./style.css";
 
-import { Channel } from "@suncord/discord-types";
+import { Channel } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { GuildStore, React, SelectedGuildStore } from "@webpack/common";

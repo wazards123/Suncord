@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { definePluginSettings } from "@api/Settings";
 import { managedStyleRootNode } from "@api/Styles";
 import { openSettingsTabModal } from "@components/settings/tabs/BaseTab";
-import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
+import { filled, pixelIcon, SOFT } from "@components/SunnycordIcons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
 import { createAndAppendStyle } from "@utils/css";
@@ -94,7 +94,7 @@ export default definePlugin({
     enabledByDefault: true,
     settings,
 
-    // For Suncord's welcome screen, which can't import a plugin and does without the looks when this one is off
+    // For Sunnycord's welcome screen, which can't import a plugin and does without the looks when this one is off
     presets: PRESETS,
     LookPreview,
     saveDesign,
@@ -106,7 +106,7 @@ export default definePlugin({
 
     start() {
         SettingsPlugin.customEntries.push({
-            key: "suncord_theme_studio",
+            key: "sunnycord_theme_studio",
             title: "Theme Studio",
             Component: require("./StudioTab").default,
             Icon: ThemeStudioTabIcon
@@ -118,7 +118,7 @@ export default definePlugin({
     },
 
     stop() {
-        removeFromArray(SettingsPlugin.customEntries, entry => entry.key === "suncord_theme_studio");
+        removeFromArray(SettingsPlugin.customEntries, entry => entry.key === "sunnycord_theme_studio");
         style?.remove();
         style = undefined;
     }

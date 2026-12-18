@@ -1,17 +1,17 @@
-# Builds SuncordInstaller.exe from dist/ and runs its self-test. The exe and a zip of it go to dist\Installer, and a copy
+# Builds SunnycordInstaller.exe from dist/ and runs its self-test. The exe and a zip of it go to dist\Installer, and a copy
 # of the exe next to this repo. Releases ship them from GitHub (scripts/githubRelease.mjs), never from the site
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $cscPath = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$outExe = Join-Path $repoRoot "SuncordInstaller.exe"
+$outExe = Join-Path $repoRoot "SunnycordInstaller.exe"
 # The installer copy sits next to this repo
 $workDir = Split-Path -Parent $repoRoot
-$desktopExe = Join-Path $workDir "SuncordInstaller.exe"
+$desktopExe = Join-Path $workDir "SunnycordInstaller.exe"
 $distInstallerDir = Join-Path $repoRoot "dist\Installer"
 
 try {
-    Get-Process -Name "SuncordInstaller" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-Process -Name "SunnycordInstaller" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 200
 } catch { }
 
@@ -78,7 +78,7 @@ $cscArgs = @(
 )
 $cscArgs += $csFiles
 
-Write-Host "[3/5] Compiling SuncordInstaller.exe..." -ForegroundColor Cyan
+Write-Host "[3/5] Compiling SunnycordInstaller.exe..." -ForegroundColor Cyan
 & $cscPath $cscArgs
 
 if ($LASTEXITCODE -ne 0) {
@@ -90,7 +90,7 @@ Write-Host "  -> Compiled successfully: $outExe" -ForegroundColor Green
 Write-Host "[4/5] Running Automated Installer Self-Tests (--self-test)..." -ForegroundColor Cyan
 $testReport = Join-Path $repoRoot "installer-selftest.log"
 if (Test-Path $testReport) { Remove-Item $testReport -Force }
-$env:SUNCORD_TEST_REPORT = $testReport
+$env:SUNNYCORD_TEST_REPORT = $testReport
 $proc = Start-Process -FilePath $outExe -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow
 if (Test-Path $testReport) {
     Get-Content $testReport | ForEach-Object { Write-Host "  $_" -ForegroundColor Gray }
@@ -106,13 +106,13 @@ Write-Host "[5/5] Publishing artifacts..." -ForegroundColor Cyan
 if (!(Test-Path $distInstallerDir)) {
     New-Item -ItemType Directory -Path $distInstallerDir -Force | Out-Null
 }
-Copy-Item -Path $outExe -Destination (Join-Path $distInstallerDir "SuncordInstaller.exe") -Force
+Copy-Item -Path $outExe -Destination (Join-Path $distInstallerDir "SunnycordInstaller.exe") -Force
 Copy-Item -Path $outExe -Destination $desktopExe -Force
 # For browsers that block a downloaded .exe: the same installer in a zip
-$zipPath = Join-Path $distInstallerDir "SuncordInstaller.zip"
+$zipPath = Join-Path $distInstallerDir "SunnycordInstaller.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Compress-Archive -Path $outExe -DestinationPath $zipPath -Force
 
 # What people can check their download against
-Write-Host ("SHA-256 of SuncordInstaller.exe: " + (Get-FileHash -Algorithm SHA256 -LiteralPath $outExe).Hash.ToLowerInvariant()) -ForegroundColor Gray
+Write-Host ("SHA-256 of SunnycordInstaller.exe: " + (Get-FileHash -Algorithm SHA256 -LiteralPath $outExe).Hash.ToLowerInvariant()) -ForegroundColor Gray
 Write-Host "Build & Test complete!" -ForegroundColor Green

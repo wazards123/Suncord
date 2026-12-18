@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@ import { Devs, DevsById } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
-import { isPluginDev,isSuncordDeveloper, SuncordDeveloperIds } from "@utils/misc";
+import { isPluginDev,isSunnycordDeveloper, SunnycordDeveloperIds } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, UserStore } from "@webpack/common";
 
@@ -59,7 +59,7 @@ function viewPlugins(userId: string) {
     openContributorModal(user);
 }
 
-function suncordBadge(id: string, icon: string, title: string, flavor: string, text: () => string, shouldShow: (userId: string) => boolean): ProfileBadge {
+function sunnycordBadge(id: string, icon: string, title: string, flavor: string, text: () => string, shouldShow: (userId: string) => boolean): ProfileBadge {
     return {
         id,
         position: BadgePosition.START,
@@ -73,42 +73,42 @@ function suncordBadge(id: string, icon: string, title: string, flavor: string, t
             iconSrc: icon,
             details: ({ userId }) => ({
                 flavor: t(flavor),
-                era: "Suncord",
-                label: t("Suncord Badge"),
+                era: "Sunnycord",
+                label: t("Sunnycord Badge"),
                 text: text(),
-                notice: t("Only people who use Suncord can see this badge."),
+                notice: t("Only people who use Sunnycord can see this badge."),
                 action: { text: t("View their plugins"), onClick: () => viewPlugins(userId) }
             })
         }]
     };
 }
 
-// Suncord developer and contributor badges. Only a handful of people have either, so both rank above Discord's
+// Sunnycord developer and contributor badges. Only a handful of people have either, so both rank above Discord's
 // rarest
-const DeveloperBadge = suncordBadge("suncord_developer", DEVELOPER_ICON, "Suncord Developer", "Makes Suncord",
-    () => t("Given to the people who make Suncord. {count} people have it.", { count: SuncordDeveloperIds.length }), isSuncordDeveloper);
-const ContributorBadge = suncordBadge("suncord_contributor", CONTRIBUTOR_ICON, "Suncord Contributor", "Helped build Suncord",
-    () => t("Given to the people who helped build Suncord. {count} people have it.", { count: Object.keys(DevsById).length }), isPluginDev);
+const DeveloperBadge = sunnycordBadge("sunnycord_developer", DEVELOPER_ICON, "Sunnycord Developer", "Makes Sunnycord",
+    () => t("Given to the people who make Sunnycord. {count} people have it.", { count: SunnycordDeveloperIds.length }), isSunnycordDeveloper);
+const ContributorBadge = sunnycordBadge("sunnycord_contributor", CONTRIBUTOR_ICON, "Sunnycord Contributor", "Helped build Sunnycord",
+    () => t("Given to the people who helped build Sunnycord. {count} people have it.", { count: Object.keys(DevsById).length }), isPluginDev);
 
-// Badges people who support Suncord picked for themselves, from the list the team approves (see ./supporterBadges)
+// Badges people who support Sunnycord picked for themselves, from the list the team approves (see ./supporterBadges)
 const SupporterBadge: ProfileBadge = {
-    id: "suncord_supporter",
+    id: "sunnycord_supporter",
     position: BadgePosition.START,
     shouldShow: ({ userId }) => supporterBadgesOf(userId).length > 0,
     getBadges: ({ userId }) => supporterBadgesOf(userId).map((supporter, index) => {
         const badge: ProfileBadge = {
-            id: `suncord_supporter_${index}`,
+            id: `sunnycord_supporter_${index}`,
             description: supporter.name,
             title: supporter.name,
-            body: t("Suncord Supporter"),
+            body: t("Sunnycord Supporter"),
             rarity: BadgeRarity.EPIC,
             iconSrc: supporter.icon,
             details: {
-                flavor: t("Supports Suncord"),
-                era: "Suncord",
-                label: t("Suncord Badge"),
-                text: t("Given to the people who support Suncord on Ko-fi. Each one picks their own badge."),
-                notice: t("Only people who use Suncord can see this badge.")
+                flavor: t("Supports Sunnycord"),
+                era: "Sunnycord",
+                label: t("Sunnycord Badge"),
+                text: t("Given to the people who support Sunnycord on Ko-fi. Each one picks their own badge."),
+                notice: t("Only people who use Sunnycord can see this badge.")
             }
         };
         badge.onContextMenu = (event, user) => ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={{ ...badge, ...user }} />);
@@ -130,7 +130,7 @@ export default definePlugin({
                     replace: "...$1.props,$&"
                 },
                 // A profile shows six badges and "+N" opens Discord's page, which only lists the badges Discord's
-                // servers know: the rest, Suncord's among them, were nowhere to be seen
+                // servers know: the rest, Sunnycord's among them, were nowhere to be seen
                 {
                     match: /(\i)>0&&\(\i\?.{0,400}?onClick:function\(\)\{(?=(?:\i\(\);)?let \i=null!=(\i))/,
                     replace: "$&if($self.openAllBadges($2,$1))return;"
@@ -231,7 +231,7 @@ export default definePlugin({
             return copy;
         });
 
-        // Suncord's badges always lead, the developer one first
+        // Sunnycord's badges always lead, the developer one first
         const ours = [DeveloperBadge.id, ContributorBadge.id].map(id => badges.find(badge => badge?.id === id)).filter(Boolean);
         if (ours.length) badges = [...ours, ...badges.filter(badge => !ours.includes(badge))];
 
@@ -244,7 +244,7 @@ export default definePlugin({
         return <Component {...badge} />;
     }, { noop: true }),
 
-    /** Opens Suncord's badge window, which lists every badge of the profile, on the first one the row left out */
+    /** Opens Sunnycord's badge window, which lists every badge of the profile, on the first one the row left out */
     openAllBadges(userId: string | undefined, hiddenCount: number) {
         try {
             const badges = getProfileBadges(userId);
@@ -265,8 +265,8 @@ export default definePlugin({
         const { onClick, onContextMenu } = badge;
 
         if (onClick) handlers.onClick = e => onClick(e, badge);
-        // A badge Suncord added opens its details, like Discord's own badges open their page
-        else if ((badge as AddedBadge).isSuncordBadge && badge.iconSrc && !badge.link) handlers.onClick = e => {
+        // A badge Sunnycord added opens its details, like Discord's own badges open their page
+        else if ((badge as AddedBadge).isSunnycordBadge && badge.iconSrc && !badge.link) handlers.onClick = e => {
             e.preventDefault();
             openBadgeDetails(badge as AddedBadge);
         };
@@ -281,7 +281,7 @@ export default definePlugin({
 
         const list = Array.isArray(userBadges) ? userBadges : ((userBadges as any)?.badges || []);
         return list.map((badge: any, idx: number) => ({
-            id: badge.id ?? `suncord_donor_badge_${idx}`,
+            id: badge.id ?? `sunnycord_donor_badge_${idx}`,
             iconSrc: badge.badge || badge.icon || badge.iconSrc,
             description: badge.tooltip || badge.description || "Custom Badge",
             discordBadge: badge.discordBadge,

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import ErrorBoundary from "@components/ErrorBoundary";
 import ShowHiddenChannelsPlugin from "@plugins/showHiddenChannels";
-import { Channel } from "@suncord/discord-types";
+import { Channel } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

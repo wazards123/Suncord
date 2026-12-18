@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,8 +12,8 @@ import { definePluginSettings } from "@api/Settings";
 import { AttachmentIcon, GifIcon, ImageIcon, Microphone, StickerIcon, VideoIcon } from "@components/Icons";
 import betterActivities from "@plugins/betterActivities";
 import showMeYourName from "@plugins/showMeYourName";
-import { Activity, ApplicationStream, Channel, Message, OnlineStatus, User } from "@suncord/discord-types";
-import { MessageFlags } from "@suncord/discord-types/enums";
+import { Activity, ApplicationStream, Channel, Message, OnlineStatus, User } from "@sunnycord/discord-types";
+import { MessageFlags } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t as translateText } from "@utils/i18n";

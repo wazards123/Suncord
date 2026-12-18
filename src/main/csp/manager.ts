@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -39,11 +39,11 @@ function getMessage(url: string, directives: string[], callerName: string) {
 
     // The caller picks this name, so it must not be able to pose as Discord or as the system
     const caller = String(callerName ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
-    const message = `The Suncord plugin or feature "${caller || "Unknown"}" wants to allow connections to ${domain}`;
+    const message = `The Sunnycord plugin or feature "${caller || "Unknown"}" wants to allow connections to ${domain}`;
 
     let detail =
         `Unless you recognise and fully trust ${domain}, you should cancel this request!\n\n` +
-        `You will have to fully close and restart ${IS_DISCORD_DESKTOP ? "Discord" : "Suncord Desktop"} for the changes to take effect.`;
+        `You will have to fully close and restart ${IS_DISCORD_DESKTOP ? "Discord" : "Sunnycord Desktop"} for the changes to take effect.`;
 
     if (directives.length === 1 && directives[0] === "connect-src") {
         return { message, detail };
@@ -85,7 +85,7 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string, directives: string
     const { checkboxChecked, response } = await dialog.showMessageBox({
         ...getMessage(url, directives, callerName),
         type: callerName ? "info" : "warning",
-        title: "Suncord Host Permissions",
+        title: "Sunnycord Host Permissions",
         buttons: ["Cancel", "Allow"],
         defaultId: 0,
         cancelId: 0,

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ import { recordUse, topFrecent } from "@plugins/commandPalette/state/frecency";
 import { getHotkey, setHotkey } from "@plugins/commandPalette/state/hotkeys";
 import { getPins, isPinned, togglePin } from "@plugins/commandPalette/state/pins";
 import { IS_MAC } from "@utils/constants";
-import { classNameFactory, SUNCORD_THEME } from "@utils/css";
+import { classNameFactory, SUNNYCORD_THEME } from "@utils/css";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -484,7 +484,7 @@ export function Palette({ onClose, initialPage }: PaletteProps) {
 
     const footerHint = recordingFor
         ? "Press a key combo, Backspace to clear, Esc to cancel"
-        : currentPage?.title ?? "Suncord";
+        : currentPage?.title ?? "Sunnycord";
 
     return (
         <div
@@ -503,7 +503,7 @@ export function Palette({ onClose, initialPage }: PaletteProps) {
                 className={classes(cl("root", {
                     "root-compact": !expanded,
                     "root-form": pageType === "form"
-                }), SUNCORD_THEME)}
+                }), SUNNYCORD_THEME)}
                 onMouseDown={e => e.stopPropagation()}
                 onClick={e => e.stopPropagation()}
             >

@@ -7,14 +7,14 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using SuncordInstaller.Core;
-using SuncordInstaller.Localization;
+using SunnycordInstaller.Core;
+using SunnycordInstaller.Localization;
 using Path = System.Windows.Shapes.Path;
 
-namespace SuncordInstaller.UI
+namespace SunnycordInstaller.UI
 {
     /// <summary>
-    /// Suncord Desktop's setup: the same exe as the installer, started as SuncordDesktopSetup.exe (or with --desktop).
+    /// Sunnycord Desktop's setup: the same exe as the installer, started as SunnycordDesktopSetup.exe (or with --desktop).
     /// One screen at a time, in the installer's colors: install or update, the work, done or what went wrong, and removal
     /// when Settings > Apps starts it with --uninstall-desktop
     /// </summary>
@@ -40,7 +40,7 @@ namespace SuncordInstaller.UI
             string language = new Prefs(paths).Language;
             Loc.Initialize(string.IsNullOrEmpty(language) ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName : language);
 
-            Title = "Suncord Desktop";
+            Title = "Sunnycord Desktop";
             Width = WinW;
             Height = WinH;
             ResizeMode = ResizeMode.CanMinimize;
@@ -68,7 +68,7 @@ namespace SuncordInstaller.UI
                 RenderOptions.SetBitmapScalingMode(mark, BitmapScalingMode.HighQuality);
                 left.Children.Add(mark);
             }
-            left.Children.Add(new TextBlock { Text = "Suncord", FontFamily = Ink.Display, FontSize = 17, FontWeight = FontWeights.SemiBold, Foreground = Ink.Frozen(Ink.Paper), VerticalAlignment = VerticalAlignment.Center });
+            left.Children.Add(new TextBlock { Text = "Sunnycord", FontFamily = Ink.Display, FontSize = 17, FontWeight = FontWeights.SemiBold, Foreground = Ink.Frozen(Ink.Paper), VerticalAlignment = VerticalAlignment.Center });
             header.Children.Add(left);
             header.Children.Add(MakeCloseButton());
             root.Children.Add(header);
@@ -96,7 +96,7 @@ namespace SuncordInstaller.UI
         void ShowWelcome()
         {
             var panel = Screen();
-            panel.Children.Add(Heading("Suncord Desktop", Ink.Paper));
+            panel.Children.Add(Heading("Sunnycord Desktop", Ink.Paper));
             panel.Children.Add(Paragraph(Loc.T("desktop.tagline"), Ink.Mist, 14, 10));
             panel.Children.Add(Paragraph(Loc.T("desktop.note"), Ink.Dim, 12.5, 8));
             panel.Children.Add(Paragraph(Loc.T("privacy.note"), Ink.Dim, 11.5, 8));

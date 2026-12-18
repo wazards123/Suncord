@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,7 +21,7 @@ const ConflictPairs: ReadonlyArray<readonly [string, string]> = [
     ["CleanerChannelGroups", "ShowHiddenChannels"],
     ["ContentWarning", "PinIcon"],
     ["CustomUserColors", "IrcColors"],
-    ["F8Break", "HideSuncord"],
+    ["F8Break", "HideSunnycord"],
     ["ChannelTabs", "RecentChannelSwitcher"],
     ["RoleColorEverywhere", "VoiceFakeDetector"],
 ];

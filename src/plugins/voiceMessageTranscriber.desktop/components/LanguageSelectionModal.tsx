@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { LANGUAGES } from "@plugins/voiceMessageTranscriber.desktop/utils/languages";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { openModal, SearchableSelect, useState } from "@webpack/common";
 
@@ -47,7 +47,7 @@ export function LanguageSelectionModal(props: { modalProps: RenderModalProps, sr
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="md"
             title={t("Transcription Options")}
@@ -86,6 +86,6 @@ export function LanguageSelectionModal(props: { modalProps: RenderModalProps, sr
                     />
                 </div>
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

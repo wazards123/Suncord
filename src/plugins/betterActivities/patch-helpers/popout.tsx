@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import { CarouselControls } from "@plugins/betterActivities/components/CarouselC
 import { settings } from "@plugins/betterActivities/settings";
 import { AllActivitiesProps } from "@plugins/betterActivities/types";
 import { ActivityView, getActivityApplication } from "@plugins/betterActivities/utils";
-import { Activity } from "@suncord/discord-types";
+import { Activity } from "@sunnycord/discord-types";
 import { PresenceStore, React, useEffect, useMemo, UserStore, useState, useStateFromStores } from "@webpack/common";
 import { JSX } from "react";
 

@@ -1,17 +1,17 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { settings } from "@plugins/richPresence/settings";
-import { Activity } from "@suncord/discord-types";
-import { ActivityFlags, ActivityType } from "@suncord/discord-types/enums";
+import { Activity } from "@sunnycord/discord-types";
+import { ActivityFlags, ActivityType } from "@sunnycord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { PluginNative } from "@utils/types";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 
-const Native = SuncordNative.pluginHelpers.RichPresence as PluginNative<typeof import("../native")>;
+const Native = SunnycordNative.pluginHelpers.RichPresence as PluginNative<typeof import("../native")>;
 const logger = new Logger("RichPresence:GensokyoRadio");
 
 const APPLICATION_ID = "1253772057926303804";

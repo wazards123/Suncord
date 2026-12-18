@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-export const BACKUP_FORMAT = "suncord-server-backup";
+export const BACKUP_FORMAT = "sunnycord-server-backup";
 /** What backups made before the rename say */
 export const OLD_BACKUP_FORMAT = "equicord-server-backup";
 export const BACKUP_VERSION = 1;

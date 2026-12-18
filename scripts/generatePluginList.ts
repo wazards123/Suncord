@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2023 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ interface PluginData {
     hasCommands: boolean;
     required: boolean;
     enabledByDefault: boolean;
-    target: "discordDesktop" | "suncordDesktop" | "desktop" | "web" | "dev";
+    target: "discordDesktop" | "sunnycordDesktop" | "desktop" | "web" | "dev";
     filePath: string;
 }
 
@@ -181,7 +181,7 @@ async function parseFile(fileName: string) {
 
         const target = getPluginTarget(fileName);
         if (target) {
-            if (!["web", "discordDesktop", "suncordDesktop", "desktop", "dev"].includes(target)) throw fail(`invalid target ${target}`);
+            if (!["web", "discordDesktop", "sunnycordDesktop", "desktop", "dev"].includes(target)) throw fail(`invalid target ${target}`);
             data.target = target as any;
         }
 

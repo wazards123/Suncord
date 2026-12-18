@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Auth } from "@plugins/reviewDB/auth";
 import { ReviewDBUser } from "@plugins/reviewDB/entities";
 import { fetchBlocks, unblockUser } from "@plugins/reviewDB/reviewDbApi";
@@ -86,13 +86,13 @@ function BlockedUsersList() {
 
 export function openBlockModal() {
     openModal(modalProps => (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={t("Blocked Users")}
         >
             <div className={cl("block-modal")}>
                 {Auth.token ? <BlockedUsersList /> : <Forms.FormText>{t("You are not logged into ReviewDB!")}</Forms.FormText>}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     ));
 }

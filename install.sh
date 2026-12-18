@@ -1,21 +1,21 @@
 #!/bin/sh
-# Suncord installer for macOS and Linux.
+# Sunnycord installer for macOS and Linux.
 #
-#   sh -c "$(curl -fsSL https://raw.githubusercontent.com/wazards123/Suncord/main/install.sh)"
+#   sh -c "$(curl -fsSL https://raw.githubusercontent.com/wazards123/Sunnycord/main/install.sh)"
 #
 # Options (all optional; without them you get a menu):
 #   --install | --repair | --uninstall   choose the action
 #   --all                                 use every Discord install found, no prompt
-#   --local DIR                           install the Suncord files in DIR instead of downloading them
+#   --local DIR                           install the Sunnycord files in DIR instead of downloading them
 #   --allow-unsigned                      without openssl the release signature can't be checked; this trusts the checksums alone
 #
-# Suncord's files go to ~/Library/Application Support/Suncord/dist (macOS) or ~/.config/Suncord/dist (Linux).
+# Sunnycord's files go to ~/Library/Application Support/Suncord/dist (macOS) or ~/.config/Suncord/dist (Linux).
 # Each Discord install gets a small loader in its resources folder; Discord's own app.asar is kept as _app.asar.
 
 set -eu
 
-VERSION_URL="${SUNCORD_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Suncord/main/version.json}"
-SITE_VERSION_URL="${SUNCORD_SITE_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Suncord/main/version.json}"
+VERSION_URL="${SUNNYCORD_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Sunnycord/main/version.json}"
+SITE_VERSION_URL="${SUNNYCORD_SITE_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Sunnycord/main/version.json}"
 FILES="patcher.js preload.js renderer.js renderer.css"
 # Discord's real app.asar is several MB; anything smaller is another mod's loader stub
 ORIGINAL_ASAR_MIN_SIZE=100000
@@ -23,7 +23,7 @@ ORIGINAL_ASAR_MIN_SIZE=100000
 ACTION=""
 PICK=""
 LOCAL_DIR=""
-ALLOW_UNSIGNED="${SUNCORD_ALLOW_UNSIGNED:-}"
+ALLOW_UNSIGNED="${SUNNYCORD_ALLOW_UNSIGNED:-}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --install) ACTION=install ;;
@@ -52,11 +52,11 @@ ask() {
 
 OS=$(uname -s)
 case "$OS" in
-    Darwin) SUNCORD_DIR="$HOME/Library/Application Support/Suncord" ;;
-    Linux) SUNCORD_DIR="$HOME/.config/Suncord" ;;
-    *) fail "Suncord's installer supports macOS and Linux. On Windows, use SuncordInstaller.exe from https://github.com/wazards123/Suncord/releases/latest" ;;
+    Darwin) SUNNYCORD_DIR="$HOME/Library/Application Support/Suncord" ;;
+    Linux) SUNNYCORD_DIR="$HOME/.config/Suncord" ;;
+    *) fail "Sunnycord's installer supports macOS and Linux. On Windows, use SunnycordInstaller.exe from https://github.com/wazards123/Sunnycord/releases/latest" ;;
 esac
-DIST_DIR="$SUNCORD_DIR/dist"
+DIST_DIR="$SUNNYCORD_DIR/dist"
 
 if [ "$(id -u)" -eq 0 ]; then
     fail "Run this as your normal user, not root. It asks for your password only if a Discord install needs it."
@@ -65,7 +65,7 @@ if [ "$OS" = Linux ] && grep -qs CHROMEOS_RELEASE_NAME /etc/lsb-release; then
     fail "ChromeOS is not supported."
 fi
 
-TMP=$(mktemp -d 2>/dev/null || mktemp -d -t suncord)
+TMP=$(mktemp -d 2>/dev/null || mktemp -d -t sunnycord)
 trap 'rm -rf "$TMP"' EXIT
 trap 'exit 130' INT TERM
 
@@ -116,10 +116,10 @@ fi
 # ---- Choosing what to do --------------------------------------------------------------------------
 
 if [ -z "$ACTION" ]; then
-    say "Suncord installer"
-    say "  1) Install Suncord"
-    say "  2) Repair Suncord"
-    say "  3) Uninstall Suncord"
+    say "Sunnycord installer"
+    say "  1) Install Sunnycord"
+    say "  2) Repair Sunnycord"
+    say "  3) Uninstall Sunnycord"
     say "  4) Quit"
     ask "Choice [1]: "
     case "$REPLY" in
@@ -149,7 +149,7 @@ if [ "$PICK" != all ] && ! sed -n "${PICK}p" "$CLIENTS" | grep -q .; then
     fail "There is no Discord install number $PICK"
 fi
 
-# ---- Getting Suncord's files ----------------------------------------------------------------------
+# ---- Getting Sunnycord's files ----------------------------------------------------------------------
 
 download() {
     # A release only ever comes over https, redirects included
@@ -162,7 +162,7 @@ download() {
     elif command -v wget >/dev/null 2>&1; then
         wget -q "$1" -O "$2"
     else
-        fail "curl or wget is needed to download Suncord"
+        fail "curl or wget is needed to download Sunnycord"
     fi
 }
 
@@ -239,7 +239,7 @@ EOF
 }
 
 fetch_files() {
-    say "Downloading Suncord..."
+    say "Downloading Sunnycord..."
     if download "$VERSION_URL?t=$(date +%s)" "$TMP/version.json" && has_checksums "$TMP/version.json"; then
         verify_manifest "$TMP/version.json"
         for f in $FILES; do
@@ -253,7 +253,7 @@ fetch_files() {
         verify_manifest "$TMP/version.json"
         bundle=$(sed -n 's/.*"bundle"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TMP/version.json" | head -n 1)
         [ -n "$bundle" ] || fail "The current release has no download for macOS and Linux. Try again later."
-        download "$bundle" "$TMP/bundle.tar.gz" || fail "Could not download Suncord"
+        download "$bundle" "$TMP/bundle.tar.gz" || fail "Could not download Sunnycord"
         mkdir -p "$TMP/bundle"
         # The archive isn't checked yet, so only the four files are taken out of it, by name and as this user's
         # shellcheck disable=SC2086
@@ -286,23 +286,23 @@ install_files() {
     for f in $FILES; do
         mv -f "$DIST_DIR/$f.new" "$DIST_DIR/$f"
     done
-    say "Suncord files are in $DIST_DIR"
+    say "Sunnycord files are in $DIST_DIR"
 }
 
 # ---- Patching Discord -----------------------------------------------------------------------------
 
-# Same loader the Windows installer writes; it falls back to plain Discord if Suncord can't load
+# Same loader the Windows installer writes; it falls back to plain Discord if Sunnycord can't load
 mkdir -p "$TMP/loader"
 printf '%s\n' '{' '  "name": "discord",' '  "main": "index.js"' '}' > "$TMP/loader/package.json"
 cat > "$TMP/loader/index.js" <<'EOF'
-// Suncord Loader
+// Sunnycord Loader
 const { join } = require('path');
 const appData = process.env.APPDATA || (process.platform === 'darwin' ? join(process.env.HOME, 'Library/Application Support') : join(process.env.HOME, '.config'));
 const patcherPath = join(appData, 'Suncord', 'dist', 'patcher.js');
 try {
     require(patcherPath);
 } catch (e) {
-    console.error('[Suncord] Failed to load patcher.js, falling back to vanilla _app.asar:', e);
+    console.error('[Sunnycord] Failed to load patcher.js, falling back to vanilla _app.asar:', e);
     require(join(__dirname, '..', '_app.asar'));
 }
 EOF
@@ -331,7 +331,7 @@ set -e
 umask 022
 res="$1"; loader="$2"; min="$3"
 asar="$res/app.asar"; backup="$res/_app.asar"; app="$res/app"
-new="$res/app.suncord-new"; prev="$res/app.suncord-prev"
+new="$res/app.sunnycord-new"; prev="$res/app.sunnycord-prev"
 size() { if [ -f "$1" ]; then wc -c < "$1" | tr -d " "; else echo 0; fi; }
 real=0
 [ "$(size "$asar")" -ge "$min" ] && real=1
@@ -366,7 +366,7 @@ umask 022
 res="$1"; min="$2"
 asar="$res/app.asar"; backup="$res/_app.asar"; app="$res/app"
 size() { if [ -f "$1" ]; then wc -c < "$1" | tr -d " "; else echo 0; fi; }
-if [ -f "$app/index.js" ] && ! grep -q Suncord "$app/index.js"; then
+if [ -f "$app/index.js" ] && ! grep -q Sunnycord "$app/index.js"; then
     exit 4
 fi
 if [ -f "$backup" ]; then
@@ -413,19 +413,19 @@ flatpak_access() {
         *) return 0 ;;
     esac
     command -v flatpak >/dev/null 2>&1 || return 0
-    # Read access to load Suncord, write access so Suncord can update itself
-    if flatpak override --user --filesystem="$SUNCORD_DIR" "$id"; then
-        say "  Gave the Flatpak access to $SUNCORD_DIR"
+    # Read access to load Sunnycord, write access so Sunnycord can update itself
+    if flatpak override --user --filesystem="$SUNNYCORD_DIR" "$id"; then
+        say "  Gave the Flatpak access to $SUNNYCORD_DIR"
     else
-        say "  Couldn't give the Flatpak access. Run: flatpak override --user --filesystem=$SUNCORD_DIR $id"
+        say "  Couldn't give the Flatpak access. Run: flatpak override --user --filesystem=$SUNNYCORD_DIR $id"
     fi
 }
 
 # On macOS a folder can look writable and still be blocked by App Management, so try a real write first
 can_modify() {
     [ "$OS" = Darwin ] || return 0
-    if as_owner "$1" touch "$1/.suncord-write-test" 2>/dev/null; then
-        as_owner "$1" rm -f "$1/.suncord-write-test"
+    if as_owner "$1" touch "$1/.sunnycord-write-test" 2>/dev/null; then
+        as_owner "$1" rm -f "$1/.sunnycord-write-test"
         return 0
     fi
     explain_mac_permission
@@ -476,16 +476,16 @@ say ""
 if [ "$ACTION" = uninstall ]; then
     still_used=0
     while IFS='|' read -r label res; do
-        grep -qs Suncord "$res/app/index.js" && still_used=1
+        grep -qs Sunnycord "$res/app/index.js" && still_used=1
     done < "$CLIENTS"
     if [ "$still_used" = 0 ]; then
         rm -rf "$DIST_DIR"
-        say "Suncord is uninstalled. Your Suncord settings are still in $SUNCORD_DIR in case you come back."
+        say "Sunnycord is uninstalled. Your Sunnycord settings are still in $SUNNYCORD_DIR in case you come back."
     else
-        say "Removed Suncord from the selected Discord. Other Discord installs still use it, so its files stay in $DIST_DIR"
+        say "Removed Sunnycord from the selected Discord. Other Discord installs still use it, so its files stay in $DIST_DIR"
     fi
 elif [ "$failed" = 0 ]; then
-    say "Done! Open Discord and Suncord loads with it."
+    say "Done! Open Discord and Sunnycord loads with it."
     [ "$OS" = Darwin ] && say "When Discord updates itself on macOS, run this installer again and choose Repair."
 fi
 exit "$failed"

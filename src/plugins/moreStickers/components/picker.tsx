@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { PickerContent, PickerContentHeader, PickerContentRow, PickerContentRowGrid, PickerHeaderProps, SidebarProps, Sticker, StickerCategoryType, StickerPack } from "@plugins/moreStickers/types";
 import { sendSticker } from "@plugins/moreStickers/upload";
 import { clPicker, FFmpegStateContext } from "@plugins/moreStickers/utils";
@@ -72,9 +72,9 @@ export const PickerSidebar = ({ packMetas, onPackSelect }: SidebarProps) => {
                     onClick={() => {
                         openModal(modalProps => {
                             return (
-                                <SuncordModal size="lg" title={t("Stickers+")} {...modalProps}>
+                                <SunnycordModal size="lg" title={t("Stickers+")} {...modalProps}>
                                     <Packs />
-                                </SuncordModal>
+                                </SunnycordModal>
                             );
                         });
                     }}

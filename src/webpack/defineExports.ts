@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
- * Suncord's stand-in for Webpack's defineExports (wreq.d), which Discord's modules call to fill in their exports. It does
+ * Sunnycord's stand-in for Webpack's defineExports (wreq.d), which Discord's modules call to fill in their exports. It does
  * what Webpack's does, except that every export stays configurable, so a specific one can later be left out of Webpack
  * searches by making it non-enumerable.
  *

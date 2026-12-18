@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -29,7 +29,7 @@ export function CspErrorCard() {
     const allowUrl = async (url: string) => {
         const { origin: baseUrl, host } = new URL(url);
 
-        const result = await SuncordNative.csp.requestAddOverride(baseUrl, ["connect-src", "img-src", "style-src", "font-src"], "Suncord Themes");
+        const result = await SunnycordNative.csp.requestAddOverride(baseUrl, ["connect-src", "img-src", "style-src", "font-src"], "Sunnycord Themes");
         if (result !== "ok") return;
 
         CspBlockedUrls.forEach(url => {
@@ -61,7 +61,7 @@ export function CspErrorCard() {
             <Forms.FormText>{t("Some images, styles, or fonts were blocked because they come from disallowed domains.")}</Forms.FormText>
             <Forms.FormText>{t("It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.")}</Forms.FormText>
             <Forms.FormText>
-                {t("After allowing a domain, you have to fully close (from tray / task manager) and restart {app} to apply the change.", { app: IS_DISCORD_DESKTOP ? "Discord" : "Suncord Desktop" })}
+                {t("After allowing a domain, you have to fully close (from tray / task manager) and restart {app} to apply the change.", { app: IS_DISCORD_DESKTOP ? "Discord" : "Sunnycord Desktop" })}
             </Forms.FormText>
 
             <Forms.FormTitle tag="h5" className={classes(Margins.top16, Margins.bottom8)}>{t("Blocked URLs")}</Forms.FormTitle>

@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
-import type { Guild } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import type { Guild } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { openModal } from "@utils/modal";
@@ -190,7 +190,7 @@ function MemberCountModal({ guildId, name, ...props }: { guildId: string; name: 
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Member count for {name}", { name })}
@@ -210,7 +210,7 @@ function MemberCountModal({ guildId, name, ...props }: { guildId: string; name: 
                     <TextInput value={online} onChange={setOnline} placeholder="48000" inputMode="numeric" />
                 </label>
             </form>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

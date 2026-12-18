@@ -2,11 +2,11 @@
 
 ## Context
 
-Suncord ships about 500 plugins, and users can turn any of them off. When core code imports a plugin, that plugin stops being optional. The header bar depended on `HideSuncord` this way, and the themes tab on `ClientTheme`.
+Sunnycord ships about 500 plugins, and users can turn any of them off. When core code imports a plugin, that plugin stops being optional. The header bar depended on `HideSunnycord` this way, and the themes tab on `ClientTheme`.
 
 ## Decision
 
-The source is split into layers, and `suncord/layer-boundaries` enforces them:
+The source is split into layers, and `sunnycord/layer-boundaries` enforces them:
 
 | Layer | Can't import | Because |
 | --- | --- | --- |
@@ -18,5 +18,5 @@ Type-only imports are allowed, because they don't exist at runtime. `_api` and `
 
 ## Consequences
 
-- State that core and a plugin share moves down into core, as `src/api/SuncordVisibility.ts` did.
+- State that core and a plugin share moves down into core, as `src/api/SunnycordVisibility.ts` did.
 - Core refers to optional plugins by name through the plugin manager.

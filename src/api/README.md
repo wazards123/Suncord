@@ -7,7 +7,7 @@ Plugin APIs: settings, commands, context menus, message events, badges, notifica
 | [`Commands/`](Commands) | Slash commands that plugins add to Discord's command picker. |
 | [`DataStore/`](DataStore) | Key-value storage for plugin data, kept in the browser's IndexedDB. |
 | [`Notifications/`](Notifications) | Desktop and in-app notifications, plus the notification log. |
-| [`SettingsSync/`](SettingsSync) | Backup, restore and cloud sync of Suncord settings. |
+| [`SettingsSync/`](SettingsSync) | Backup, restore and cloud sync of Sunnycord settings. |
 | [`AudioPlayer.ts`](AudioPlayer.ts) | Plays sounds for plugins, with volume and audio processors. |
 | [`Badges.ts`](Badges.ts) | Adds custom badges to user profiles. |
 | [`ChatButton.css`](ChatButton.css) | Styles for buttons in the chat bar. |
@@ -32,10 +32,10 @@ Plugin APIs: settings, commands, context menus, message events, badges, notifica
 | [`ProfileSections.tsx`](ProfileSections.tsx) | Lets plugins add sections to the user profile panel. |
 | [`SafeMode.ts`](SafeMode.ts) | Detects crashing starts and lets the user choose which plugins to load. |
 | [`ServerList.tsx`](ServerList.tsx) | Lets plugins add elements to the server list. |
-| [`Settings.ts`](Settings.ts) | Suncord's settings: defaults, the store and the `useSettings` React hook. |
+| [`Settings.ts`](Settings.ts) | Sunnycord's settings: defaults, the store and the `useSettings` React hook. |
 | [`SettingsSnapshots.ts`](SettingsSnapshots.ts) | Local daily snapshots of settings, to roll back mistakes. |
 | [`Styles.ts`](Styles.ts) | Injects and removes plugin stylesheets. |
-| [`SuncordVisibility.tsx`](SuncordVisibility.tsx) | Hides or shows Suncord's own buttons and settings. |
+| [`SunnycordVisibility.tsx`](SunnycordVisibility.tsx) | Hides or shows Sunnycord's own buttons and settings. |
 | [`SurfaceClasses.ts`](SurfaceClasses.ts) | Adds stable attributes to Discord's layout so plugins can style it. |
 | [`Themes.ts`](Themes.ts) | Loads Quick CSS and enabled themes into the page. |
 | [`UserArea.tsx`](UserArea.tsx) | Lets plugins add buttons to the user panel (bottom left). |

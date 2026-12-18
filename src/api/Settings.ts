@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -64,9 +64,9 @@ export interface Settings {
     disableMinSize: boolean;
     disableBackgroundMemoryTrim: boolean;
     uiSounds: boolean;
-    /** Suncord's screens with the installer's pixel corners, icons and lettering instead of smooth ones */
+    /** Sunnycord's screens with the installer's pixel corners, icons and lettering instead of smooth ones */
     pixelStyle: boolean;
-    /** Leaves the Suncord Contributor badge off profiles, on this PC */
+    /** Leaves the Sunnycord Contributor badge off profiles, on this PC */
     hideContributorBadge: boolean;
     /** How dates on badges are written, such as "Subscriber since" on Nitro */
     badgeDateFormat: BadgeDateFormat;
@@ -155,9 +155,9 @@ const DefaultSettings: Settings = {
     }
 };
 
-const settings = !IS_REPORTER ? SuncordNative.settings.get() : {} as Settings;
+const settings = !IS_REPORTER ? SunnycordNative.settings.get() : {} as Settings;
 
-// Suncord always writes a plugins list. Without one this is a fresh install (or one the installer only set the
+// Sunnycord always writes a plugins list. Without one this is a fresh install (or one the installer only set the
 // language on), so the welcome screen can show
 if (!IS_REPORTER && !Object.keys(settings.plugins ?? {}).length) settings.welcomePending = true;
 
@@ -206,7 +206,7 @@ export const SettingsStore = new SettingsStoreClass(settings, {
 if (!IS_REPORTER) {
     SettingsStore.addGlobalChangeListener((_, path) => {
         SettingsStore.plain.cloud.settingsSyncVersion = Date.now();
-        SuncordNative.settings.set(SettingsStore.plain, path);
+        SunnycordNative.settings.set(SettingsStore.plain, path);
     });
 }
 

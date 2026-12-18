@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 nin0
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -23,7 +23,7 @@ const PLUGIN_META_REGEX = /export default definePlugin\((?:\s|\/(?:\/|\*).*)*{\s
 // if edited, also edit in misc/constants.ts!!!
 const CLONE_LINK_REGEX = /https:\/\/(?:((?:git(?:hub|lab)\.com|git\.(?:[a-zA-Z0-9]|\.)+|codeberg\.org))\/(?!user-attachments)((?:[a-zA-Z0-9]|-)+)\/((?:[a-zA-Z0-9]|-|\.)+)(?:\.git)?|(plugins\.(nin0)\.dev)\/((?:[a-zA-Z0-9]|-|\.)+))(?:\/)?/;
 
-const suncordPath = basename(__dirname) === "desktop" ? join(__dirname, "../") : __dirname;
+const sunnycordPath = basename(__dirname) === "desktop" ? join(__dirname, "../") : __dirname;
 
 // These names come from the renderer and get deleted or run git in, so they must stay inside the userplugins folder
 function isPluginDirectoryName(name: string) {
@@ -33,7 +33,7 @@ function isPluginDirectoryName(name: string) {
 export async function ensurePluginsDirectory(_: any) {
     if (!IS_DEV) return;
     try {
-        await mkdir(join(suncordPath, "../src/userplugins"), { recursive: true });
+        await mkdir(join(sunnycordPath, "../src/userplugins"), { recursive: true });
     } catch(e) { }
 }
 
@@ -53,7 +53,7 @@ export async function rmPlugin(_, name: string): Promise<string> {
         });
 
         if (deleteReqDialog.response !== 1) return reject("User rejected");
-        await rm(join(suncordPath, "../src/userplugins", name), { recursive: true });
+        await rm(join(sunnycordPath, "../src/userplugins", name), { recursive: true });
 
         await build();
         resolve("Done");
@@ -64,7 +64,7 @@ export async function isUpdateAvailableForPlugin(_, name: string): Promise<boole
     if (!isPluginDirectoryName(name)) return false;
 
     return new Promise(resolve => {
-        const pluginDir = join(suncordPath, "../src/userplugins", name);
+        const pluginDir = join(sunnycordPath, "../src/userplugins", name);
         const otherProc = exec("git fetch", {
             cwd: pluginDir
         });
@@ -118,7 +118,7 @@ export function initPluginInstall(_, link: string, source: string, owner: string
         }
 
         // Get plugin meta
-        const meta = await getPluginMeta(join(suncordPath, "..", "src", "userplugins", repo));
+        const meta = await getPluginMeta(join(sunnycordPath, "..", "src", "userplugins", repo));
 
         // Review plugin
         const win = new BrowserWindow({
@@ -141,7 +141,7 @@ export function initPluginInstall(_, link: string, source: string, owner: string
             switch (win.webContents.getTitle() as "abortInstall" | "reviewCode" | "install") {
                 case "abortInstall": {
                     win.close();
-                    await rm(join(suncordPath, "..", "src", "userplugins", repo), {
+                    await rm(join(sunnycordPath, "..", "src", "userplugins", repo), {
                         recursive: true
                     });
                     return reject("Rejected by user");
@@ -169,12 +169,12 @@ export function initPluginInstall(_, link: string, source: string, owner: string
 async function build(): Promise<any> {
     return new Promise((resolve, reject) => {
         const proc = exec("pnpm build --dev", {
-            cwd: join(suncordPath, ".."),
+            cwd: join(sunnycordPath, ".."),
             shell: process.env.SHELL || process.env.ComSpec || "/bin/sh"
         });
         proc.once("close", () => {
             if (proc.exitCode !== 0) {
-                reject("Failed to build Suncord, try building from console");
+                reject("Failed to build Sunnycord, try building from console");
             }
             resolve("Success");
         });
@@ -238,21 +238,21 @@ async function getPluginMeta(path: string, extra: object = {}): Promise<{
 async function cloneRepo(link: string, repo: string): Promise<void> {
     return new Promise((resolve, reject) => {
         const proc = spawn("git", ["clone", link], {
-            cwd: join(suncordPath, "..", "src", "userplugins")
+            cwd: join(sunnycordPath, "..", "src", "userplugins")
         });
         proc.once("close", async () => {
             if (proc.exitCode !== 0) {
-                if (!existsSync(join(suncordPath, "..", "src", "userplugins", repo)))
+                if (!existsSync(join(sunnycordPath, "..", "src", "userplugins", repo)))
                     return reject("Failed to clone");
                 const deleteReqDialog = await dialog.showMessageBox({
                     title: "Error",
                     message: "Plugin already exists",
                     type: "error",
-                    detail: `The plugin that you tried to clone already exists at ${join(suncordPath, "..", "src", "userplugins")}.\nWould you like to reclone it? Only do this if you want to reinstall or update the plugin.`,
+                    detail: `The plugin that you tried to clone already exists at ${join(sunnycordPath, "..", "src", "userplugins")}.\nWould you like to reclone it? Only do this if you want to reinstall or update the plugin.`,
                     buttons: ["No", "Yes"]
                 });
                 if (deleteReqDialog.response !== 1) return reject("User rejected");
-                await rm(join(suncordPath, "..", "src", "userplugins", repo), {
+                await rm(join(sunnycordPath, "..", "src", "userplugins", repo), {
                     recursive: true
                 });
                 await cloneRepo(link, repo);
@@ -289,7 +289,7 @@ function generateUpdatePluginContent(meta: {
 }
 
 export async function getUserplugins() {
-    const folderContents = await readdir(join(suncordPath, "..", "src", "userplugins"), {
+    const folderContents = await readdir(join(sunnycordPath, "..", "src", "userplugins"), {
         withFileTypes: true
     });
     const plugins = await Promise.allSettled(
@@ -311,7 +311,7 @@ export async function updatePlugin(_, directory: string) {
     if (!isPluginDirectoryName(directory)) throw new Error("Invalid plugin directory");
 
     return new Promise((resolve, reject) => {
-        const pluginDir = join(suncordPath, "../src/userplugins", directory);
+        const pluginDir = join(sunnycordPath, "../src/userplugins", directory);
 
         async function doStuff() {
             const pluginMeta = await getPluginMeta(pluginDir);

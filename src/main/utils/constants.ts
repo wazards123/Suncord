@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { app } from "electron";
 import { join } from "path";
 
-export const DATA_DIR = process.env.SUNCORD_USER_DATA_DIR ?? (
+export const DATA_DIR = process.env.SUNNYCORD_USER_DATA_DIR ?? (
     process.env.DISCORD_USER_DATA_DIR
         ? join(process.env.DISCORD_USER_DATA_DIR, "..", "SuncordData")
         : join(app.getPath("userData"), "..", "Suncord")

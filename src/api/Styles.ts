@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,47 +21,47 @@ export interface Style {
     dom: HTMLStyleElement | null;
 }
 
-export const styleMap = window.SuncordStyles ??= new Map();
+export const styleMap = window.SunnycordStyles ??= new Map();
 
-export const suncordRootNode = document.createElement("suncord-root");
+export const sunnycordRootNode = document.createElement("sunnycord-root");
 /**
- * Houses all Suncord core styles. This includes all imported css files
+ * Houses all Sunnycord core styles. This includes all imported css files
  */
-export const coreStyleRootNode = document.createElement("suncord-styles");
+export const coreStyleRootNode = document.createElement("sunnycord-styles");
 /**
  * Houses all plugin specific managed styles
  */
-export const managedStyleRootNode = document.createElement("suncord-managed-styles");
+export const managedStyleRootNode = document.createElement("sunnycord-managed-styles");
 /**
  * Houses the user's themes and quick css
  */
-export const userStyleRootNode = document.createElement("suncord-user-styles");
+export const userStyleRootNode = document.createElement("sunnycord-user-styles");
 
-suncordRootNode.style.display = "none";
-suncordRootNode.append(coreStyleRootNode, managedStyleRootNode, userStyleRootNode);
+sunnycordRootNode.style.display = "none";
+sunnycordRootNode.append(coreStyleRootNode, managedStyleRootNode, userStyleRootNode);
 
 export function initStyles() {
-    const osValuesNode = createAndAppendStyle("suncord-os-theme-values", coreStyleRootNode);
-    createAndAppendStyle("suncord-text", coreStyleRootNode).textContent = generateTextCss();
-    const rendererCssNode = createAndAppendStyle("suncord-css-core", coreStyleRootNode);
-    const desktopCssNode = IS_SUNCORD_DESKTOP ? createAndAppendStyle("suncord-desktop-css-core", coreStyleRootNode) : null;
-    createAndAppendStyle("suncord-margins", coreStyleRootNode).textContent = generateMarginCss();
+    const osValuesNode = createAndAppendStyle("sunnycord-os-theme-values", coreStyleRootNode);
+    createAndAppendStyle("sunnycord-text", coreStyleRootNode).textContent = generateTextCss();
+    const rendererCssNode = createAndAppendStyle("sunnycord-css-core", coreStyleRootNode);
+    const desktopCssNode = IS_SUNNYCORD_DESKTOP ? createAndAppendStyle("sunnycord-desktop-css-core", coreStyleRootNode) : null;
+    createAndAppendStyle("sunnycord-margins", coreStyleRootNode).textContent = generateMarginCss();
 
-    SuncordNative.native.getRendererCss().then(css => rendererCssNode.textContent = css);
+    SunnycordNative.native.getRendererCss().then(css => rendererCssNode.textContent = css);
     if (IS_DEV) {
-        SuncordNative.native.onRendererCssUpdate(newCss => {
+        SunnycordNative.native.onRendererCssUpdate(newCss => {
             rendererCssNode.textContent = newCss;
         });
     }
 
-    if (IS_SUNCORD_DESKTOP && SuncordDesktopNative.app.getRendererCss) {
-        SuncordDesktopNative.app.getRendererCss().then(css => desktopCssNode!.textContent = css);
-        SuncordDesktopNative.app.onRendererCssUpdate(newCss => {
+    if (IS_SUNNYCORD_DESKTOP && SunnycordDesktopNative.app.getRendererCss) {
+        SunnycordDesktopNative.app.getRendererCss().then(css => desktopCssNode!.textContent = css);
+        SunnycordDesktopNative.app.onRendererCssUpdate(newCss => {
             desktopCssNode!.textContent = newCss;
         });
     }
 
-    SuncordNative.themes.getSystemValues().then(values => {
+    SunnycordNative.themes.getSystemValues().then(values => {
         const variables = Object.entries(values)
             .filter(([, v]) => !!v)
             .map(([k, v]) => `--${k}: ${v};`)
@@ -71,21 +71,21 @@ export function initStyles() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    document.documentElement.append(suncordRootNode);
+    document.documentElement.append(sunnycordRootNode);
 }, { once: true });
 
 let screenStyles: HTMLStyleElement | undefined;
 
 /**
- * Adds the styles of Suncord's own screens, imported with `?screen`: settings, dialogs, the welcome screen. Discord's page
+ * Adds the styles of Sunnycord's own screens, imported with `?screen`: settings, dialogs, the welcome screen. Discord's page
  * doesn't carry them until one of those is first drawn, so each restyle of Discord has fewer rules to match.
  * Call it when such a screen renders; after the first call it does nothing
  */
 export function enableScreenStyles() {
     if (screenStyles) return;
 
-    const node = screenStyles = createAndAppendStyle("suncord-screens", coreStyleRootNode);
-    const queued = window.SuncordScreenStyles ??= [];
+    const node = screenStyles = createAndAppendStyle("sunnycord-screens", coreStyleRootNode);
+    const queued = window.SunnycordScreenStyles ??= [];
     // The desktop build keeps the core's own screen styles with the plugin code outside the script, and queues where
     // each one is instead (see getScreenStyle)
     const text = (entry: string | { k: string; }) => typeof entry === "string" ? entry : getScreenStyle(entry.k);
@@ -121,7 +121,7 @@ export function enableStyle(name: string) {
 
     if (!style.dom) {
         style.dom = document.createElement("style");
-        style.dom.dataset.suncordName = style.name;
+        style.dom.dataset.sunnycordName = style.name;
     }
     compileStyle(style);
 

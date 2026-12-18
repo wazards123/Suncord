@@ -15,7 +15,7 @@
   },
   "node": "v22.14.0",
   "bundles": {
-    "suncord": {
+    "sunnycord": {
       "renderer.js": {
         "bytes": 5234883,
         "sha256": "3820f97aa167dbfe"

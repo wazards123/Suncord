@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -52,7 +52,7 @@ const PANELS = [
     { section: "PROFILE", profile: true, close: { type: "USER_PROFILE_SIDEBAR_TOGGLE_SECTION" }, open: { type: "USER_PROFILE_SIDEBAR_TOGGLE_SECTION" }, closed: "closedProfile" },
 ] as const;
 
-// Suncord's effects that keep working: the oneko pets move 10 times a second, sparkles are drawn on every click,
+// Sunnycord's effects that keep working: the oneko pets move 10 times a second, sparkles are drawn on every click,
 // MotionBlur filters the whole window while scrolling, LiveWallpaper can be a video, the sounds decode audio per key or
 // message. Plugins with patches need a restart to stop and are left alone
 const EFFECTS = [
@@ -148,7 +148,7 @@ const settings = definePluginSettings({
     },
     pauseEffects: {
         type: OptionType.BOOLEAN,
-        description: "Suncord's effects take a break: pets and sprites that follow your mouse, click sparkles, glow, motion blur, wallpapers, the smooth caret, typing and message sounds, jumpscares and the panda's visits",
+        description: "Sunnycord's effects take a break: pets and sprites that follow your mouse, click sparkles, glow, motion blur, wallpapers, the smooth caret, typing and message sounds, jumpscares and the panda's visits",
         default: true,
         onChange: () => apply(),
     },
@@ -414,7 +414,7 @@ function applySoon() {
 
 export default definePlugin({
     name: "PerformanceMode",
-    description: "Makes Discord as light as it gets, for the slowest computers: animations, moving pictures, blur, decorations, side panels, spellcheck and Suncord's effects are turned off and memory is freed as you go. Your Discord settings stay as they are",
+    description: "Makes Discord as light as it gets, for the slowest computers: animations, moving pictures, blur, decorations, side panels, spellcheck and Sunnycord's effects are turned off and memory is freed as you go. Your Discord settings stay as they are",
     authors: [Devs.rootpoi],
     tags: ["Accessibility", "Appearance", "Utility"],
     settings,

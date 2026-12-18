@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -17,7 +17,7 @@ export default definePlugin({
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
                 match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,250}user:\i,widgets:)/,
-                replace: "$1,Suncord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
+                replace: "$1,Sunnycord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
             }
         },
         // user profile modal (Discord removed the older one)
@@ -25,7 +25,7 @@ export default definePlugin({
             find: ".MODAL_V2,onClose:",
             replacement: {
                 match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id),.{0,100}}\)}\)),/,
-                replace: "$1,Suncord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:false}),",
+                replace: "$1,Sunnycord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:false}),",
             }
         }
     ]

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,7 +18,7 @@ declare module "~plugins" {
         /** Plugin folders this plugin imports code from; they are loaded together with it */
         loadsWith?: string[];
     }>;
-    export const ExcludedPlugins: Record<string, "web" | "discordDesktop" | "suncordDesktop" | "desktop" | "dev">;
+    export const ExcludedPlugins: Record<string, "web" | "discordDesktop" | "sunnycordDesktop" | "desktop" | "dev">;
     /** Whether the plugin's module has been evaluated. Reading `plugins[name]` loads it. */
     export function isPluginLoaded(name: string): boolean;
     /** Reads `required` / `enabledByDefault` without loading a lazy plugin */

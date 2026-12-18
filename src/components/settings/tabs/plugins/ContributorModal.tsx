@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,8 @@ import "./ContributorModal.css?screen";
 
 import { useSettings } from "@api/Settings";
 import { Link } from "@components/Link";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps, User } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps, User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { fetchUserProfile } from "@utils/discord";
@@ -62,10 +62,10 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
             .sort((a, b) => Number(a.required ?? false) - Number(b.required ?? false));
     }, [user.id, user.username]);
 
-    const ContributedHyperLink = <Link href="https://github.com/wazards123/Suncord">{t("contributed")}</Link>;
+    const ContributedHyperLink = <Link href="https://github.com/wazards123/Sunnycord">{t("contributed")}</Link>;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={
                 <div className="vc-plugin-modal-header">
@@ -101,7 +101,7 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
                     )
                     : (
                         <Forms.FormText>
-                            {t("This person has not made any plugins. They likely")} {ContributedHyperLink} {t("to Suncord in other ways!")}
+                            {t("This person has not made any plugins. They likely")} {ContributedHyperLink} {t("to Sunnycord in other ways!")}
                         </Forms.FormText>
                     )
             }
@@ -118,7 +118,7 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
                     )}
                 </div>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

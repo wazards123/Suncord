@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { set } from "@api/DataStore";
 import { HeadingSecondary } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
@@ -46,7 +46,7 @@ export function SetColorModal({ id, modalProps }: { id: string, modalProps: Rend
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={t("Custom Color")}
@@ -74,6 +74,6 @@ export function SetColorModal({ id, modalProps }: { id: string, modalProps: Rend
                     />
                 </section>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

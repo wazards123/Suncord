@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,18 +13,18 @@ import { contextBridge, webFrame } from "electron/renderer";
 import { join } from "path";
 
 import { discardStartupFile, loadRenderer, splitRenderer } from "./pluginChunkLoader";
-import SuncordNative, { invoke, primeSettings, sendSync } from "./SuncordNative";
+import SunnycordNative, { invoke, primeSettings, sendSync } from "./SunnycordNative";
 
 // Monaco popout: its code comes from a CDN, so it only gets the three calls it needs
 if (location.protocol === "data:") {
-    contextBridge.exposeInMainWorld("setCss", debounce(SuncordNative.quickCss.set));
-    contextBridge.exposeInMainWorld("getCurrentCss", SuncordNative.quickCss.get);
-    contextBridge.exposeInMainWorld("getTheme", SuncordNative.quickCss.getEditorTheme);
+    contextBridge.exposeInMainWorld("setCss", debounce(SunnycordNative.quickCss.set));
+    contextBridge.exposeInMainWorld("getCurrentCss", SunnycordNative.quickCss.get);
+    contextBridge.exposeInMainWorld("getTheme", SunnycordNative.quickCss.getEditorTheme);
 } else {
-    // Suncord Desktop's window can only stay on Discord (see desktop/src/main.ts), but its blank popouts, which
-    // Discord's page fills itself, start this preload too and must not get a second Suncord
+    // Sunnycord Desktop's window can only stay on Discord (see desktop/src/main.ts), but its blank popouts, which
+    // Discord's page fills itself, start this preload too and must not get a second Sunnycord
     if (isDiscordOrigin(window.origin) && (IS_DISCORD_DESKTOP || location.protocol === "https:")) {
-        contextBridge.exposeInMainWorld("SuncordNative", SuncordNative);
+        contextBridge.exposeInMainWorld("SunnycordNative", SunnycordNative);
         invoke(IpcEvents.INIT_FILE_WATCHERS);
 
         // The renderer file sits next to this preload. Reading it here skips a multi-megabyte synchronous IPC

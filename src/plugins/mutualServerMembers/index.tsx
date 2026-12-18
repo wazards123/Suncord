@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { ModalContent, ModalFooter, ModalHeader, ModalRoot, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
@@ -171,7 +171,7 @@ function MutualMembersModal({ guildAId, guildBId, modalProps }: { guildAId: stri
     };
 
     return (
-        <ModalRoot {...modalProps} className={SUNCORD_THEME} size="small">
+        <ModalRoot {...modalProps} className={SUNNYCORD_THEME} size="small">
             <ModalHeader>
                 <div style={styles.header}>
                     <span style={styles.title}>
@@ -324,7 +324,7 @@ function GuildPickerModal({ fixedGuildId, modalProps }: { fixedGuildId?: string;
     }
 
     return (
-        <ModalRoot {...modalProps} className={SUNCORD_THEME} size="small">
+        <ModalRoot {...modalProps} className={SUNNYCORD_THEME} size="small">
             <ModalHeader>
                 <span style={s.title}>{t("Compare Servers")}</span>
             </ModalHeader>

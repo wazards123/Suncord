@@ -1,16 +1,16 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Profiles shared between Suncord users, with Discord itself as the place they're kept. Saving a profile posts one
-// message to the profiles channel in the Suncord server, and every Suncord user in that server reads the channel.
+// Profiles shared between Sunnycord users, with Discord itself as the place they're kept. Saving a profile posts one
+// message to the profiles channel in the Sunnycord server, and every Sunnycord user in that server reads the channel.
 // Discord vouches for who wrote each message, so nobody can publish a profile for someone else; nothing goes to a
-// server of Suncord's, and nothing costs anything to run
+// server of Sunnycord's, and nothing costs anything to run
 
 import { DataStore } from "@api/index";
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
+import { CloudUploadPlatform } from "@sunnycord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { CloudUploader, Constants, FluxDispatcher, GuildStore, ReadStateStore, RestAPI } from "@webpack/common";
 
@@ -18,9 +18,9 @@ import { BADGES, FLAG, SPECIAL_BADGES, TIERED_BADGES } from "./badgeData";
 import type { CustomProfileData } from "./data";
 
 export const PROFILES_GUILD_ID = "1543323763695820942";
-/** The profiles channel in the Suncord server. Without it, nothing is published or read */
+/** The profiles channel in the Sunnycord server. Without it, nothing is published or read */
 export const PROFILES_CHANNEL_ID = "1575191153672986694";
-export const PROFILES_INVITE = "suncord";
+export const PROFILES_INVITE = "sunnycord";
 
 /** Starts every profile message, with the format's version, so a later format can sit next to this one */
 const PREFIX = "ecp1 ";
@@ -34,7 +34,7 @@ const FULL_SYNC_EVERY = 12 * 60 * 60 * 1000;
 const SYNC_EVERY = 10 * 60 * 1000;
 /**
  * When Discord only says the channel has a newer message, each client reads it after a random moment up to this long,
- * so the Suncord users online don't all ask Discord in the same second
+ * so the Sunnycord users online don't all ask Discord in the same second
  */
 const PASSIVE_SPREAD = 3000;
 /** Between pages of the channel, to stay well inside Discord's limits */
@@ -73,7 +73,7 @@ let getMine: () => { id: string; data: CustomProfileData | null; } | null = () =
 export const isSharingConfigured = () => !!PROFILES_CHANNEL_ID;
 export const isInProfilesServer = () => !!GuildStore?.getGuild?.(PROFILES_GUILD_ID);
 
-/** Another Suncord user's shared profile, or null */
+/** Another Sunnycord user's shared profile, or null */
 export const getSharedProfile = (userId: string) => cache.profiles[userId]?.d ?? null;
 export const hasSharedProfiles = () => Object.keys(cache.profiles).length > 0;
 export const sharedProfileIds = () => Object.keys(cache.profiles);

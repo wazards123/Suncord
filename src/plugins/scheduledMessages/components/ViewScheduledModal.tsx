@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { clearAllScheduledMessages, getChannelDisplayInfo, getScheduledMessages, removeScheduledMessage } from "@plugins/scheduledMessages/utils";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { ChannelStore, closeModal, openModal, showToast, Toasts, useState } from "@webpack/common";
@@ -54,7 +54,7 @@ function ViewScheduledModalInner({ rootProps, close }: ViewScheduledModalProps) 
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...rootProps}
             size="md"
             title={t("Scheduled Messages")}
@@ -103,7 +103,7 @@ function ViewScheduledModalInner({ rootProps, close }: ViewScheduledModalProps) 
                     })}
                 </div>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,10 +9,10 @@ import { CodeBlock } from "@components/CodeBlock";
 import { Flex } from "@components/Flex";
 import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { TooltipContainer } from "@components/TooltipContainer";
 import { cssColors, getCssColorKeys, iconSizes, iconSizesInPx } from "@plugins/iconViewer/utils";
-import { Icon, RenderModalProps } from "@suncord/discord-types";
+import { Icon, RenderModalProps } from "@sunnycord/discord-types";
 import { copyWithToast, getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -233,7 +233,7 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="md"
@@ -278,7 +278,7 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
             <Clickable className="vc-ic-codeblock-wrapper" onClick={() => copyWithToast(findCode, "Copied!")}>
                 <CodeBlock content={findCode} lang="ts" />
             </Clickable>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

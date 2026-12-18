@@ -1,6 +1,6 @@
 # Plugin previews
 
-The picture at the top of a plugin's dialog in Suncord. Suncord reads this folder from the `main` branch on GitHub, so a preview shows up for everyone as soon as it's pushed, without an Suncord update.
+The picture at the top of a plugin's dialog in Sunnycord. Sunnycord reads this folder from the `main` branch on GitHub, so a preview shows up for everyone as soon as it's pushed, without an Sunnycord update.
 
 ## Adding one
 

@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SUNCORD_USER_AGENT } from "@shared/suncordUserAgent";
+import { SUNNYCORD_USER_AGENT } from "@shared/sunnycordUserAgent";
 import { lookup } from "dns";
 import { net } from "electron";
 import { IncomingMessage, request as httpRequest } from "http";
@@ -68,7 +68,7 @@ function requestPublicUrl(url: URL, { method = "GET", signal, headers, body }: P
             signal,
             timeout: IDLE_TIMEOUT_MS,
             // Nothing here unpacks a compressed response
-            headers: { "User-Agent": SUNCORD_USER_AGENT, "Accept-Encoding": "identity", ...headers }
+            headers: { "User-Agent": SUNNYCORD_USER_AGENT, "Accept-Encoding": "identity", ...headers }
         }, resolve);
 
         request.on("timeout", () => request.destroy(new Error(`${url.hostname} timed out`)));

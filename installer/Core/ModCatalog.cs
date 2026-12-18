@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     public enum SettingsFormat
     {
-        /// <summary>Settings can't be read by Suncord at all.</summary>
+        /// <summary>Settings can't be read by Sunnycord at all.</summary>
         None,
         /// <summary>Vencord-style settings/settings.json, quickCss.css and themes/ (Vencord and its forks).</summary>
         VencordFamily,
@@ -15,7 +15,7 @@ namespace SuncordInstaller.Core
 
     public enum ModKind
     {
-        /// <summary>Injected into the official Discord app (can conflict with Suncord).</summary>
+        /// <summary>Injected into the official Discord app (can conflict with Sunnycord).</summary>
         Injector,
         /// <summary>A separate desktop app (Vesktop, Equibop). Never touched, only used as a settings source.</summary>
         Standalone
@@ -37,15 +37,15 @@ namespace SuncordInstaller.Core
             Id = id; DisplayName = name; Markers = markers; DataDirNames = dataDirs; Format = format; Kind = kind;
         }
 
-        public bool IsSuncord { get { return Id == "suncord"; } }
+        public bool IsSunnycord { get { return Id == "sunnycord"; } }
         public bool IsUnknown { get { return Id == "unknown"; } }
         public override string ToString() { return DisplayName; }
     }
 
     public static class ModCatalog
     {
-        public static readonly KnownMod Suncord = new KnownMod("suncord", "Suncord",
-            new[] { "suncord" }, new[] { "Suncord" }, SettingsFormat.VencordFamily, ModKind.Injector);
+        public static readonly KnownMod Sunnycord = new KnownMod("sunnycord", "Sunnycord",
+            new[] { "sunnycord", "suncord" }, new[] { "Suncord" }, SettingsFormat.VencordFamily, ModKind.Injector);
 
         /// <summary>Something replaced Discord's loader but we can't tell what.</summary>
         public static readonly KnownMod Unknown = new KnownMod("unknown", "?",
@@ -55,11 +55,11 @@ namespace SuncordInstaller.Core
         // their loaders sometimes mention Vencord too.
         public static readonly KnownMod[] All =
         {
-            Suncord,
+            Sunnycord,
             new KnownMod("equicord", "Equicord", new[] { "equicord" }, new[] { "Equicord" }, SettingsFormat.VencordFamily, ModKind.Injector),
             new KnownMod("nightcord", "Nightcord", new[] { "nightcord" }, new[] { "Nightcord" }, SettingsFormat.VencordFamily, ModKind.Injector),
             new KnownMod("mallcord", "Mallcord", new[] { "mallcord" }, new[] { "Mallcord" }, SettingsFormat.VencordFamily, ModKind.Injector),
-            new KnownMod("suncord", "Suncord", new[] { "suncord" }, new[] { "Suncord" }, SettingsFormat.VencordFamily, ModKind.Injector),
+            new KnownMod("sunnycord", "Sunnycord", new[] { "sunnycord", "suncord" }, new[] { "Suncord" }, SettingsFormat.VencordFamily, ModKind.Injector),
             new KnownMod("betterdiscord", "BetterDiscord", new[] { "betterdiscord" }, new[] { "BetterDiscord" }, SettingsFormat.BetterDiscord, ModKind.Injector),
             new KnownMod("replugged", "Replugged", new[] { "replugged" }, new[] { "replugged" }, SettingsFormat.None, ModKind.Injector),
             new KnownMod("moonlight", "Moonlight", new[] { "moonlight" }, new[] { "moonlight-mod" }, SettingsFormat.None, ModKind.Injector),
@@ -88,7 +88,7 @@ namespace SuncordInstaller.Core
         public static IEnumerable<KnownMod> SettingsSources()
         {
             foreach (var m in All)
-                if (!m.IsSuncord && m.Format != SettingsFormat.None) yield return m;
+                if (!m.IsSunnycord && m.Format != SettingsFormat.None) yield return m;
         }
     }
 }

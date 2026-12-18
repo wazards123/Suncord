@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Tooltip } from "@suncord/discord-types";
+import { Tooltip } from "@sunnycord/discord-types";
 
 const NOOP = () => { };
 

@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { disableStyle, enableStyle } from "@api/Styles";
-import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
+import { filled, pixelIcon, SOFT } from "@components/SunnycordIcons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";

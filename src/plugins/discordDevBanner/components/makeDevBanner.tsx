@@ -1,21 +1,21 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import SettingsPlugin from "@plugins/_core/settings";
 import { detectClient } from "@plugins/_core/supportHelper";
-import { gitHashShort } from "@shared/suncordUserAgent";
+import { gitHashShort } from "@shared/sunnycordUserAgent";
 import { React } from "@webpack/common";
 import { JSX } from "react";
 
-import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, names, settings,SuncordIcon } from ".";
+import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, names, settings,SunnycordIcon } from ".";
 
 function getPlatformLabel() {
     if (IS_DEV) return "Dev";
     if (IS_WEB) return "Web";
-    if (IS_SUNCORD_DESKTOP) return "Suncord Desktop";
+    if (IS_SUNNYCORD_DESKTOP) return "Sunnycord Desktop";
     if (IS_STANDALONE) return "Standalone";
     return "Desktop";
 }
@@ -25,7 +25,7 @@ export function makeDevBanner(state?: string): string | JSX.Element {
         return renderDevBanner(state);
     } catch (error) {
         console.error("[DiscordDevBanner] Failed to render banner", error);
-        return "Suncord";
+        return "Sunnycord";
     }
 }
 
@@ -34,8 +34,8 @@ function renderDevBanner(state?: string): string | JSX.Element {
     const releaseChannel = String(env.RELEASE_CHANNEL || "stable");
     const buildChannel = names[releaseChannel] || releaseChannel.charAt(0).toUpperCase() + releaseChannel.slice(1);
     const { chromiumVersion, electronVersion } = SettingsPlugin;
-    const format = settings.store.format ?? "{devbannerIcon} {buildChannel} {buildNumber} ({buildHash}) | {suncordIcon} {suncordName} {suncordVersion} ({suncordHash})";
-    const baseFormat = (state ?? format).replace(/\bEquicord\b/g, "Suncord");
+    const format = settings.store.format ?? "{devbannerIcon} {buildChannel} {buildNumber} ({buildHash}) | {sunnycordIcon} {sunnycordName} {sunnycordVersion} ({sunnycordHash})";
+    const baseFormat = (state ?? format).replace(/\bEquicord\b/g, "Sunnycord");
 
     const clientInfo = detectClient();
 
@@ -43,10 +43,10 @@ function renderDevBanner(state?: string): string | JSX.Element {
         .replace(/{buildChannel}/g, buildChannel)
         .replace(/{buildNumber}/g, String(env.BUILD_NUMBER ?? ""))
         .replace(/{buildHash}/g, String(env.VERSION_HASH ?? "").slice(0, 9))
-        .replace(/{suncordName}|{equicordName}/g, "Suncord")
-        .replace(/{suncordVersion}|{equicordVersion}/g, VERSION)
-        .replace(/{suncordHash}|{equicordHash}/g, gitHashShort)
-        .replace(/{suncordPlatform}|{equicordPlatform}/g, getPlatformLabel())
+        .replace(/{sunnycordName}|{equicordName}/g, "Sunnycord")
+        .replace(/{sunnycordVersion}|{equicordVersion}/g, VERSION)
+        .replace(/{sunnycordHash}|{equicordHash}/g, gitHashShort)
+        .replace(/{sunnycordPlatform}|{equicordPlatform}/g, getPlatformLabel())
         .replace(/{electronVersion}/g, electronVersion ?? "")
         .replace(/{chromiumVersion}/g, chromiumVersion ?? "")
         .replace(/{clientName}/g, clientInfo.name)
@@ -64,9 +64,9 @@ function renderDevBanner(state?: string): string | JSX.Element {
         switch (part) {
             case "{discordIcon}":
                 return <span key={`icon-discord-${i}`} className="vc-discord-dev-banner-icons"><DiscordIcon /></span>;
-            case "{suncordIcon}":
+            case "{sunnycordIcon}":
             case "{equicordIcon}":
-                return <span key={`icon-suncord-${i}`} className="vc-discord-dev-banner-icons"><SuncordIcon /></span>;
+                return <span key={`icon-sunnycord-${i}`} className="vc-discord-dev-banner-icons"><SunnycordIcon /></span>;
             case "{electronIcon}":
                 return <span key={`icon-electron-${i}`} className="vc-discord-dev-banner-icons"><ElectronIcon /></span>;
             case "{chromiumIcon}":

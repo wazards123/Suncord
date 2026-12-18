@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     public enum MigrationItemKind
     {
@@ -61,7 +61,7 @@ namespace SuncordInstaller.Core
         public DateTime CreatedAt { get; set; }
         public string SourceModName { get; set; }
         public string Reason { get; set; }
-        public bool HadSuncordSettings { get; set; }
+        public bool HadSunnycordSettings { get; set; }
     }
 
     public sealed class MigrationResult
@@ -79,7 +79,7 @@ namespace SuncordInstaller.Core
 
     public static class MigrationEngine
     {
-        // Root keys supported by Suncord's Settings store (src/api/Settings.ts)
+        // Root keys supported by Sunnycord's Settings store (src/api/Settings.ts)
         static readonly HashSet<string> SupportedRootKeys = new HashSet<string>(StringComparer.Ordinal)
         {
             "autoUpdate",
@@ -335,7 +335,7 @@ namespace SuncordInstaller.Core
         }
 
         /// <summary>
-        /// Backs up Suncord's settings and themes, with a copy of the other client's settings next to them, in a timestamped folder.
+        /// Backs up Sunnycord's settings and themes, with a copy of the other client's settings next to them, in a timestamped folder.
         /// </summary>
         public static BackupSnapshot CreateBackup(InstallerPaths paths, string sourceModName, string reason, CancellationToken ct)
         {
@@ -346,25 +346,25 @@ namespace SuncordInstaller.Core
             string dir = Path.Combine(paths.BackupsDir, id);
             Directory.CreateDirectory(dir);
 
-            bool hadSuncord = File.Exists(paths.SettingsFile) || File.Exists(paths.QuickCssFile) ||
+            bool hadSunnycord = File.Exists(paths.SettingsFile) || File.Exists(paths.QuickCssFile) ||
                               (Directory.Exists(paths.ThemesDir) && Directory.GetFiles(paths.ThemesDir, "*.css").Length > 0);
 
-            string suncordBackup = Path.Combine(dir, "suncord");
-            Directory.CreateDirectory(suncordBackup);
+            string sunnycordBackup = Path.Combine(dir, "sunnycord");
+            Directory.CreateDirectory(sunnycordBackup);
 
             if (Directory.Exists(paths.SettingsDir))
-                FileOps.CopyDirectory(paths.SettingsDir, Path.Combine(suncordBackup, "settings"), ct);
+                FileOps.CopyDirectory(paths.SettingsDir, Path.Combine(sunnycordBackup, "settings"), ct);
 
             if (Directory.Exists(paths.ThemesDir))
-                FileOps.CopyDirectory(paths.ThemesDir, Path.Combine(suncordBackup, "themes"), ct);
+                FileOps.CopyDirectory(paths.ThemesDir, Path.Combine(sunnycordBackup, "themes"), ct);
 
             var meta = new Dictionary<string, string>
             {
                 { "id", id },
                 { "createdAt", DateTime.Now.ToString("o") },
-                { "sourceMod", sourceModName ?? "Suncord" },
+                { "sourceMod", sourceModName ?? "Sunnycord" },
                 { "reason", reason ?? "backup" },
-                { "hadSuncordSettings", hadSuncord ? "1" : "0" }
+                { "hadSunnycordSettings", hadSunnycord ? "1" : "0" }
             };
             Ini.Write(Path.Combine(dir, "manifest.ini"), meta);
 
@@ -373,9 +373,9 @@ namespace SuncordInstaller.Core
                 Id = id,
                 DirectoryPath = dir,
                 CreatedAt = DateTime.Now,
-                SourceModName = sourceModName ?? "Suncord",
+                SourceModName = sourceModName ?? "Sunnycord",
                 Reason = reason ?? "backup",
-                HadSuncordSettings = hadSuncord
+                HadSunnycordSettings = hadSunnycord
             };
         }
 
@@ -398,9 +398,9 @@ namespace SuncordInstaller.Core
                         Id = d.ContainsKey("id") ? d["id"] : Path.GetFileName(dir),
                         DirectoryPath = dir,
                         CreatedAt = dt,
-                        SourceModName = d.ContainsKey("sourceMod") ? d["sourceMod"] : "Suncord",
+                        SourceModName = d.ContainsKey("sourceMod") ? d["sourceMod"] : "Sunnycord",
                         Reason = d.ContainsKey("reason") ? d["reason"] : "backup",
-                        HadSuncordSettings = d.ContainsKey("hadSuncordSettings") && d["hadSuncordSettings"] == "1"
+                        HadSunnycordSettings = d.ContainsKey("hadSunnycordSettings") && d["hadSunnycordSettings"] == "1"
                     });
                 }
                 list.Sort((a, b) => b.CreatedAt.CompareTo(a.CreatedAt));
@@ -414,9 +414,9 @@ namespace SuncordInstaller.Core
             if (snapshot == null || !Directory.Exists(snapshot.DirectoryPath))
                 throw new InstallerException(FailureKind.MigrationFailed, "Backup snapshot not found", snapshot != null ? snapshot.DirectoryPath : "");
 
-            string suncordBackup = Path.Combine(snapshot.DirectoryPath, "suncord");
-            string backedSettings = Path.Combine(suncordBackup, "settings");
-            string backedThemes = Path.Combine(suncordBackup, "themes");
+            string sunnycordBackup = Path.Combine(snapshot.DirectoryPath, "sunnycord");
+            string backedSettings = Path.Combine(sunnycordBackup, "settings");
+            string backedThemes = Path.Combine(sunnycordBackup, "themes");
 
             if (Directory.Exists(paths.SettingsDir))
                 FileOps.DeleteDirectory(paths.SettingsDir, ct);
@@ -536,7 +536,7 @@ namespace SuncordInstaller.Core
                             }
                         }
 
-                        dstRoot["language"] = SuncordInstaller.Localization.Loc.CurrentLanguage;
+                        dstRoot["language"] = SunnycordInstaller.Localization.Loc.CurrentLanguage;
                         string serialized = Json.Serialize(dstRoot) + "\n";
                         // Verify round-trip parse before committing
                         Json.ParseObject(serialized);
@@ -614,11 +614,11 @@ namespace SuncordInstaller.Core
         }
 
         /// <summary>
-        /// Resets Suncord's settings, after taking a full backup.
+        /// Resets Sunnycord's settings, after taking a full backup.
         /// </summary>
         public static BackupSnapshot StartFresh(InstallerPaths paths, CancellationToken ct)
         {
-            var backup = CreateBackup(paths, "Suncord", "start-fresh", ct);
+            var backup = CreateBackup(paths, "Sunnycord", "start-fresh", ct);
             if (File.Exists(paths.SettingsFile))
                 FileOps.DeleteFile(paths.SettingsFile, ct);
             if (File.Exists(paths.NativeSettingsFile))

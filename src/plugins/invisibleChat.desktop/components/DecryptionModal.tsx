@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { buildEmbed, decrypt } from "@plugins/invisibleChat.desktop/index";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { openModal, React, TextInput } from "@webpack/common";
 
@@ -23,7 +23,7 @@ export function DecModal(props: RenderModalProps & { message: any; }) {
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Decrypt Message")}
@@ -47,7 +47,7 @@ export function DecModal(props: RenderModalProps & { message: any; }) {
                 style={{ marginBottom: "20px" }}
                 onChange={setPassword}
             />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

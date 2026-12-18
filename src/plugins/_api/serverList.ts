@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -16,7 +16,7 @@ export default definePlugin({
             find: "#{intl::DISCODO_DISABLED}",
             replacement: {
                 match: /(?<=#{intl::DISCODO_DISABLED}.+?return)(\(.{0,150}?tutorialId:"friends-list".+?}\))(?=}function)/,
-                replace: "[$1].concat(Suncord.Api.ServerList.renderAll(Suncord.Api.ServerList.ServerListRenderPosition.Above))"
+                replace: "[$1].concat(Sunnycord.Api.ServerList.renderAll(Sunnycord.Api.ServerList.ServerListRenderPosition.Above))"
             }
         },
         {
@@ -25,11 +25,11 @@ export default definePlugin({
                 {
                     // The optional call allows HideServers, which wraps the guild list in its own filter
                     match: /(?<=#{intl::SERVERS}\),gap:"xs",children:)(?:[\w$.[\]"]+\(\i\)|\i)\.map\(.{0,50}\.length\)/,
-                    replace: "Suncord.Api.ServerList.renderAll(Suncord.Api.ServerList.ServerListRenderPosition.In).concat($&)"
+                    replace: "Sunnycord.Api.ServerList.renderAll(Sunnycord.Api.ServerList.ServerListRenderPosition.In).concat($&)"
                 },
                 {
                     match: /lastTargetNode.{0,25}\?null:\i,/,
-                    replace: "$&...Suncord.Api.ServerList.renderAll(Suncord.Api.ServerList.ServerListRenderPosition.Below),"
+                    replace: "$&...Sunnycord.Api.ServerList.renderAll(Sunnycord.Api.ServerList.ServerListRenderPosition.Below),"
                 }
             ]
         }

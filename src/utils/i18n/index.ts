@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -16,12 +16,12 @@ import descEs from "./pluginDescriptions/es";
 import descFr from "./pluginDescriptions/fr";
 import descRu from "./pluginDescriptions/ru";
 import descTr from "./pluginDescriptions/tr";
-import type { LangCode, LangTable, LangTables,SuncordLang } from "./types";
+import type { LangCode, LangTable, LangTables,SunnycordLang } from "./types";
 
-export type { SuncordLang };
+export type { SunnycordLang };
 
 export interface LanguageOption {
-    code: SuncordLang;
+    code: SunnycordLang;
     nativeName: string;
     englishName: string;
     discordLocale: string;
@@ -35,7 +35,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     { code: "fr", nativeName: "Français", englishName: "French", discordLocale: "fr" },
 ];
 
-export function normalizeLang(code?: string | null): SuncordLang {
+export function normalizeLang(code?: string | null): SunnycordLang {
     if (!code) return "en";
     const lower = code.toLowerCase().trim();
     if (lower.startsWith("tr")) return "tr";
@@ -45,7 +45,7 @@ export function normalizeLang(code?: string | null): SuncordLang {
     return "en";
 }
 
-export function getCurrentLang(): SuncordLang {
+export function getCurrentLang(): SunnycordLang {
     try {
         const stored = PlainSettings?.language || Settings?.language;
         if (stored) return normalizeLang(stored);
@@ -58,7 +58,7 @@ export function getCurrentLang(): SuncordLang {
     return "en";
 }
 
-export function setSuncordLanguage(lang: SuncordLang) {
+export function setSunnycordLanguage(lang: SunnycordLang) {
     const normalized = normalizeLang(lang);
     Settings.language = normalized;
 }
@@ -105,7 +105,7 @@ export function useI18n() {
         lang,
         t,
         tPluginDesc,
-        setLanguage: setSuncordLanguage
+        setLanguage: setSunnycordLanguage
     };
 }
 

@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Channel, Message } from "@suncord/discord-types";
+import { Channel, Message } from "@sunnycord/discord-types";
 import { Logger } from "@utils/Logger";
 import { IconComponent } from "@utils/types";
 import type { ComponentType, MouseEventHandler } from "react";
@@ -53,7 +53,7 @@ export function removeMessagePopoverButton(identifier: string) {
     MessagePopoverButtonMap.delete(identifier);
 }
 
-function SuncordPopoverButtons(props: { Component: React.ComponentType<MessagePopoverButtonItem>, message: Message; }) {
+function SunnycordPopoverButtons(props: { Component: React.ComponentType<MessagePopoverButtonItem>, message: Message; }) {
     const { Component, message } = props;
 
     const { messagePopoverButtons } = useSettings(["uiElements.messagePopoverButtons.*"]).uiElements;
@@ -84,5 +84,5 @@ export function _buildPopoverElements(
     Component: React.ComponentType<MessagePopoverButtonItem>,
     message: Message
 ) {
-    return <SuncordOnly><SuncordPopoverButtons Component={Component} message={message} /></SuncordOnly>;
+    return <SunnycordOnly><SunnycordPopoverButtons Component={Component} message={message} /></SunnycordOnly>;
 }

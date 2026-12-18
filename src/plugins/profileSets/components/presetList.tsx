@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { deletePreset, movePreset, renamePreset, updatePresetField } from "@plugins/profileSets/utils/actions";
 import { getCurrentProfile } from "@plugins/profileSets/utils/profile";
 import { PresetSection, type ProfilePresetEx } from "@plugins/profileSets/utils/storage";
-import { ProfilePreset } from "@suncord/discord-types";
+import { ProfilePreset } from "@sunnycord/discord-types";
 import { isNonNullish } from "@utils/guards";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import "./styles.css";
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
-import { SuncordModal } from "@components/SuncordModal";
-import { Message } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Message } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
@@ -114,7 +114,7 @@ function ChainModal({ start, ...props }: { start: Message; transitionState: numb
     const time = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
             title={t("Reply chain")}
@@ -142,7 +142,7 @@ function ChainModal({ start, ...props }: { start: Message; transitionState: numb
                     </li>
                 ))}
             </ol>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

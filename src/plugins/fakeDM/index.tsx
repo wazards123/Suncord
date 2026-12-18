@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import "./styles.css";
 
 import { ChatBarButton, ChatBarButtonFactory } from "@api/ChatButtons";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import definePlugin from "@utils/types";
@@ -467,7 +467,7 @@ function FakeDMPanel({ onClose, btnRect }: { onClose(): void; btnRect: DOMRect; 
             <div className="fdm-backdrop" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 999999, backgroundColor: "rgba(0,0,0,0.4)" }} />
             <div
                 ref={panelRef}
-                className={`fdm-panel ${SUNCORD_THEME}`}
+                className={`fdm-panel ${SUNNYCORD_THEME}`}
                 style={{ ...pos, backgroundColor: "var(--ec-night)", border: "1px solid var(--ec-line)", borderRadius: "12px", boxShadow: "0 16px 48px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.4)", overflow: "hidden" }}
                 onClick={e => e.stopPropagation()}
                 onMouseDown={e => e.stopPropagation()}

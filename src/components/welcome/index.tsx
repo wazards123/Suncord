@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,14 +10,14 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { addStarterPacksGradually, getPackAdditions, StarterPack } from "@api/PluginProfiles";
 import { Settings, useSettings } from "@api/Settings";
 import { enableScreenStyles } from "@api/Styles";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { useStarterPacks } from "@components/settings/StarterPacks";
-import { ChevronRightIcon, SuncordMark } from "@components/SuncordIcons";
+import { ChevronRightIcon, SunnycordMark } from "@components/SunnycordIcons";
 import { Switch } from "@components/Switch";
 import type ThemeStudio from "@plugins/themeStudio";
 import { IS_MAC } from "@utils/constants";
-import { classNameFactory, SUNCORD_THEME } from "@utils/css";
+import { classNameFactory, SUNNYCORD_THEME } from "@utils/css";
 import { useI18n } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { relaunch } from "@utils/native";
@@ -140,11 +140,11 @@ function Hello({ pluginCount }: { pluginCount: number; }) {
             <span className={cl("stage", { "stage-awake": awake })} aria-hidden="true">
                 <span className={cl("floor")} />
                 <span className={cl("zz")}><span>z</span><span>z</span></span>
-                <span className={cl("panda")}><SuncordMark width={102} asleep={!awake} /></span>
+                <span className={cl("panda")}><SunnycordMark width={102} asleep={!awake} /></span>
             </span>
-            <h1 className={classes(cl("title"), cl("in"))} style={at(0)}>{t("Welcome to Suncord")}</h1>
+            <h1 className={classes(cl("title"), cl("in"))} style={at(0)}>{t("Welcome to Sunnycord")}</h1>
             <p className={classes(cl("lead"), cl("in"))} style={at(1)}>
-                {t("Two quick choices: how Discord looks, and what Suncord adds to it. You can change both later in Settings.")}
+                {t("Two quick choices: how Discord looks, and what Sunnycord adds to it. You can change both later in Settings.")}
             </p>
             <p className={classes(cl("meta"), cl("in"))} style={at(2)}>
                 <span>{t("{count} plugins", { count: pluginCount })}</span>
@@ -195,7 +195,7 @@ function Look({ studio, onOpenStudio }: { studio: typeof ThemeStudio; onOpenStud
             <label className={classes(cl("row"), cl("in"))} style={at(6)}>
                 <span className={cl("row-text")}>
                     <span className={cl("row-title")}>{t("Pixel style")}</span>
-                    <span className={cl("row-hint")}>{t("Pixel corners, icons and lettering in Suncord's screens, like the installer")}</span>
+                    <span className={cl("row-hint")}>{t("Pixel corners, icons and lettering in Sunnycord's screens, like the installer")}</span>
                 </span>
                 <Switch checked={settings.pixelStyle} onChange={on => settings.pixelStyle = on} />
             </label>
@@ -261,7 +261,7 @@ function Done({ added, restartNeeded }: { added: number; restartNeeded: boolean;
                         {added ? t("{count} plugins are on", { count }) : t("You're set")}
                     </h2>
                     <p className={classes(cl("text"), cl("in"))} style={at(1)}>
-                        {added ? t("Suncord is ready. Everything you picked can be changed in Settings.") : t("No plugins yet. They're all waiting in Settings.")}
+                        {added ? t("Sunnycord is ready. Everything you picked can be changed in Settings.") : t("No plugins yet. They're all waiting in Settings.")}
                     </p>
                     {restartNeeded && (
                         <p className={classes(cl("note"), cl("in"))} style={at(2)}>
@@ -269,7 +269,7 @@ function Done({ added, restartNeeded }: { added: number; restartNeeded: boolean;
                         </p>
                     )}
                 </div>
-                <span className={cl("done-panda")} aria-hidden="true"><SuncordMark width={68} /></span>
+                <span className={cl("done-panda")} aria-hidden="true"><SunnycordMark width={68} /></span>
             </div>
             <p className={classes(cl("label"), cl("in"))} style={at(3)}>{t("Good to know")}</p>
             <dl className={cl("facts")}>
@@ -282,7 +282,7 @@ function Done({ added, restartNeeded }: { added: number; restartNeeded: boolean;
                     </Fact>
                 )}
                 <Fact index={6} label={t("Safe mode")}>
-                    {t("If a plugin ever keeps Discord from starting, Suncord starts without plugins and shows you which one it was.")}
+                    {t("If a plugin ever keeps Discord from starting, Sunnycord starts without plugins and shows you which one it was.")}
                 </Fact>
             </dl>
         </>
@@ -480,17 +480,17 @@ function Welcome({ onClosed }: { onClosed(): void; }) {
     return (
         <div
             ref={root}
-            className={classes(cl("root", { "root-see-through": step === Step.Look, leaving, away }), SUNCORD_THEME)}
+            className={classes(cl("root", { "root-see-through": step === Step.Look, leaving, away }), SUNNYCORD_THEME)}
             role="dialog"
             aria-modal="true"
             aria-hidden={away || undefined}
-            aria-label={t("Welcome to Suncord")}
+            aria-label={t("Welcome to Sunnycord")}
         >
             <div ref={card} className={cl("card")}>
                 <header className={cl("header")}>
                     <span className={cl("brand")}>
-                        <SuncordMark width={17} />
-                        Suncord
+                        <SunnycordMark width={17} />
+                        Sunnycord
                     </span>
                     {step !== Step.Hello && (
                         <Steps
@@ -551,9 +551,9 @@ function whenCalm(frames = 12, limit = 5000) {
 
 /** Shown once on a fresh install, after Discord has loaded */
 export async function maybeShowWelcome() {
-    if (!Settings.welcomePending || getIsSuncordHidden()) return;
+    if (!Settings.welcomePending || getIsSunnycordHidden()) return;
     await whenCalm();
-    if (!Settings.welcomePending || getIsSuncordHidden() || document.querySelector(".ec-welcome-root")) return;
+    if (!Settings.welcomePending || getIsSunnycordHidden() || document.querySelector(".ec-welcome-root")) return;
 
     enableScreenStyles();
     const container = document.createElement("div");

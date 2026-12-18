@@ -51,7 +51,7 @@ jobs:
 
             - name: Clean up obsolete files
               run: |
-                  rm -rf dist/*-unpacked dist/vendor Suncord.user.css suncordDesktopRenderer.css suncordDesktopRenderer.css.map
+                  rm -rf dist/*-unpacked dist/vendor Sunnycord.user.css sunnycordDesktopRenderer.css sunnycordDesktopRenderer.css.map
 
             - name: Get some values needed for the release
               id: release_values
@@ -59,9 +59,9 @@ jobs:
                   echo "release_tag=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
 
             - name: Upload DevBuild as release
-              if: github.repository == 'wazards123/Suncord'
+              if: github.repository == 'wazards123/Sunnycord'
               run: |
-                  gh release create devbuild --prerelease --title "DevBuild" --notes "Automated build of the latest commit. Not a release: these files are unsigned and the updater never installs them. Install Suncord from https://github.com/wazards123/Suncord/releases/latest" || true
+                  gh release create devbuild --prerelease --title "DevBuild" --notes "Automated build of the latest commit. Not a release: these files are unsigned and the updater never installs them. Install Sunnycord from https://github.com/wazards123/Sunnycord/releases/latest" || true
                   gh release upload devbuild --clobber dist/*
                   # A prerelease is never "latest", which the site's download links follow to the real release
                   gh release edit devbuild --prerelease --title "DevBuild $RELEASE_TAG"
@@ -70,7 +70,7 @@ jobs:
                   RELEASE_TAG: ${{ env.release_tag }}
 
             - name: Upload DevBuild to builds repo
-              if: github.repository == 'wazards123/Suncord'
+              if: github.repository == 'wazards123/Sunnycord'
               continue-on-error: true
               run: |
                   git config --global user.name "$USERNAME"

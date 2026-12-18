@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -457,7 +457,7 @@ export default definePlugin({
             <Heading>{t("Information")}</Heading>
             <Paragraph>
                 {t("This plugin adds a christmas-y snowfall effect on top of Discord's interface. You can change the type of snow in the settings below.")}<br /><br />
-                {t("NOTE: While on most computers this plugin will not impact performance any more than your average Suncord extension, it may cause some lag on lower end systems.")}</Paragraph>
+                {t("NOTE: While on most computers this plugin will not impact performance any more than your average Sunnycord extension, it may cause some lag on lower end systems.")}</Paragraph>
         </>
     ),
 

@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./ChatButton.css";
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Channel } from "@suncord/discord-types";
+import { Channel } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
 import { classes } from "@utils/misc";
@@ -96,7 +96,7 @@ export type ChatBarButtonData = {
 export const ChatBarButtonMap = new Map<string, ChatBarButtonData>();
 const logger = new Logger("ChatButtons");
 
-function SuncordChatBarButtons(props: ChatBarProps) {
+function SunnycordChatBarButtons(props: ChatBarProps) {
     const { chatBarButtons } = useSettings(["uiElements.chatBarButtons.*"]).uiElements;
 
     const { analyticsName } = props.type;
@@ -116,7 +116,7 @@ function SuncordChatBarButtons(props: ChatBarProps) {
 export function _injectButtons(buttons: ReactNode[], props: ChatBarProps) {
     if (props.disabled || buttons.length === 0) return;
 
-    buttons.unshift(<SuncordOnly key="suncord-chat-buttons"><SuncordChatBarButtons {...props} /></SuncordOnly>);
+    buttons.unshift(<SunnycordOnly key="sunnycord-chat-buttons"><SunnycordChatBarButtons {...props} /></SunnycordOnly>);
 }
 
 /**
@@ -173,7 +173,7 @@ addContextMenuPatch("textarea-context", (children, args) => {
     if (idx === -1) return;
 
     group.splice(idx, 0,
-        <Menu.MenuItem id="vc-chat-buttons" key="suncord-chat-buttons" label={t("Suncord Buttons")}>
+        <Menu.MenuItem id="vc-chat-buttons" key="sunnycord-chat-buttons" label={t("Sunnycord Buttons")}>
             {buttons.map(([id]) => (
                 <Menu.MenuCheckboxItem
                     label={id}

@@ -1,6 +1,6 @@
 {
-    "name": "@suncord/discord-types",
-    "author": "Suncord Contributors",
+    "name": "@sunnycord/discord-types",
+    "author": "Sunnycord Contributors",
     "private": false,
     "description": "Typescript definitions for the webpack modules of the Discord Web app",
     "version": "1.0.1",
@@ -9,7 +9,7 @@
     "type": "module",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/wazards123/Suncord.git",
+        "url": "git+https://github.com/wazards123/Sunnycord.git",
         "directory": "packages/discord-types"
     },
     "dependencies": {

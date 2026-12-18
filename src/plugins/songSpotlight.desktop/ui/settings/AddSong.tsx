@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,12 +8,12 @@ import { BaseText } from "@components/BaseText";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { PlusIcon } from "@components/Icons";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { cl, logger } from "@plugins/songSpotlight.desktop/lib/utils";
 import { Native } from "@plugins/songSpotlight.desktop/service";
 import { parsers } from "@song-spotlight/api/handlers";
 import { Song } from "@song-spotlight/api/structs";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Clickable, closeModal, openModal, TextInput, useState } from "@webpack/common";
 
@@ -30,7 +30,7 @@ function AddSongModal({ modalProps, close, onAdd }: AddSongModalProps) {
 
     return (
         <ErrorBoundary>
-            <SuncordModal
+            <SunnycordModal
                 {...modalProps}
                 size="md"
                 title={t("Add a new song")}
@@ -83,7 +83,7 @@ function AddSongModal({ modalProps, close, onAdd }: AddSongModalProps) {
                         }}
                     />
                 </Flex>
-            </SuncordModal>
+            </SunnycordModal>
         </ErrorBoundary>
     );
 }

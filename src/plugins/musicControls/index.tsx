@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,8 +58,8 @@ export default definePlugin({
             replacement: {
                 // react.jsx)(AccountPanel, { ..., showTaglessAccountPanel: blah })
                 match: /(?<=\i\.jsxs?\)\()(\i),{(?=[^}]*?userTag:\i,occluded:)/,
-                // react.jsx(WrapperComponent, { SuncordOriginal: AccountPanel, ...
-                replace: "$self.PanelWrapper,{SuncordOriginal:$1,"
+                // react.jsx(WrapperComponent, { SunnycordOriginal: AccountPanel, ...
+                replace: "$self.PanelWrapper,{SunnycordOriginal:$1,"
             },
         },
         {
@@ -92,7 +92,7 @@ export default definePlugin({
         },
     ],
 
-    PanelWrapper({ SuncordOriginal, ...props }) {
+    PanelWrapper({ SunnycordOriginal, ...props }) {
         const { showTidalControls, showTidalLyrics, showSpotifyLyrics, showSpotifyControls, lyricsPosition } = settings.store;
         return (
             <>
@@ -112,7 +112,7 @@ export default definePlugin({
                     {showSpotifyLyrics && lyricsPosition === "below" && <SpotifyLyrics />}
                 </ErrorBoundary>
 
-                <SuncordOriginal {...props} />
+                <SunnycordOriginal {...props} />
             </>
         );
     },

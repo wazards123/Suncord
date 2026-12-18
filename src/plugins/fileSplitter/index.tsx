@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import "./style.css";
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import {
@@ -152,7 +152,7 @@ pause`;
     };
 
     return (
-        <SuncordModal {...modalProps} size="lg" title={t("🔪 File Splitter")}>
+        <SunnycordModal {...modalProps} size="lg" title={t("🔪 File Splitter")}>
             <ModalContent>
                 <div style={{ padding: "16px" }}>
                     <BaseText size="md" style={{ marginBottom: "16px" }}>
@@ -278,7 +278,7 @@ pause`;
                         {t("Close")}</Button>
                 </Flex>
             </ModalFooter>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/node
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,9 +48,9 @@ async function zipFolder(folder, output) {
  */
 const commonOptions = {
     ...commonOpts,
-    entryPoints: ["browser/Suncord.ts"],
+    entryPoints: ["browser/Sunnycord.ts"],
     format: "iife",
-    globalName: "Suncord",
+    globalName: "Sunnycord",
     external: ["~plugins", "~git-hash", "/assets/*"],
     target: ["esnext"],
     plugins: [
@@ -66,7 +66,7 @@ const commonOptions = {
         IS_REPORTER,
         IS_ANTI_CRASH_TEST,
         IS_DISCORD_DESKTOP: false,
-        IS_SUNCORD_DESKTOP: false,
+        IS_SUNNYCORD_DESKTOP: false,
         IS_UPDATER_DISABLED: true,
         VERSION,
         BUILD_TIMESTAMP
@@ -101,7 +101,7 @@ const buildConfigs = [
     {
         ...commonOptions,
         outfile: "dist/browser.js",
-        footer: { js: "//# sourceURL=file:///SuncordWeb" }
+        footer: { js: "//# sourceURL=file:///SunnycordWeb" }
     },
     {
         ...commonOptions,
@@ -110,7 +110,7 @@ const buildConfigs = [
             ...commonOptions.define,
             IS_EXTENSION: "true"
         },
-        footer: { js: "//# sourceURL=file:///SuncordWeb" }
+        footer: { js: "//# sourceURL=file:///SunnycordWeb" }
     },
     {
         ...commonOptions,
@@ -120,13 +120,13 @@ const buildConfigs = [
             IS_USERSCRIPT: "true",
             window: "unsafeWindow",
         },
-        outfile: "dist/Suncord.user.js",
+        outfile: "dist/Sunnycord.user.js",
         banner: {
             js: readFileSync("browser/userscript.meta.js", "utf-8").replace("%version%", `${VERSION}.${new Date().getTime()}`)
         },
         footer: {
-            // UserScripts get wrapped in an iife, so define Suncord prop on window that returns our local
-            js: "Object.defineProperty(unsafeWindow,'Suncord',{get:()=>Suncord});"
+            // UserScripts get wrapped in an iife, so define Sunnycord prop on window that returns our local
+            js: "Object.defineProperty(unsafeWindow,'Sunnycord',{get:()=>Sunnycord});"
         }
     }
 ];
@@ -163,8 +163,8 @@ async function loadDir(dir, basePath = "") {
  */
 async function buildExtension(target, files) {
     const entries = {
-        "dist/Suncord.js": await readFile("dist/extension.js"),
-        "dist/Suncord.css": await readFile("dist/extension.css"),
+        "dist/Sunnycord.js": await readFile("dist/extension.js"),
+        "dist/Sunnycord.css": await readFile("dist/extension.css"),
         ...await loadDir("dist/vendor/monaco", "dist/"),
         ...Object.fromEntries(await Promise.all(files.map(async f => {
             let content = await readFile(join("browser", f));
@@ -192,10 +192,10 @@ async function buildExtension(target, files) {
     console.info(`Unpacked Extension written to dist/${target}`);
 }
 
-const appendCssRuntime = readFile("dist/Suncord.user.css", "utf-8").then(content => {
+const appendCssRuntime = readFile("dist/Sunnycord.user.css", "utf-8").then(content => {
     const cssRuntime = `unsafeWindow._vcUserScriptRendererCss=${JSON.stringify(content)}`;
 
-    return appendFile("dist/Suncord.user.js", cssRuntime);
+    return appendFile("dist/Sunnycord.user.js", cssRuntime);
 });
 
 if (!process.argv.includes("--skip-extension")) {

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,9 +11,9 @@ import { Card } from "@components/Card";
 import { Microphone } from "@components/Icons";
 import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import { CloudUpload as TCloudUpload, RenderModalProps } from "@suncord/discord-types";
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { CloudUpload as TCloudUpload, RenderModalProps } from "@sunnycord/discord-types";
+import { CloudUploadPlatform } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
@@ -204,7 +204,7 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
     );
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={t("Record Voice Message")}
             actions={[{
@@ -259,6 +259,6 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
                     </Forms.FormText>
                 </Card>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

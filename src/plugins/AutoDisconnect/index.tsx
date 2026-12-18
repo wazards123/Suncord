@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings, useSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import type { Channel, User } from "@suncord/discord-types";
+import type { Channel, User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,12 +18,12 @@ import { IS_VANILLA, THEMES_DIR } from "./utils/constants";
 import { ensureSafePath } from "./utils/ensureSafePath";
 import { installExt } from "./utils/extensions";
 
-if (IS_SUNCORD_DESKTOP) preOpenRenderer();
+if (IS_SUNNYCORD_DESKTOP) preOpenRenderer();
 
-if (IS_SUNCORD_DESKTOP || !IS_VANILLA) {
+if (IS_SUNNYCORD_DESKTOP || !IS_VANILLA) {
     app.whenReady().then(() => {
-        protocol.handle("suncord", ({ url: unsafeUrl }) => {
-            let url = decodeURI(unsafeUrl).slice("suncord://".length).replace(/\?v=\d+$/, "");
+        protocol.handle("sunnycord", ({ url: unsafeUrl }) => {
+            let url = decodeURI(unsafeUrl).slice("sunnycord://".length).replace(/\?v=\d+$/, "");
 
             if (url.endsWith("/")) url = url.slice(0, -1);
 
@@ -45,11 +45,11 @@ if (IS_SUNCORD_DESKTOP || !IS_VANILLA) {
 
             switch (url) {
                 case "renderer.js.map":
-                case "suncordDesktopRenderer.js.map":
+                case "sunnycordDesktopRenderer.js.map":
                 case "preload.js.map":
-                case "suncordDesktopPreload.js.map":
+                case "sunnycordDesktopPreload.js.map":
                 case "patcher.js.map":
-                case "suncordDesktopMain.js.map":
+                case "sunnycordDesktopMain.js.map":
                     return net.fetch(pathToFileURL(join(__dirname, url)).toString());
                 default:
                     return new Response(null, {
@@ -61,8 +61,8 @@ if (IS_SUNCORD_DESKTOP || !IS_VANILLA) {
         try {
             if (RendererSettings.store.enableReactDevtools)
                 installExt("fmkadmapgofadopljbjfkapdkoienihi")
-                    .then(() => console.info("[Suncord] Installed React Developer Tools"))
-                    .catch(err => console.error("[Suncord] Failed to install React Developer Tools", err));
+                    .then(() => console.info("[Sunnycord] Installed React Developer Tools"))
+                    .catch(err => console.error("[Sunnycord] Failed to install React Developer Tools", err));
         } catch { }
 
 
@@ -75,7 +75,7 @@ if (IS_DISCORD_DESKTOP) {
 }
 
 /**
- * Suncord Desktop hands its Discord window over once it's made (see desktop/src/main.ts), for what the patcher does to
+ * Sunnycord Desktop hands its Discord window over once it's made (see desktop/src/main.ts), for what the patcher does to
  * Discord's own window that doesn't depend on the window's options
  */
 export function setupMainWindow(win: BrowserWindow) {

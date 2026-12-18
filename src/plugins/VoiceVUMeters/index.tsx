@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -66,7 +66,7 @@ interface AudioOutput {
 
 interface VoiceConnection {
     context: string;
-    // Web clients (browser, Suncord Desktop): one WebAudio stream per remote user.
+    // Web clients (browser, Sunnycord Desktop): one WebAudio stream per remote user.
     outputs?: Record<string, AudioOutput>;
     audioContext?: AudioContext;
     // Discord Desktop: native PCM bridge, with scalar stats as a fallback.

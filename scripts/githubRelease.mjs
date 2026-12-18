@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 // @ts-check
 
 // Publishes a release's downloads (the installers, the extension, the update files' archive) as a GitHub release of
-// wazards123/Suncord, tagged v<version>. suncord.com links to github.com/wazards123/Suncord/releases/latest/download/<file>
+// wazards123/Sunnycord, tagged v<version>. sunnycord.com links to github.com/wazards123/Sunnycord/releases/latest/download/<file>
 // instead of serving them itself: a site that hands out executables gets listed as a malware source by URL filters.
 //
 //   node scripts/githubRelease.mjs <version>      uploads dist/release/ again for a release that's already pushed
@@ -21,16 +21,16 @@ import { basename, dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const RELEASE_REPO = "wazards123/Suncord";
+export const RELEASE_REPO = "wazards123/Sunnycord";
 export const RELEASE_DIR = join(ROOT, "dist", "release");
 /** What dist/release/ holds after a release build, in the order the release page lists them */
 export const RELEASE_FILES = [
-    "SuncordInstaller.exe",
-    "SuncordInstaller.zip",
+    "SunnycordInstaller.exe",
+    "SunnycordInstaller.zip",
     // No macOS app: the prebuilt one in scripts/macInstaller still carries the old upstream links. macOS uses install.sh
-    "SuncordWeb.zip",
-    "SuncordWeb-Firefox.zip",
-    "SuncordFiles.tar.gz",
+    "SunnycordWeb.zip",
+    "SunnycordWeb-Firefox.zip",
+    "SunnycordFiles.tar.gz",
     "SHA256SUMS"
 ];
 
@@ -60,7 +60,7 @@ async function github(auth, url, init = {}) {
         headers: {
             Accept: "application/vnd.github+json",
             Authorization: `Bearer ${auth}`,
-            "User-Agent": "suncord-release",
+            "User-Agent": "sunnycord-release",
             "X-GitHub-Api-Version": "2022-11-28",
             ...init.headers
         }
@@ -81,11 +81,11 @@ export function releaseNotes({ changelog, version, intro, link }) {
     return `${intro}\n\n${section || `See [CHANGELOG.md](${link}).`}`;
 }
 
-const suncordNotes = (/** @type {string} */ version) => releaseNotes({
+const sunnycordNotes = (/** @type {string} */ version) => releaseNotes({
     changelog: join(ROOT, "CHANGELOG.md"),
     version,
-    intro: "Install from [suncord.com/download](https://github.com/wazards123/Suncord/releases/latest), or download a file below. Suncord updates itself after that.\n\n"
-        + "Check a download against SHA256SUMS, or against the signed version.json on [suncord.com/trust](https://github.com/wazards123/Suncord/releases/latest).",
+    intro: "Install from [sunnycord.com/download](https://github.com/wazards123/Sunnycord/releases/latest), or download a file below. Sunnycord updates itself after that.\n\n"
+        + "Check a download against SHA256SUMS, or against the signed version.json on [sunnycord.com/trust](https://github.com/wazards123/Sunnycord/releases/latest).",
     link: `https://github.com/${RELEASE_REPO}/blob/main/CHANGELOG.md`
 });
 
@@ -136,16 +136,16 @@ export async function publishGithubRelease({ repo = RELEASE_REPO, tag, name, not
     return `https://github.com/${repo}/releases/tag/${tag}`;
 }
 
-/** Suncord's own release v<version> at the given commit of wazards123/Suncord */
-export const publishSuncordRelease = (/** @type {string} */ version, /** @type {string} */ commit) =>
-    publishGithubRelease({ tag: `v${version}`, name: `Suncord ${version}`, notes: suncordNotes(version), target: commit });
+/** Sunnycord's own release v<version> at the given commit of wazards123/Sunnycord */
+export const publishSunnycordRelease = (/** @type {string} */ version, /** @type {string} */ commit) =>
+    publishGithubRelease({ tag: `v${version}`, name: `Sunnycord ${version}`, notes: sunnycordNotes(version), target: commit });
 
-export const DESKTOP_RELEASE_REPO = "Suncord/SuncordDesktop";
+export const DESKTOP_RELEASE_REPO = "Sunnycord/SunnycordDesktop";
 export const DESKTOP_RELEASE_DIR = join(ROOT, "dist", "release-desktop");
-export const DESKTOP_SETUP = "SuncordDesktopSetup.exe";
+export const DESKTOP_SETUP = "SunnycordDesktopSetup.exe";
 
 /**
- * Suncord Desktop's release in its own repository: dist/release-desktop goes up as the release <tag> (the one setup
+ * Sunnycord Desktop's release in its own repository: dist/release-desktop goes up as the release <tag> (the one setup
  * derives from the signed version), the local clone is pushed while the release is still a draft, since its manifest
  * names that zip, and then the release is published as the latest
  * @param {{ tag: string; version: string; zip: string; desktopRepo: string }} release
@@ -153,7 +153,7 @@ export const DESKTOP_SETUP = "SuncordDesktopSetup.exe";
 export const publishDesktopRelease = ({ tag, version, zip, desktopRepo }) => publishGithubRelease({
     repo: DESKTOP_RELEASE_REPO,
     tag,
-    name: `Suncord Desktop ${version}`,
+    name: `Sunnycord Desktop ${version}`,
     notes: releaseNotes({
         changelog: join(desktopRepo, "CHANGELOG.md"),
         version,
@@ -169,9 +169,9 @@ export const publishDesktopRelease = ({ tag, version, zip, desktopRepo }) => pub
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
     const [version] = process.argv.slice(2);
     if (version === "--desktop") {
-        // Suncord Desktop's release again, from what the last uploadRelease.mjs --desktop left in dist/
+        // Sunnycord Desktop's release again, from what the last uploadRelease.mjs --desktop left in dist/
         const build = JSON.parse(readFileSync(join(ROOT, "dist", "desktop-build.json"), "utf8"));
-        const desktopRepo = process.env.SUNCORD_DESKTOP_REPO ?? join(ROOT, "..", "suncord-desktop");
+        const desktopRepo = process.env.SUNNYCORD_DESKTOP_REPO ?? join(ROOT, "..", "sunnycord-desktop");
         console.log(await publishDesktopRelease({ tag: `desktop-${build.version}-electron${build.electron}`, version: build.version, zip: build.zip, desktopRepo }));
         process.exit(0);
     }
@@ -179,7 +179,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         console.error("Usage: node scripts/githubRelease.mjs <version> | --desktop");
         process.exit(1);
     }
-    const publicRepo = process.env.SUNCORD_PUBLIC_REPO ?? join(ROOT, "..", "suncord");
+    const publicRepo = process.env.SUNNYCORD_PUBLIC_REPO ?? join(ROOT, "..", "sunnycord");
     const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: publicRepo, encoding: "utf8" }).trim();
-    console.log(await publishSuncordRelease(version, commit));
+    console.log(await publishSunnycordRelease(version, commit));
 }

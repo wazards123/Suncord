@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 sadan
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { t } from "@utils/i18n";
 import { Button, closeModal, Menu, openModalLazy, Slider, TextInput, useState } from "@webpack/common";
 
@@ -94,7 +94,7 @@ export function makeContextItem(a: folderProp) {
             action={() => {
                 openModalLazy(async () => {
                     return props => (
-                        <SuncordModal
+                        <SunnycordModal
                             {...props}
                             size="sm"
                             title={t("Set a New Icon.")}
@@ -106,7 +106,7 @@ export function makeContextItem(a: folderProp) {
                                 marginTop: "1%"
                             }}>
                                 {t("You might have to hover the folder after setting in order for it to refresh.")}</div>
-                        </SuncordModal>
+                        </SunnycordModal>
                     );
                 },
                     {

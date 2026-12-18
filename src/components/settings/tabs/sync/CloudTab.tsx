@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -56,7 +56,7 @@ function CloudSetupSection() {
             <SectionHeading text={t("Cloud Integrations")} />
 
             <Paragraph size="md" className={Margins.bottom20}>
-                {t("Suncord comes with a cloud integration that adds goodies like settings sync across devices. It")}{" "}<Link href="https://vencord.dev/cloud/privacy">{t("respects your privacy")}</Link>{t(", and the")}{" "}<Link href="https://github.com/wazards123/Suncord">{t("source code")}</Link>{" "}{t("is AGPL 3.0 licensed so you can host it yourself.")}
+                {t("Sunnycord comes with a cloud integration that adds goodies like settings sync across devices. It")}{" "}<Link href="https://vencord.dev/cloud/privacy">{t("respects your privacy")}</Link>{t(", and the")}{" "}<Link href="https://github.com/wazards123/Sunnycord">{t("source code")}</Link>{" "}{t("is AGPL 3.0 licensed so you can host it yourself.")}
             </Paragraph>
             <FormSwitch
                 key="backend"
@@ -115,7 +115,7 @@ function SettingsSyncSection() {
                 <FormSwitch
                     key="cloud-sync"
                     title={t("Enable Settings Sync")}
-                    description={t("Save your Suncord settings to the cloud so you can easily keep them the same on all your devices")}
+                    description={t("Save your Sunnycord settings to the cloud so you can easily keep them the same on all your devices")}
                     value={cloud.settingsSync}
                     onChange={v => { cloud.settingsSync = v; }}
                     disabled={!cloud.authenticated}

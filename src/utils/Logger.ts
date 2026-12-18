@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -34,13 +34,13 @@ export class Logger {
     private _log(level: "log" | "error" | "warn" | "info" | "debug", levelColor: string, rawArgs: any[], customFmt = "") {
         const args = rawArgs.map(scrub);
 
-        if (IS_REPORTER && IS_WEB && !IS_SUNCORD_DESKTOP) {
-            console[level]("[Suncord]", `${this.name}:`, ...args);
+        if (IS_REPORTER && IS_WEB && !IS_SUNNYCORD_DESKTOP) {
+            console[level]("[Sunnycord]", `${this.name}:`, ...args);
             return;
         }
 
         console[level](
-            `%c Suncord %c %c ${this.name} ${customFmt}`,
+            `%c Sunnycord %c %c ${this.name} ${customFmt}`,
             `background: ${levelColor}; color: black; font-weight: bold; border-radius: 5px;`,
             "",
             `background: ${this.color}; color: black; font-weight: bold; border-radius: 5px;`

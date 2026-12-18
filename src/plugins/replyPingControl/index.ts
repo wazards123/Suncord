@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated, MrDiamond, ant0n, and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { MessageJSON } from "@suncord/discord-types";
+import { MessageJSON } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { MessageStore, UserStore } from "@webpack/common";

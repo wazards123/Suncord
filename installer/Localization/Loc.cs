@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace SuncordInstaller.Localization
+namespace SunnycordInstaller.Localization
 {
     public sealed class LanguageOption
     {
@@ -145,11 +145,11 @@ namespace SuncordInstaller.Localization
 
             // Intro and language screen
             Add("app.title",
-                "Suncord Installer",
-                "Suncord Kurulumu",
-                "Установщик Suncord",
-                "Instalador de Suncord",
-                "Installateur Suncord");
+                "Sunnycord Installer",
+                "Sunnycord Kurulumu",
+                "Установщик Sunnycord",
+                "Instalador de Sunnycord",
+                "Installateur Sunnycord");
 
             Add("app.subtitle",
                 "A lightweight, friendly Discord mod",
@@ -195,11 +195,11 @@ namespace SuncordInstaller.Localization
                 "Il semble que vous veniez de {0}.");
 
             Add("mig.banner.prompt",
-                "You came over from {0}. Want Suncord to bring your settings along?",
-                "{0} kullanıyormuşsun. Suncord ayarlarını da beraberinde getirsin mi?",
-                "Вы пришли с {0}. Перенести ваши настройки в Suncord?",
-                "Vienes de {0}. ¿Quieres que Suncord traiga tus ajustes contigo?",
-                "Vous venez de {0}. Suncord peut emporter vos paramètres, ça vous dit ?");
+                "You came over from {0}. Want Sunnycord to bring your settings along?",
+                "{0} kullanıyormuşsun. Sunnycord ayarlarını da beraberinde getirsin mi?",
+                "Вы пришли с {0}. Перенести ваши настройки в Sunnycord?",
+                "Vienes de {0}. ¿Quieres que Sunnycord traiga tus ajustes contigo?",
+                "Vous venez de {0}. Sunnycord peut emporter vos paramètres, ça vous dit ?");
 
             Add("mig.card.title",
                 "Pack your settings?",
@@ -209,11 +209,11 @@ namespace SuncordInstaller.Localization
                 "On fait vos valises ?");
 
             Add("mig.card.body",
-                "Your previous settings were found. You can import compatible preferences and plugin configurations into Suncord.",
-                "Önceki ayarların bulundu. Uyumlu tercihlerini, temalarını ve eklenti yapılandırmalarını Suncord'a aktarabilirsin.",
-                "Найдены ваши предыдущие настройки. Вы можете импортировать совместимые параметры и конфигурации плагинов в Suncord.",
-                "Se encontraron tus ajustes anteriores. Puedes importar las preferencias compatibles y configuraciones de plugins en Suncord.",
-                "Vos anciens paramètres ont été trouvés. Vous pouvez importer vos préférences et configurations de plugins compatibles dans Suncord.");
+                "Your previous settings were found. You can import compatible preferences and plugin configurations into Sunnycord.",
+                "Önceki ayarların bulundu. Uyumlu tercihlerini, temalarını ve eklenti yapılandırmalarını Sunnycord'a aktarabilirsin.",
+                "Найдены ваши предыдущие настройки. Вы можете импортировать совместимые параметры и конфигурации плагинов в Sunnycord.",
+                "Se encontraron tus ajustes anteriores. Puedes importar las preferencias compatibles y configuraciones de plugins en Sunnycord.",
+                "Vos anciens paramètres ont été trouvés. Vous pouvez importer vos préférences et configurations de plugins compatibles dans Sunnycord.");
 
             Add("mig.card.stats",
                 "{0} plugins and {1} themes can come along. A backup is made first, just in case.",
@@ -252,26 +252,26 @@ namespace SuncordInstaller.Localization
 
             // Client choice and install mode
             Add("main.title",
-                "Where should Suncord live?",
-                "Suncord nereye yerleşsin?",
-                "Где поселится Suncord?",
-                "¿Dónde vivirá Suncord?",
-                "Où installer Suncord ?");
+                "Where should Sunnycord live?",
+                "Sunnycord nereye yerleşsin?",
+                "Где поселится Sunnycord?",
+                "¿Dónde vivirá Sunnycord?",
+                "Où installer Sunnycord ?");
 
             Add("main.subtitle",
-                "Pick the Discords you want Suncord on.",
-                "Suncord'un geleceği Discord'ları seç.",
-                "Выберите, в какие Discord установить Suncord.",
-                "Elige en qué Discord quieres Suncord.",
-                "Choisissez les Discord qui auront Suncord.");
+                "Pick the Discords you want Sunnycord on.",
+                "Sunnycord'un geleceği Discord'ları seç.",
+                "Выберите, в какие Discord установить Sunnycord.",
+                "Elige en qué Discord quieres Sunnycord.",
+                "Choisissez les Discord qui auront Sunnycord.");
 
-            // Under the install list and on Suncord Desktop's setup: what goes over the network (suncord.com/code-signing-policy)
+            // Under the install list and on Sunnycord Desktop's setup: what goes over the network (sunnycord.com/code-signing-policy)
             Add("privacy.note",
-                "Suncord sends nothing to us. It checks GitHub for updates (Settings > Updater decides whether they install on their own), and plugins you turn on may use their own services.",
-                "Suncord bize hiçbir şey göndermez. Güncellemeler için GitHub'a bakar (kendiliğinden kurulup kurulmayacaklarını Ayarlar > Updater'dan seçersin) ve açtığın eklentiler kendi servislerini kullanabilir.",
-                "Suncord ничего нам не отправляет. Он проверяет обновления на GitHub (ставятся ли они сами, решается в Настройках > Updater), а включённые вами плагины могут обращаться к своим сервисам.",
-                "Suncord no nos envía nada. Busca actualizaciones en GitHub (en Ajustes > Updater decides si se instalan solas) y los plugins que actives pueden usar sus propios servicios.",
-                "Suncord ne nous envoie rien. Il cherche les mises à jour sur GitHub (Paramètres > Updater décide si elles s'installent toutes seules), et les plugins que vous activez peuvent utiliser leurs propres services.");
+                "Sunnycord sends nothing to us. It checks GitHub for updates (Settings > Updater decides whether they install on their own), and plugins you turn on may use their own services.",
+                "Sunnycord bize hiçbir şey göndermez. Güncellemeler için GitHub'a bakar (kendiliğinden kurulup kurulmayacaklarını Ayarlar > Updater'dan seçersin) ve açtığın eklentiler kendi servislerini kullanabilir.",
+                "Sunnycord ничего нам не отправляет. Он проверяет обновления на GitHub (ставятся ли они сами, решается в Настройках > Updater), а включённые вами плагины могут обращаться к своим сервисам.",
+                "Sunnycord no nos envía nada. Busca actualizaciones en GitHub (en Ajustes > Updater decides si se instalan solas) y los plugins que actives pueden usar sus propios servicios.",
+                "Sunnycord ne nous envoie rien. Il cherche les mises à jour sur GitHub (Paramètres > Updater décide si elles s'installent toutes seules), et les plugins que vous activez peuvent utiliser leurs propres services.");
 
             Add("tab.install",
                 "Install",
@@ -323,32 +323,32 @@ namespace SuncordInstaller.Localization
                 "Rouvrir Discord à la fin");
 
             Add("action.install",
-                "Install Suncord",
-                "Suncord'u Kur",
-                "Установить Suncord",
-                "Instalar Suncord",
-                "Installer Suncord");
+                "Install Sunnycord",
+                "Sunnycord'u Kur",
+                "Установить Sunnycord",
+                "Instalar Sunnycord",
+                "Installer Sunnycord");
 
             Add("action.update",
-                "Update Suncord",
-                "Suncord'u Güncelle",
-                "Обновить Suncord",
-                "Actualizar Suncord",
-                "Mettre à jour Suncord");
+                "Update Sunnycord",
+                "Sunnycord'u Güncelle",
+                "Обновить Sunnycord",
+                "Actualizar Sunnycord",
+                "Mettre à jour Sunnycord");
 
             Add("action.repair",
-                "Repair Suncord",
+                "Repair Sunnycord",
                 "Kurulumu Onar",
-                "Восстановить Suncord",
-                "Reparar Suncord",
-                "Réparer Suncord");
+                "Восстановить Sunnycord",
+                "Reparar Sunnycord",
+                "Réparer Sunnycord");
 
             Add("action.uninstall",
-                "Uninstall Suncord",
-                "Suncord'u Kaldır",
-                "Удалить Suncord",
-                "Desinstalar Suncord",
-                "Désinstaller Suncord");
+                "Uninstall Sunnycord",
+                "Sunnycord'u Kaldır",
+                "Удалить Sunnycord",
+                "Desinstalar Sunnycord",
+                "Désinstaller Sunnycord");
 
             Add("action.cancel",
                 "Cancel",
@@ -360,12 +360,12 @@ namespace SuncordInstaller.Localization
             // Badges and card states
             Add("card.running", "Running", "Çalışıyor", "Запущен", "Abierto", "En cours");
             Add("card.closed", "Closed", "Kapalı", "Закрыт", "Cerrado", "Fermé");
-            Add("card.status.suncord",
-                "Has Suncord",
-                "Suncord'lu",
-                "С Suncord",
-                "Con Suncord",
-                "Avec Suncord");
+            Add("card.status.sunnycord",
+                "Has Sunnycord",
+                "Sunnycord'lu",
+                "С Sunnycord",
+                "Con Sunnycord",
+                "Avec Sunnycord");
             Add("card.status.vanilla",
                 "Ready",
                 "Hazır",
@@ -396,32 +396,32 @@ namespace SuncordInstaller.Localization
 
             // Progress and done screens
             Add("prog.installingTitle",
-                "Installing Suncord",
-                "Suncord Kuruluyor",
-                "Установка Suncord",
-                "Instalando Suncord",
-                "Installation d'Suncord");
+                "Installing Sunnycord",
+                "Sunnycord Kuruluyor",
+                "Установка Sunnycord",
+                "Instalando Sunnycord",
+                "Installation d'Sunnycord");
 
             Add("prog.updatingTitle",
-                "Updating Suncord",
-                "Suncord Güncelleniyor",
-                "Обновление Suncord",
-                "Actualizando Suncord",
-                "Mise à jour d'Suncord");
+                "Updating Sunnycord",
+                "Sunnycord Güncelleniyor",
+                "Обновление Sunnycord",
+                "Actualizando Sunnycord",
+                "Mise à jour d'Sunnycord");
 
             Add("prog.repairingTitle",
-                "Repairing Suncord",
-                "Suncord Onarılıyor",
-                "Восстановление Suncord",
-                "Reparando Suncord",
-                "Réparation d'Suncord");
+                "Repairing Sunnycord",
+                "Sunnycord Onarılıyor",
+                "Восстановление Sunnycord",
+                "Reparando Sunnycord",
+                "Réparation d'Sunnycord");
 
             Add("prog.uninstallingTitle",
                 "Restoring Vanilla Discord",
                 "Orijinal Discord'a Dönülüyor",
-                "Удаление Suncord",
+                "Удаление Sunnycord",
                 "Restaurando Discord",
-                "Désinstallation d'Suncord");
+                "Désinstallation d'Sunnycord");
 
             Add("status.preparingInstall",
                 "Fluffing the pillows...",
@@ -455,25 +455,25 @@ namespace SuncordInstaller.Localization
                 "Dejando todo como estaba...",
                 "On remet tout comme avant...");
             Add("status.checkingRelease",
-                "Checking the installed Suncord {0} against the current release...",
-                "Kurulu Suncord {0} güncel sürümle karşılaştırılıyor...",
-                "Сверяем установленный Suncord {0} с текущим выпуском...",
-                "Comprobando el Suncord {0} instalado con la versión actual...",
-                "Vérification de l'Suncord {0} installé avec la version actuelle...");
+                "Checking the installed Sunnycord {0} against the current release...",
+                "Kurulu Sunnycord {0} güncel sürümle karşılaştırılıyor...",
+                "Сверяем установленный Sunnycord {0} с текущим выпуском...",
+                "Comprobando el Sunnycord {0} instalado con la versión actual...",
+                "Vérification de l'Sunnycord {0} installé avec la version actuelle...");
             Add("status.keepingNewer",
-                "Keeping Suncord {0}, newer than this installer's {1}...",
-                "Suncord {0} korunuyor, bu installer'daki {1} sürümünden yeni...",
-                "Оставляем Suncord {0}: он новее, чем {1} в установщике...",
-                "Conservando Suncord {0}, más nuevo que el {1} de este instalador...",
-                "On garde Suncord {0}, plus récent que la {1} de cet installateur...");
+                "Keeping Sunnycord {0}, newer than this installer's {1}...",
+                "Sunnycord {0} korunuyor, bu installer'daki {1} sürümünden yeni...",
+                "Оставляем Sunnycord {0}: он новее, чем {1} в установщике...",
+                "Conservando Sunnycord {0}, más nuevo que el {1} de este instalador...",
+                "On garde Sunnycord {0}, plus récent que la {1} de cet installateur...");
             Add("status.waitingLockedFile", "Waiting for locked file: {0}", "Kilitli dosya bekleniyor: {0}", "Ожидание файла: {0}", "Esperando archivo: {0}", "Attente du fichier : {0}");
 
             Add("status.installComplete",
-                "All set! Suncord is here",
-                "Hepsi tamam! Suncord burada",
-                "Готово! Suncord на месте",
-                "¡Listo! Suncord ya está aquí",
-                "Et voilà ! Suncord est là");
+                "All set! Sunnycord is here",
+                "Hepsi tamam! Sunnycord burada",
+                "Готово! Sunnycord на месте",
+                "¡Listo! Sunnycord ya está aquí",
+                "Et voilà ! Sunnycord est là");
             Add("status.updateComplete",
                 "Fresh and updated!",
                 "Tertemiz güncellendi!",
@@ -494,25 +494,25 @@ namespace SuncordInstaller.Localization
                 "Retour au Discord d'origine");
 
             Add("done.banner.installed",
-                "Suncord is on {0} Discord install(s). Open Discord and say hi!",
-                "Suncord {0} Discord kurulumunda hazır. Discord'u aç ve merhaba de!",
-                "Suncord установлен ({0}). Откройте Discord и поздоровайтесь!",
-                "Suncord está en {0} Discord. ¡Abre Discord y saluda!",
-                "Suncord est sur {0} Discord. Ouvrez Discord et dites bonjour !");
+                "Sunnycord is on {0} Discord install(s). Open Discord and say hi!",
+                "Sunnycord {0} Discord kurulumunda hazır. Discord'u aç ve merhaba de!",
+                "Sunnycord установлен ({0}). Откройте Discord и поздоровайтесь!",
+                "Sunnycord está en {0} Discord. ¡Abre Discord y saluda!",
+                "Sunnycord est sur {0} Discord. Ouvrez Discord et dites bonjour !");
 
             Add("done.banner.keptNewer",
-                "Your Suncord {0} is newer than this installer ({1}), so it stayed. Discord is hooked up again on {2} install(s).",
-                "Suncord {0} bu installer'dan ({1}) daha yeni, o yüzden korundu. Discord {2} kurulumda yeniden bağlandı.",
-                "Ваш Suncord {0} новее этого установщика ({1}), поэтому он оставлен. Discord снова подключён ({2}).",
-                "Tu Suncord {0} es más nuevo que este instalador ({1}), así que se quedó. Discord está conectado de nuevo en {2}.",
-                "Votre Suncord {0} est plus récent que cet installateur ({1}), il a donc été gardé. Discord est reconnecté sur {2}.");
+                "Your Sunnycord {0} is newer than this installer ({1}), so it stayed. Discord is hooked up again on {2} install(s).",
+                "Sunnycord {0} bu installer'dan ({1}) daha yeni, o yüzden korundu. Discord {2} kurulumda yeniden bağlandı.",
+                "Ваш Sunnycord {0} новее этого установщика ({1}), поэтому он оставлен. Discord снова подключён ({2}).",
+                "Tu Sunnycord {0} es más nuevo que este instalador ({1}), así que se quedó. Discord está conectado de nuevo en {2}.",
+                "Votre Sunnycord {0} est plus récent que cet installateur ({1}), il a donc été gardé. Discord est reconnecté sur {2}.");
 
             Add("done.banner.uninstalled",
-                "Suncord is off {0} Discord install(s). Your Suncord settings are kept.",
-                "Suncord {0} Discord kurulumundan kaldırıldı. Suncord ayarların duruyor.",
-                "Suncord удалён ({0}). Настройки Suncord сохранены.",
-                "Suncord se quitó de {0} Discord. Tus ajustes de Suncord se conservan.",
-                "Suncord a été retiré de {0} Discord. Vos réglages Suncord sont conservés.");
+                "Sunnycord is off {0} Discord install(s). Your Sunnycord settings are kept.",
+                "Sunnycord {0} Discord kurulumundan kaldırıldı. Sunnycord ayarların duruyor.",
+                "Sunnycord удалён ({0}). Настройки Sunnycord сохранены.",
+                "Sunnycord se quitó de {0} Discord. Tus ajustes de Sunnycord se conservan.",
+                "Sunnycord a été retiré de {0} Discord. Vos réglages Sunnycord sont conservés.");
 
             Add("done.banner.migrated",
                 "Brought over {0} plugins, {1} preferences and {2} themes from {3}.",
@@ -551,11 +551,11 @@ namespace SuncordInstaller.Localization
                 "On remplace {0} ?");
 
             Add("conflict.message",
-                "{0} is living in {1} right now. Suncord will gently move it aside and take its spot. Your {0} settings stay untouched.",
-                "{0} şu an {1} içinde yaşıyor. Suncord onu nazikçe kenara alıp yerine geçecek. {0} ayarlarına hiç dokunulmaz.",
-                "{0} сейчас живёт в {1}. Suncord аккуратно подвинет его и займёт место. Настройки {0} останутся как есть.",
-                "{0} vive ahora en {1}. Suncord lo apartará con cuidado y ocupará su lugar. Tus ajustes de {0} no se tocan.",
-                "{0} habite dans {1} en ce moment. Suncord va le pousser doucement et prendre sa place. Vos paramètres {0} restent intacts.");
+                "{0} is living in {1} right now. Sunnycord will gently move it aside and take its spot. Your {0} settings stay untouched.",
+                "{0} şu an {1} içinde yaşıyor. Sunnycord onu nazikçe kenara alıp yerine geçecek. {0} ayarlarına hiç dokunulmaz.",
+                "{0} сейчас живёт в {1}. Sunnycord аккуратно подвинет его и займёт место. Настройки {0} останутся как есть.",
+                "{0} vive ahora en {1}. Sunnycord lo apartará con cuidado y ocupará su lugar. Tus ajustes de {0} no se tocan.",
+                "{0} habite dans {1} en ce moment. Sunnycord va le pousser doucement et prendre sa place. Vos paramètres {0} restent intacts.");
 
             Add("conflict.btn.confirm",
                 "Swap and install",
@@ -584,11 +584,11 @@ namespace SuncordInstaller.Localization
                 "No quedó nada a medias. Todo está como antes.",
                 "Rien n'est resté à moitié fait. Tout est comme avant.");
             Add("err.cancelled.uninstallBody",
-                "Installs that were already done are plain Discord again; the rest still have Suncord.",
-                "Bitmiş kurulumlar yeniden sade Discord; diğerlerinde Suncord duruyor.",
-                "Уже обработанные установки снова обычный Discord, в остальных Suncord остался.",
-                "Las instalaciones ya terminadas vuelven a ser Discord normal; las demás siguen con Suncord.",
-                "Les installations déjà traitées sont revenues à Discord d'origine ; les autres gardent Suncord.");
+                "Installs that were already done are plain Discord again; the rest still have Sunnycord.",
+                "Bitmiş kurulumlar yeniden sade Discord; diğerlerinde Sunnycord duruyor.",
+                "Уже обработанные установки снова обычный Discord, в остальных Sunnycord остался.",
+                "Las instalaciones ya terminadas vuelven a ser Discord normal; las demás siguen con Sunnycord.",
+                "Les installations déjà traitées sont revenues à Discord d'origine ; les autres gardent Sunnycord.");
             Add("err.rollbackFailed",
                 "Not everything could be put back. Run Repair, or reinstall Discord if it won't start.",
                 "Her şey eski haline döndürülemedi. Onar'ı çalıştır; Discord açılmazsa Discord'u yeniden kur.",
@@ -609,11 +609,11 @@ namespace SuncordInstaller.Localization
                 "Faltan permisos",
                 "Il faut un peu plus de droits");
             Add("err.permission.body",
-                "Suncord can't write to '{0}'. Right-click the installer and choose Run as administrator.",
-                "Suncord '{0}' konumuna yazamıyor. Kurulum dosyasına sağ tıklayıp Yönetici olarak çalıştır'ı seç.",
-                "Suncord не может записать в «{0}». Нажмите правой кнопкой на установщик и выберите «Запуск от имени администратора».",
-                "Suncord no puede escribir en '{0}'. Haz clic derecho en el instalador y elige Ejecutar como administrador.",
-                "Suncord ne peut pas écrire dans « {0} ». Faites un clic droit sur l'installateur et choisissez Exécuter en tant qu'administrateur.");
+                "Sunnycord can't write to '{0}'. Right-click the installer and choose Run as administrator.",
+                "Sunnycord '{0}' konumuna yazamıyor. Kurulum dosyasına sağ tıklayıp Yönetici olarak çalıştır'ı seç.",
+                "Sunnycord не может записать в «{0}». Нажмите правой кнопкой на установщик и выберите «Запуск от имени администратора».",
+                "Sunnycord no puede escribir en '{0}'. Haz clic derecho en el instalador y elige Ejecutar como administrador.",
+                "Sunnycord ne peut pas écrire dans « {0} ». Faites un clic droit sur l'installateur et choisissez Exécuter en tant qu'administrateur.");
 
             Add("err.locked.title",
                 "Discord is still busy",
@@ -653,7 +653,7 @@ namespace SuncordInstaller.Localization
             Add("mig.reason.compatiblePlugin", "Supported plugin", "Desteklenen eklenti", "Поддерживаемый плагин", "Plugin compatible", "Plugin pris en charge");
             Add("mig.reason.compatibleCss", "QuickCSS stylesheet", "QuickCSS stil dosyası", "Стили QuickCSS", "Hoja QuickCSS", "Feuille QuickCSS");
             Add("mig.reason.compatibleTheme", "CSS Theme", "CSS Teması", "Тема CSS", "Tema CSS", "Thème CSS");
-            Add("mig.reason.unsupportedPlugin", "Not in Suncord", "Suncord'da yok", "Нет в Suncord", "No está en Suncord", "Absent d'Suncord");
+            Add("mig.reason.unsupportedPlugin", "Not in Sunnycord", "Sunnycord'da yok", "Нет в Sunnycord", "No está en Sunnycord", "Absent d'Sunnycord");
             Add("mig.reason.clientSpecificSetting", "Client-specific flag", "İstemciye özgü ayar", "Опция другого клиента", "Opción de otro cliente", "Option spécifique");
             Add("mig.reason.cloudAuth", "External cloud token (skipped)", "Harici bulut anahtarı (atlandı)", "Токен облака (пропущен)", "Token en la nube (omitido)", "Jeton cloud (ignoré)");
             Add("mig.reason.bdPluginFormat", "BetterDiscord JS incompatible", "BetterDiscord JS uyumsuz", "BD JS несовместим", "BD JS incompatible", "BD JS incompatible");
@@ -673,35 +673,35 @@ namespace SuncordInstaller.Localization
                 "Aún no hay copias. Se guarda una automáticamente antes de mover ajustes.",
                 "Pas encore de copie. Une est faite automatiquement avant tout transfert.");
 
-            // Suncord Desktop's setup (UI/DesktopSetupWindow.cs)
-            Add("desktop.tagline", "Discord in Suncord's own window: lighter than Discord's app, with all of Suncord's plugins and themes.", "Discord, Suncord'un kendi penceresinde: Discord uygulamasından hafif, Suncord'un tüm eklentileri ve temalarıyla.", "Discord в собственном окне Suncord: легче приложения Discord, со всеми плагинами и темами Suncord.", "Discord en la ventana propia de Suncord: más ligero que la app de Discord, con todos los plugins y temas de Suncord.", "Discord dans la fenêtre d'Suncord : plus léger que l'appli Discord, avec tous les plugins et thèmes d'Suncord.");
-            Add("desktop.note", "Windows 10 and 11, 64-bit. A 140 MB download. Your Suncord settings come along.", "Windows 10 ve 11, 64 bit. 140 MB'lık bir indirme. Suncord ayarların da gelir.", "Windows 10 и 11, 64 бит. Загрузка 140 МБ. Настройки Suncord переносятся.", "Windows 10 y 11, 64 bits. Una descarga de 140 MB. Tus ajustes de Suncord vienen contigo.", "Windows 10 et 11, 64 bits. Un téléchargement de 140 Mo. Vos réglages Suncord suivent.");
-            Add("desktop.btn.install", "Install Suncord Desktop", "Suncord Desktop'ı kur", "Установить Suncord Desktop", "Instalar Suncord Desktop", "Installer Suncord Desktop");
-            Add("desktop.btn.update", "Update Suncord Desktop", "Suncord Desktop'ı güncelle", "Обновить Suncord Desktop", "Actualizar Suncord Desktop", "Mettre à jour Suncord Desktop");
-            Add("desktop.btn.remove", "Remove Suncord Desktop", "Suncord Desktop'ı kaldır", "Удалить Suncord Desktop", "Quitar Suncord Desktop", "Supprimer Suncord Desktop");
-            Add("desktop.btn.open", "Open Suncord Desktop", "Suncord Desktop'ı aç", "Открыть Suncord Desktop", "Abrir Suncord Desktop", "Ouvrir Suncord Desktop");
+            // Sunnycord Desktop's setup (UI/DesktopSetupWindow.cs)
+            Add("desktop.tagline", "Discord in Sunnycord's own window: lighter than Discord's app, with all of Sunnycord's plugins and themes.", "Discord, Sunnycord'un kendi penceresinde: Discord uygulamasından hafif, Sunnycord'un tüm eklentileri ve temalarıyla.", "Discord в собственном окне Sunnycord: легче приложения Discord, со всеми плагинами и темами Sunnycord.", "Discord en la ventana propia de Sunnycord: más ligero que la app de Discord, con todos los plugins y temas de Sunnycord.", "Discord dans la fenêtre d'Sunnycord : plus léger que l'appli Discord, avec tous les plugins et thèmes d'Sunnycord.");
+            Add("desktop.note", "Windows 10 and 11, 64-bit. A 140 MB download. Your Sunnycord settings come along.", "Windows 10 ve 11, 64 bit. 140 MB'lık bir indirme. Sunnycord ayarların da gelir.", "Windows 10 и 11, 64 бит. Загрузка 140 МБ. Настройки Sunnycord переносятся.", "Windows 10 y 11, 64 bits. Una descarga de 140 MB. Tus ajustes de Sunnycord vienen contigo.", "Windows 10 et 11, 64 bits. Un téléchargement de 140 Mo. Vos réglages Sunnycord suivent.");
+            Add("desktop.btn.install", "Install Sunnycord Desktop", "Sunnycord Desktop'ı kur", "Установить Sunnycord Desktop", "Instalar Sunnycord Desktop", "Installer Sunnycord Desktop");
+            Add("desktop.btn.update", "Update Sunnycord Desktop", "Sunnycord Desktop'ı güncelle", "Обновить Sunnycord Desktop", "Actualizar Sunnycord Desktop", "Mettre à jour Sunnycord Desktop");
+            Add("desktop.btn.remove", "Remove Sunnycord Desktop", "Sunnycord Desktop'ı kaldır", "Удалить Sunnycord Desktop", "Quitar Sunnycord Desktop", "Supprimer Sunnycord Desktop");
+            Add("desktop.btn.open", "Open Sunnycord Desktop", "Sunnycord Desktop'ı aç", "Открыть Sunnycord Desktop", "Abrir Sunnycord Desktop", "Ouvrir Sunnycord Desktop");
             Add("desktop.btn.close", "Close", "Kapat", "Закрыть", "Cerrar", "Fermer");
             Add("desktop.btn.retry", "Try again", "Tekrar dene", "Повторить", "Reintentar", "Réessayer");
             Add("desktop.btn.cancel", "Cancel", "Vazgeç", "Отмена", "Cancelar", "Annuler");
-            Add("desktop.done.title", "Suncord Desktop is ready", "Suncord Desktop hazır", "Suncord Desktop готов", "Suncord Desktop está listo", "Suncord Desktop est prêt");
+            Add("desktop.done.title", "Sunnycord Desktop is ready", "Sunnycord Desktop hazır", "Sunnycord Desktop готов", "Sunnycord Desktop está listo", "Sunnycord Desktop est prêt");
             Add("desktop.done.body", "It's in the Start menu and updates itself from now on.", "Başlat menüsünde. Bundan sonra kendini kendisi günceller.", "Он в меню «Пуск» и дальше обновляется сам.", "Está en el menú Inicio y a partir de ahora se actualiza solo.", "Il est dans le menu Démarrer et se met à jour tout seul désormais.");
-            Add("desktop.remove.title", "Remove Suncord Desktop?", "Suncord Desktop kaldırılsın mı?", "Удалить Suncord Desktop?", "¿Quitar Suncord Desktop?", "Supprimer Suncord Desktop ?");
-            Add("desktop.remove.body", "The app and its shortcuts go. Suncord in Discord's own app stays as it is.", "Uygulama ve kısayolları silinir. Discord uygulamasındaki Suncord olduğu gibi kalır.", "Приложение и его ярлыки будут удалены. Suncord в приложении Discord останется как есть.", "Se borran la app y sus accesos directos. Suncord en la app de Discord se queda como está.", "L'appli et ses raccourcis sont supprimés. Suncord dans l'appli Discord reste tel quel.");
+            Add("desktop.remove.title", "Remove Sunnycord Desktop?", "Sunnycord Desktop kaldırılsın mı?", "Удалить Sunnycord Desktop?", "¿Quitar Sunnycord Desktop?", "Supprimer Sunnycord Desktop ?");
+            Add("desktop.remove.body", "The app and its shortcuts go. Sunnycord in Discord's own app stays as it is.", "Uygulama ve kısayolları silinir. Discord uygulamasındaki Sunnycord olduğu gibi kalır.", "Приложение и его ярлыки будут удалены. Sunnycord в приложении Discord останется как есть.", "Se borran la app y sus accesos directos. Sunnycord en la app de Discord se queda como está.", "L'appli et ses raccourcis sont supprimés. Sunnycord dans l'appli Discord reste tel quel.");
             Add("desktop.remove.data", "Also delete its sign-in, settings and themes", "Oturumunu, ayarlarını ve temalarını da sil", "Удалить также вход, настройки и темы", "Borrar también la sesión, los ajustes y los temas", "Supprimer aussi la connexion, les réglages et les thèmes");
-            Add("desktop.removed.title", "Suncord Desktop was removed", "Suncord Desktop kaldırıldı", "Suncord Desktop удалён", "Suncord Desktop se ha quitado", "Suncord Desktop a été supprimé");
+            Add("desktop.removed.title", "Sunnycord Desktop was removed", "Sunnycord Desktop kaldırıldı", "Sunnycord Desktop удалён", "Sunnycord Desktop se ha quitado", "Sunnycord Desktop a été supprimé");
             Add("desktop.err.title", "Couldn't finish", "Tamamlanamadı", "Не удалось завершить", "No se pudo terminar", "Impossible de terminer");
             Add("desktop.status.checking", "Checking the release…", "Sürüm denetleniyor…", "Проверка выпуска…", "Comprobando la versión…", "Vérification de la version…");
-            Add("desktop.status.downloading", "Downloading Suncord Desktop…", "Suncord Desktop indiriliyor…", "Загрузка Suncord Desktop…", "Descargando Suncord Desktop…", "Téléchargement d'Suncord Desktop…");
+            Add("desktop.status.downloading", "Downloading Sunnycord Desktop…", "Sunnycord Desktop indiriliyor…", "Загрузка Sunnycord Desktop…", "Descargando Sunnycord Desktop…", "Téléchargement d'Sunnycord Desktop…");
             Add("desktop.status.unpacking", "Unpacking…", "Dosyalar çıkarılıyor…", "Распаковка…", "Descomprimiendo…", "Décompression…");
-            Add("desktop.status.files", "Getting the newest Suncord…", "En yeni Suncord alınıyor…", "Получение новейшего Suncord…", "Obteniendo el Suncord más reciente…", "Récupération du dernier Suncord…");
-            Add("desktop.status.closing", "Closing Suncord Desktop…", "Suncord Desktop kapatılıyor…", "Закрытие Suncord Desktop…", "Cerrando Suncord Desktop…", "Fermeture d'Suncord Desktop…");
+            Add("desktop.status.files", "Getting the newest Sunnycord…", "En yeni Sunnycord alınıyor…", "Получение новейшего Sunnycord…", "Obteniendo el Sunnycord más reciente…", "Récupération du dernier Sunnycord…");
+            Add("desktop.status.closing", "Closing Sunnycord Desktop…", "Sunnycord Desktop kapatılıyor…", "Закрытие Sunnycord Desktop…", "Cerrando Sunnycord Desktop…", "Fermeture d'Sunnycord Desktop…");
             Add("desktop.status.installing", "Installing…", "Kuruluyor…", "Установка…", "Instalando…", "Installation…");
             Add("desktop.status.shortcuts", "Adding it to the Start menu…", "Başlat menüsüne ekleniyor…", "Добавление в меню «Пуск»…", "Añadiéndolo al menú Inicio…", "Ajout au menu Démarrer…");
             Add("desktop.status.done", "Done", "Bitti", "Готово", "Listo", "Terminé");
             Add("desktop.status.removing", "Removing…", "Kaldırılıyor…", "Удаление…", "Quitando…", "Suppression…");
             Add("desktop.status.removed", "Removed", "Kaldırıldı", "Удалено", "Quitado", "Supprimé");
-            Add("desktop.err.offline", "Couldn't reach GitHub, where Suncord Desktop is downloaded from. Check your connection and try again.", "Suncord Desktop'ın indirildiği GitHub'a ulaşılamadı. Bağlantını kontrol edip tekrar dene.", "Не удалось связаться с GitHub, откуда загружается Suncord Desktop. Проверьте подключение и повторите.", "No se pudo conectar con GitHub, desde donde se descarga Suncord Desktop. Revisa la conexión y reintenta.", "Impossible de joindre GitHub, d'où Suncord Desktop est téléchargé. Vérifiez la connexion et réessayez.");
-            Add("desktop.err.unsigned", "The release on GitHub isn't signed with Suncord's key, so nothing was installed.", "GitHub'daki sürüm Suncord'un anahtarıyla imzalı değil, bu yüzden hiçbir şey kurulmadı.", "Выпуск на GitHub не подписан ключом Suncord, поэтому ничего не установлено.", "La versión de GitHub no está firmada con la clave de Suncord, así que no se instaló nada.", "La version sur GitHub n'est pas signée avec la clé d'Suncord, rien n'a été installé.");
+            Add("desktop.err.offline", "Couldn't reach GitHub, where Sunnycord Desktop is downloaded from. Check your connection and try again.", "Sunnycord Desktop'ın indirildiği GitHub'a ulaşılamadı. Bağlantını kontrol edip tekrar dene.", "Не удалось связаться с GitHub, откуда загружается Sunnycord Desktop. Проверьте подключение и повторите.", "No se pudo conectar con GitHub, desde donde se descarga Sunnycord Desktop. Revisa la conexión y reintenta.", "Impossible de joindre GitHub, d'où Sunnycord Desktop est téléchargé. Vérifiez la connexion et réessayez.");
+            Add("desktop.err.unsigned", "The release on GitHub isn't signed with Sunnycord's key, so nothing was installed.", "GitHub'daki sürüm Sunnycord'un anahtarıyla imzalı değil, bu yüzden hiçbir şey kurulmadı.", "Выпуск на GitHub не подписан ключом Sunnycord, поэтому ничего не установлено.", "La versión de GitHub no está firmada con la clave de Sunnycord, así que no se instaló nada.", "La version sur GitHub n'est pas signée avec la clé d'Sunnycord, rien n'a été installé.");
             Add("desktop.err.badDownload", "The download doesn't match the signed release, so nothing was installed. Try again.", "İndirilen dosya imzalı sürümle eşleşmiyor, bu yüzden hiçbir şey kurulmadı. Tekrar dene.", "Загруженный файл не совпадает с подписанным выпуском, поэтому ничего не установлено. Повторите.", "La descarga no coincide con la versión firmada, así que no se instaló nada. Reintenta.", "Le téléchargement ne correspond pas à la version signée, rien n'a été installé. Réessayez.");
             Add("desktop.err.failed", "Something went wrong: {0}", "Bir sorun çıktı: {0}", "Что-то пошло не так: {0}", "Algo salió mal: {0}", "Un problème est survenu : {0}");
 

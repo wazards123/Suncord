@@ -1,4 +1,4 @@
-| Metric | Suncord | Vencord | Equicord | Vanilla Discord |
+| Metric | Sunnycord | Vencord | Equicord | Vanilla Discord |
 |---|---:|---:|---:|---:|
 | Total RAM (MB) | 698 | **687** | 727 | 672 |
 | Renderer RAM (MB) | 401 | **397** | 415 | 366 |

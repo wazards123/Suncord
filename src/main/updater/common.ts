@@ -1,22 +1,22 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-export const SUNCORD_FILES = [
-    IS_DISCORD_DESKTOP ? "patcher.js" : "suncordDesktopMain.js",
-    IS_DISCORD_DESKTOP ? "preload.js" : "suncordDesktopPreload.js",
-    IS_DISCORD_DESKTOP ? "renderer.js" : "suncordDesktopRenderer.js",
-    IS_DISCORD_DESKTOP ? "renderer.css" : "suncordDesktopRenderer.css",
-    // Suncord Desktop's own two files update with Suncord (desktop/src)
+export const SUNNYCORD_FILES = [
+    IS_DISCORD_DESKTOP ? "patcher.js" : "sunnycordDesktopMain.js",
+    IS_DISCORD_DESKTOP ? "preload.js" : "sunnycordDesktopPreload.js",
+    IS_DISCORD_DESKTOP ? "renderer.js" : "sunnycordDesktopRenderer.js",
+    IS_DISCORD_DESKTOP ? "renderer.css" : "sunnycordDesktopRenderer.css",
+    // Sunnycord Desktop's own two files update with Sunnycord (desktop/src)
     ...(IS_DISCORD_DESKTOP ? [] : ["main.js", "preload.js"]),
 ];
 
-/** The release manifest this build reads: Suncord Desktop has its own, signed the same way, in its own repository */
+/** The release manifest this build reads: Sunnycord Desktop has its own, signed the same way, in its own repository */
 export const MANIFEST_URL = IS_DISCORD_DESKTOP
-    ? "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json"
-    : "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main/version.json";
+    ? "https://raw.githubusercontent.com/wazards123/Sunnycord/main/version.json"
+    : "https://raw.githubusercontent.com/Sunnycord/SunnycordDesktop/main/version.json";
 
 /** What the updater has actually checked, for the settings page. Nothing here is assumed */
 export interface UpdateTrust {

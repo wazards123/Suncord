@@ -1,15 +1,15 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { PluginNative } from "@utils/types";
 
-const Native = SuncordNative.pluginHelpers.VoiceMessageTranscriber as PluginNative<typeof import("../native")>;
+const Native = SunnycordNative.pluginHelpers.VoiceMessageTranscriber as PluginNative<typeof import("../native")>;
 
 export async function fetchVoiceMessage(src: string): Promise<Blob> {
-    if (IS_DISCORD_DESKTOP || IS_SUNCORD_DESKTOP) {
+    if (IS_DISCORD_DESKTOP || IS_SUNNYCORD_DESKTOP) {
         const data = await Native.fetchAudio(src);
         return new Blob([new Uint8Array(data)]);
     }

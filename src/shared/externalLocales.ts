@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@
  * uses no longer cost memory or parsing.
  */
 
-export const LOCALES_MARKER = "\n/*suncord-locales\n";
+export const LOCALES_MARKER = "\n/*sunnycord-locales\n";
 
 export type LocaleKind = "dict" | "desc";
 

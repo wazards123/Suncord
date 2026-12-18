@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { parseAllowedUrl } from "@main/utils/http";
-import { SUNCORD_USER_AGENT } from "@shared/suncordUserAgent";
+import { SUNNYCORD_USER_AGENT } from "@shared/sunnycordUserAgent";
 import { execFile } from "child_process";
 import { promisify } from "util";
 
@@ -45,7 +45,7 @@ async function fetchRemoteData({ id, name, artist, album }: { id: string, name: 
 
         const songData = await fetch(dataUrl, {
             headers: {
-                "user-agent": SUNCORD_USER_AGENT,
+                "user-agent": SUNNYCORD_USER_AGENT,
             },
         })
             .then(r => r.json())

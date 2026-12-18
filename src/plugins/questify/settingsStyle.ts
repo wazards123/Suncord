@@ -1,8 +1,8 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// The settings screen's styles, added to the page only once an Suncord screen is drawn
+// The settings screen's styles, added to the page only once an Sunnycord screen is drawn
 import "./settings.css?screen";

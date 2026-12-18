@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,10 +11,10 @@ import { localStorage } from "@utils/localStorage";
  * module first instead of walking every loaded module. If it no longer matches, the normal full search runs.
  */
 
-const STORAGE_KEY = "SuncordFindCache";
+const STORAGE_KEY = "SunnycordFindCache";
 const SAVE_DELAY = 10_000;
 
-export const SYM_FIND_CACHE_KEY = Symbol("Suncord.findCacheKey");
+export const SYM_FIND_CACHE_KEY = Symbol("Sunnycord.findCacheKey");
 
 let loaded = false;
 let buildId: string | undefined;

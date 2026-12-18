@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,8 @@ import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings, migratePluginSettings, migrateRemovedPlugin } from "@api/Settings";
 import { Button } from "@components/Button";
 import { RemixIcon } from "@components/Icons";
-import { SuncordModal } from "@components/SuncordModal";
-import type { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import type { RenderModalProps } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { getCurrentChannel } from "@utils/discord";
@@ -325,7 +325,7 @@ function GifMakerModal({ url, isVideo, sourceWidth, sourceHeight, ...props }: Re
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="lg"
             title={t("Make GIF")}
@@ -464,7 +464,7 @@ function GifMakerModal({ url, isVideo, sourceWidth, sourceHeight, ...props }: Re
                     </div>
                 </div>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

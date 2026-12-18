@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import type { Pet } from "./pet";
 
-// The panda from the Suncord logo. Follows the puppy, and falls asleep first
+// The panda from the Sunnycord logo. Follows the puppy, and falls asleep first
 
 const PALETTE: Record<string, string> = {
     o: "#0e1220", // outline

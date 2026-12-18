@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,13 +11,13 @@
 // mod's settings folder is moved aside for the run and restored afterwards). Variants are
 // interleaved round by round so background noise hits all of them equally.
 //
-// Usage: node benchmark/run-benchmark.mjs [--rounds 5] [--duration 120] [--mods suncord,vencord,equicord,vanilla] [--out benchmark/results]
+// Usage: node benchmark/run-benchmark.mjs [--rounds 5] [--duration 120] [--mods sunnycord,vencord,equicord,vanilla] [--out benchmark/results]
 //
 // Requirements: Discord Stable logged in, Node 22+ (global fetch/WebSocket), the mods installed in
 // their usual %APPDATA% folders. Close Discord before starting. Do not use the PC while it runs.
 //
-// Suncord Desktop is measured the same way, on its own: --mods desktop --desktop <app folder> --profile <data folder>.
-// The profile is an SUNCORD_DESKTOP_DATA_DIR you have signed in to once and started a few times, as in daily use. Only
+// Sunnycord Desktop is measured the same way, on its own: --mods desktop --desktop <app folder> --profile <data folder>.
+// The profile is an SUNNYCORD_DESKTOP_DATA_DIR you have signed in to once and started a few times, as in daily use. Only
 // processes of that app folder are started, counted and stopped; Discord and the mods' settings are left alone.
 
 import { execSync, spawn } from "child_process";
@@ -30,7 +30,7 @@ const args = {};
 for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith("--")) args[process.argv[i].slice(2)] = process.argv[++i];
 const ROUNDS = Number(args.rounds ?? 5);
 const DURATION_S = Number(args.duration ?? 120);
-const MODS = (args.mods ?? "suncord,vencord,equicord,vanilla").split(",");
+const MODS = (args.mods ?? "sunnycord,vencord,equicord,vanilla").split(",");
 const OUT = args.out ?? join(dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "results");
 const PORT = 9333;
 const DESKTOP = args.desktop;
@@ -46,20 +46,20 @@ const LOADER = RES && join(RES, "app", "index.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ps = cmd => execSync(`powershell -NoProfile -Command "${cmd.replace(/"/g, '\\"')}"`, { encoding: "utf8", maxBuffer: 1 << 26, windowsHide: true }).trim();
 const killDiscord = () => { try { ps("Get-Process Discord -ErrorAction SilentlyContinue | Stop-Process -Force"); } catch { } };
-const killDesktop = () => { try { ps(`Get-Process SuncordDesktop -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '${DESKTOP}\\*' } | Stop-Process -Force`); } catch { } };
+const killDesktop = () => { try { ps(`Get-Process SunnycordDesktop -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '${DESKTOP}\\*' } | Stop-Process -Force`); } catch { } };
 const kill = mod => mod === "desktop" ? killDesktop() : killDiscord();
 
 // Vencord and Equicord only pick _app.asar when they believe they were loaded from app.asar
-// (Suncord finds it on its own, so it gets the exact loader its installer writes)
+// (Sunnycord finds it on its own, so it gets the exact loader its installer writes)
 const asarHint = 'require.main.path = __dirname + ".asar"; ';
 const MOD_INFO = {
-    suncord: { name: "Suncord", settings: join(APPDATA, "Suncord", "settings"), bundle: join(APPDATA, "Suncord", "dist"), loader: () => `require(${JSON.stringify(join(APPDATA, "Suncord", "dist", "patcher.js"))});` },
+    sunnycord: { name: "Sunnycord", settings: join(APPDATA, "Sunnycord", "settings"), bundle: join(APPDATA, "Sunnycord", "dist"), loader: () => `require(${JSON.stringify(join(APPDATA, "Sunnycord", "dist", "patcher.js"))});` },
     vencord: { name: "Vencord", settings: join(APPDATA, "Vencord", "settings"), bundle: join(APPDATA, "Vencord", "dist"), loader: () => `${asarHint}require(${JSON.stringify(join(APPDATA, "Vencord", "dist", "patcher.js"))});` },
     equicord: { name: "Equicord", settings: join(APPDATA, "Equicord", "settings"), bundle: join(APPDATA, "Equicord", "equicord.asar"), loader: () => `${asarHint}require(${JSON.stringify(join(APPDATA, "Equicord", "equicord.asar"))});` },
     vanilla: { name: "Vanilla Discord", loader: () => 'require(require("path").join(__dirname, "..", "_app.asar"));' },
     desktop: {
-        name: "Suncord Desktop", bundle: DESKTOP && join(DESKTOP, "resources", "app"),
-        files: { "renderer.js": "suncordDesktopRenderer.js", "renderer.css": "suncordDesktopRenderer.css", "patcher.js": "suncordDesktopMain.js", "preload.js": "suncordDesktopPreload.js" }
+        name: "Sunnycord Desktop", bundle: DESKTOP && join(DESKTOP, "resources", "app"),
+        files: { "renderer.js": "sunnycordDesktopRenderer.js", "renderer.css": "sunnycordDesktopRenderer.css", "patcher.js": "sunnycordDesktopMain.js", "preload.js": "sunnycordDesktopPreload.js" }
     }
 };
 
@@ -105,7 +105,7 @@ function systemInfo() {
 
 // ---- one measured launch ----
 function snap(mod) {
-    const filter = mod === "desktop" ? `-Filter \"Name='SuncordDesktop.exe'\" | Where-Object { $_.ExecutablePath -like '${DESKTOP}\\*' }` : "-Filter \"Name='Discord.exe'\"";
+    const filter = mod === "desktop" ? `-Filter \"Name='SunnycordDesktop.exe'\" | Where-Object { $_.ExecutablePath -like '${DESKTOP}\\*' }` : "-Filter \"Name='Discord.exe'\"";
     const j = ps(`Get-CimInstance Win32_Process ${filter} | ForEach-Object { [pscustomobject]@{ c=$_.CommandLine; cpu=($_.KernelModeTime+$_.UserModeTime)/10000; mem=$_.PrivatePageCount } } | ConvertTo-Json -Compress`);
     const by = {};
     for (const p of [].concat(JSON.parse(j || "[]"))) {
@@ -141,7 +141,7 @@ async function connect() {
 // kept on top without taking the focus, so keys typed elsewhere never reach Discord. Runs alongside, so the launch
 // timing doesn't wait for it
 function keepInView(mod) {
-    const name = mod === "desktop" ? "SuncordDesktop" : "Discord";
+    const name = mod === "desktop" ? "SunnycordDesktop" : "Discord";
     const where = mod === "desktop" ? `$_.Path -like '${DESKTOP}\\*' -and ` : "";
     const script = "Add-Type -Namespace B -Name W -MemberDefinition '"
         + "[DllImport(\"user32.dll\")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);'; "
@@ -156,7 +156,7 @@ async function measure(mod) {
     await sleep(4000);
     if (mod !== "desktop") writeFileSync(LOADER, MOD_INFO[mod].loader());
     const t0 = Date.now();
-    if (mod === "desktop") spawn(join(DESKTOP, "SuncordDesktop.exe"), [`--remote-debugging-port=${PORT}`], { detached: true, stdio: "ignore", env: { ...process.env, SUNCORD_DESKTOP_DATA_DIR: PROFILE } }).unref();
+    if (mod === "desktop") spawn(join(DESKTOP, "SunnycordDesktop.exe"), [`--remote-debugging-port=${PORT}`], { detached: true, stdio: "ignore", env: { ...process.env, SUNNYCORD_DESKTOP_DATA_DIR: PROFILE } }).unref();
     else spawn(join(APP_DIR, "Discord.exe"), [`--remote-debugging-port=${PORT}`], { detached: true, stdio: "ignore" }).unref();
 
     let c, readyMs = null;
@@ -192,7 +192,7 @@ async function measure(mod) {
     const m = Object.fromEntries((await c.send("Performance.getMetrics")).metrics.map(x => [x.name, x.value]));
     const page = await c.ev(`(() => ({
         // Equicord exposes itself as window.Vencord too; its own core plugin gives it away
-        mod: window.Suncord ? "Suncord" : window.Vencord ? (Object.keys(Vencord.Plugins.plugins).some(n => n.includes("Equicord")) ? "Equicord" : "Vencord") : "none",
+        mod: window.Sunnycord ? "Sunnycord" : window.Vencord ? (Object.keys(Vencord.Plugins.plugins).some(n => n.includes("Equicord")) ? "Equicord" : "Vencord") : "none",
         styleEls: document.querySelectorAll("style").length,
         // Hidden means covered or minimized, where Chromium stops drawing and the run is not comparable
         visibility: document.visibilityState,
@@ -253,8 +253,8 @@ function restoreSettings() {
 
 // ---- main ----
 for (const mod of MODS) if (!MOD_INFO[mod]) throw new Error(`Unknown mod ${mod}`);
-if (MODS.includes("desktop") && !(DESKTOP && existsSync(join(DESKTOP, "SuncordDesktop.exe")) && PROFILE && existsSync(PROFILE)))
-    throw new Error("desktop needs --desktop <folder with SuncordDesktop.exe> and --profile <signed-in data folder>");
+if (MODS.includes("desktop") && !(DESKTOP && existsSync(join(DESKTOP, "SunnycordDesktop.exe")) && PROFILE && existsSync(PROFILE)))
+    throw new Error("desktop needs --desktop <folder with SunnycordDesktop.exe> and --profile <signed-in data folder>");
 mkdirSync(OUT, { recursive: true });
 const originalLoader = DISCORD_MODS.length ? readFileSync(LOADER, "utf8") : null;
 const system = systemInfo();

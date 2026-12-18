@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { CodeBlock } from "@components/CodeBlock";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { copyWithToast, openImageModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { ModalContent, openModal } from "@utils/modal";
@@ -124,7 +124,7 @@ function TextFileModal({ name, blob, buffer, transitionState, onClose }: TextFil
     };
 
     return (
-        <SuncordModal transitionState={transitionState} onClose={onClose} size="lg" title={name}>
+        <SunnycordModal transitionState={transitionState} onClose={onClose} size="lg" title={name}>
             <ModalContent style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{
                     display: "flex",
@@ -195,7 +195,7 @@ function TextFileModal({ name, blob, buffer, transitionState, onClose }: TextFil
                         {t("Cannot preview this binary file")}</div>
                 )}
             </ModalContent>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

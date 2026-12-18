@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 nin0
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -54,7 +54,7 @@ export type SongLinkResult = {
     };
 };
 
-export const Native = SuncordNative.pluginHelpers.SongLink as PluginNative<typeof import("./native")>;
+export const Native = SunnycordNative.pluginHelpers.SongLink as PluginNative<typeof import("./native")>;
 
 function formatMessage(data: SongLinkResult): string | null {
     const lines: string[] = [];

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@
 import { createRequire } from "module";
 import { join } from "path";
 
-import suncord from "../scripts/eslint/suncordRules.mjs";
+import sunnycord from "../scripts/eslint/sunnycordRules.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const require = createRequire(join(ROOT, "package.json"));
@@ -20,12 +20,12 @@ function lint(rule, code, filename) {
     const messages = linter.verify(code, [{
         files: ["**/*.ts"],
         languageOptions: { parser: tseslint.parser, ecmaVersion: "latest", sourceType: "module" },
-        plugins: { suncord },
-        rules: { [`suncord/${rule}`]: "error" }
+        plugins: { sunnycord },
+        rules: { [`sunnycord/${rule}`]: "error" }
     }], { filename: join(ROOT, filename) });
 
     // Anything else means the sample never reached the rule, which would pass as clean
-    const noise = messages.find(message => message.ruleId !== `suncord/${rule}`);
+    const noise = messages.find(message => message.ruleId !== `sunnycord/${rule}`);
     if (noise) throw new Error(`${rule}: ${noise.message}`);
 
     return messages;

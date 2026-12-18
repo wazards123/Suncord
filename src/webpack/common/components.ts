@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@ import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
 import { TooltipContainer as TooltipContainerComponent } from "@components/TooltipContainer";
 import { TooltipFallback } from "@components/TooltipFallback";
-import * as t from "@suncord/discord-types";
+import * as t from "@sunnycord/discord-types";
 import { LazyComponent } from "@utils/lazyReact";
 import { filters, find, findCssClassesLazy, mapMangledCssClasses, mapMangledModuleLazy, proxyLazyWebpack, waitFor } from "@webpack";
 
@@ -20,9 +20,9 @@ import { waitForComponent } from "./internal";
 
 export const Forms = {
     // TODO: Stop using this and use Heading/Paragraph directly
-    /** @deprecated use Heading from Suncord */
+    /** @deprecated use Heading from Sunnycord */
     FormTitle: Heading,
-    /** @deprecated use Paragraph from Suncord */
+    /** @deprecated use Paragraph from Sunnycord */
     FormText: Paragraph,
     /** @deprecated don't use this */
     FormSection: "section" as never, // Kept for plugins written against the old name
@@ -31,17 +31,17 @@ export const Forms = {
 };
 
 // TODO: Stop using this and use Paragraph/Span directly
-/** @deprecated use Paragraph, Span, or BaseText from Suncord */
+/** @deprecated use Paragraph, Span, or BaseText from Sunnycord */
 export const Text = TextCompat;
-/** @deprecated use Button from Suncord */
+/** @deprecated use Button from Sunnycord */
 export const Button = ButtonCompat;
-/** @deprecated Use FormSwitch from Suncord */
+/** @deprecated Use FormSwitch from Sunnycord */
 export const Switch = FormSwitchCompat as never;
 
 export const Checkbox = waitForComponent<t.Checkbox>("Checkbox", filters.componentByCode('"data-toggleable-component":"checkbox'));
 
 export const Tooltip = waitForComponent<t.Tooltip>("Tooltip", m => m.prototype?.shouldShowTooltip && m.prototype.render, TooltipFallback);
-/** @deprecated import from @suncord/components */
+/** @deprecated import from @sunnycord/components */
 export const TooltipContainer = TooltipContainerComponent as never;
 
 // FIXME: t.TextInput was for the old void components, and is not 100% correct for the mana component

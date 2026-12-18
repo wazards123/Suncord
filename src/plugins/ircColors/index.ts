@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -57,7 +57,7 @@ export default definePlugin({
             find: '="SYSTEM_TAG"',
             replacement: {
                 // Override colorString with our custom color and disable gradients if applying the custom color.
-                match: /(?<=colorString:\i,colorStrings:\i,colorRoleName:\i.*?}=)(\i|Suncord\.Plugins\.plugins\[[^\]]+\]\.\w+\(\i, arguments\[0\]\)),/,
+                match: /(?<=colorString:\i,colorStrings:\i,colorRoleName:\i.*?}=)(\i|Sunnycord\.Plugins\.plugins\[[^\]]+\]\.\w+\(\i, arguments\[0\]\)),/,
                 replace: "$self.wrapMessageColorProps($1, arguments[0]),"
             }
         },

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import { BaseText } from "@components/BaseText";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { apiConstants, deleteData, getData, saveData } from "@plugins/songSpotlight.desktop/lib/api";
 import { presentOAuth2Modal } from "@plugins/songSpotlight.desktop/lib/oauth2";
 import { useAuthorizationStore } from "@plugins/songSpotlight.desktop/lib/stores/AuthorizationStore";
@@ -19,7 +19,7 @@ import { Spinner } from "@plugins/songSpotlight.desktop/ui/common";
 import SongList from "@plugins/songSpotlight.desktop/ui/settings/SongList";
 import type { UserData } from "@song-spotlight/api/structs";
 import { sid } from "@song-spotlight/api/util";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { readClipboard } from "@utils/clipboard";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -225,11 +225,11 @@ export default function Settings({ templateData }: SettingsProps) {
 export function SettingsModal({ modalProps, ...props }: SettingsProps & { modalProps: RenderModalProps; }) {
     return (
         <ErrorBoundary>
-            <SuncordModal {...modalProps} size="lg" title={t("Song Spotlight")}>
+            <SunnycordModal {...modalProps} size="lg" title={t("Song Spotlight")}>
                 <div style={{ marginBottom: "20px" }}>
                     <Settings {...props} />
                 </div>
-            </SuncordModal>
+            </SunnycordModal>
         </ErrorBoundary>
     );
 }

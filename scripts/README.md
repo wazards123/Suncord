@@ -5,9 +5,9 @@ Build, release and maintenance scripts.
 | Path | What it is |
 |---|---|
 | [`build/`](build) | esbuild configuration for the desktop and web builds. |
-| [`eslint/`](eslint) | Custom lint rules for Suncord. |
+| [`eslint/`](eslint) | Custom lint rules for Sunnycord. |
 | [`macInstaller/`](macInstaller) | The macOS installer binary built by `buildMacInstaller.mjs`. |
-| [`buildInstaller.ps1`](buildInstaller.ps1) | Builds `SuncordInstaller.exe` from `dist/` and runs its self-tests. |
+| [`buildInstaller.ps1`](buildInstaller.ps1) | Builds `SunnycordInstaller.exe` from `dist/` and runs its self-tests. |
 | [`buildMacInstaller.mjs`](buildMacInstaller.mjs) | Packs the macOS installer app. |
 | [`checkNodeVersion.js`](checkNodeVersion.js) | Stops with a clear message if Node.js is too old. |
 | [`generateDocs.py`](generateDocs.py) | Writes docs/FILES.md and the folder READMEs (this documentation). |

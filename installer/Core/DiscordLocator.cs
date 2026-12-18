@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     /// <summary>State of a single Discord "app-x.y.z" folder.</summary>
     public sealed class AppDirInfo
@@ -14,7 +14,7 @@ namespace SuncordInstaller.Core
 
         /// <summary>Mod that replaced Discord's loader (app folder / app.asar stub). Null = vanilla.</summary>
         public KnownMod LoaderMod { get; set; }
-        /// <summary>Mods injected into discord_desktop_core (BetterDiscord style, legacy Suncord).</summary>
+        /// <summary>Mods injected into discord_desktop_core (BetterDiscord style, legacy Sunnycord).</summary>
         public List<KnownMod> CoreMods { get; set; }
         /// <summary>Discord's own app.asar can be found (either app.asar or the _app.asar backup).</summary>
         public bool HasOriginalAsar { get; set; }
@@ -31,19 +31,19 @@ namespace SuncordInstaller.Core
             get
             {
                 if (LoaderMod != null) return LoaderMod;
-                foreach (var m in CoreMods) if (!m.IsSuncord) return m;
+                foreach (var m in CoreMods) if (!m.IsSunnycord) return m;
                 return CoreMods.Count > 0 ? CoreMods[0] : null;
             }
         }
 
-        /// <summary>Mods other than Suncord that are present in any form.</summary>
+        /// <summary>Mods other than Sunnycord that are present in any form.</summary>
         public List<KnownMod> ForeignMods
         {
             get
             {
                 var list = new List<KnownMod>();
-                if (LoaderMod != null && !LoaderMod.IsSuncord) list.Add(LoaderMod);
-                foreach (var m in CoreMods) if (!m.IsSuncord && !list.Contains(m)) list.Add(m);
+                if (LoaderMod != null && !LoaderMod.IsSunnycord) list.Add(LoaderMod);
+                foreach (var m in CoreMods) if (!m.IsSunnycord && !list.Contains(m)) list.Add(m);
                 return list;
             }
         }
@@ -64,7 +64,7 @@ namespace SuncordInstaller.Core
         public string ProcessName { get { return System.IO.Path.GetFileNameWithoutExtension(ExeName ?? "Discord.exe"); } }
         public string VersionText { get { return Latest != null ? Latest.VersionText : ""; } }
         public KnownMod ActiveMod { get { return Latest != null ? Latest.ActiveMod : null; } }
-        public bool HasSuncord { get { var m = ActiveMod; return m != null && m.IsSuncord; } }
+        public bool HasSunnycord { get { var m = ActiveMod; return m != null && m.IsSunnycord; } }
         public bool IsDamaged { get { return Latest == null || !Latest.HasOriginalAsar; } }
         public List<KnownMod> ForeignMods { get { return Latest != null ? Latest.ForeignMods : new List<KnownMod>(); } }
         public override string ToString() { return DisplayName; }

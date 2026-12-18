@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,9 +11,9 @@ import { hasAnyVisibleSettings, isSettingHidden } from "@api/PluginManager";
 import { useSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { debounce } from "@shared/debounce";
-import { RenderModalProps, User } from "@suncord/discord-types";
+import { RenderModalProps, User } from "@sunnycord/discord-types";
 import { BAN_RISK, BAN_RISK_LEAD } from "@utils/banRisk";
 import { Devs, REPO_URL } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
@@ -188,7 +188,7 @@ export default function PluginModal({ plugin, onRestartNeeded, onClose, transiti
     const pluginMeta = PluginMeta[plugin.name];
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="lg"
@@ -271,7 +271,7 @@ export default function PluginModal({ plugin, onRestartNeeded, onClose, transiti
                     {renderSettings()}
                 </section>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

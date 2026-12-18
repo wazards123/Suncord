@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ import { Heart } from "@components/Heart";
 import { PencilIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
 import { Notice } from "@components/Notice";
-import { User } from "@suncord/discord-types";
+import { User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { openInviteModal } from "@utils/discord";
@@ -84,7 +84,7 @@ export default definePlugin({
                 <Button
                     variant="secondary"
                     className={cl("settings-button")}
-                    onClick={() => SuncordNative.native.openExternal(DONO_URL)}
+                    onClick={() => SunnycordNative.native.openExternal(DONO_URL)}
                 >
                     {t("Support UserPFP here")}{" "}<Heart className={cl("settings-heart")} />
                 </Button>

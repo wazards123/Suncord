@@ -1,8 +1,8 @@
 name: Installer
-# Builds SuncordInstaller.exe from this repository on GitHub's Windows runner and runs its self-test, the way a release
+# Builds SunnycordInstaller.exe from this repository on GitHub's Windows runner and runs its self-test, the way a release
 # builds it (scripts/buildInstaller.ps1), and keeps it as this run's artifact. Releases are built on the maintainer's PC
 # for now; signing with SignPath Foundation's certificate will happen here once the project is accepted (see
-# suncord.com/code-signing-policy), and releases will then ship the exe this workflow built and signed
+# sunnycord.com/code-signing-policy), and releases will then ship the exe this workflow built and signed
 on:
     push:
         branches:
@@ -54,16 +54,16 @@ jobs:
             - name: Build the files the installer carries
               run: pnpm build --standalone
               env:
-                  SUNCORD_REMOTE: wazards123/Suncord
+                  SUNNYCORD_REMOTE: wazards123/Sunnycord
 
             # Compiles with the .NET Framework compiler every Windows has, then runs the exe's --self-test
-            - name: Build and test SuncordInstaller.exe
+            - name: Build and test SunnycordInstaller.exe
               run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/buildInstaller.ps1
 
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
-                  name: SuncordInstaller
+                  name: SunnycordInstaller
                   path: |
-                      dist/Installer/SuncordInstaller.exe
-                      dist/Installer/SuncordInstaller.zip
+                      dist/Installer/SunnycordInstaller.exe
+                      dist/Installer/SunnycordInstaller.zip
                   if-no-files-found: error

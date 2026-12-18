@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingTertiary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps, User } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps, User } from "@sunnycord/discord-types";
 import { openInviteModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { openModal, React, Tooltip } from "@webpack/common";
@@ -38,7 +38,7 @@ export function openBadgeModal(user: User) {
     ));
 
     openModal((modalprops: RenderModalProps) => (
-        <SuncordModal
+        <SunnycordModal
             {...modalprops}
             size="sm"
             title={
@@ -78,6 +78,6 @@ export function openBadgeModal(user: User) {
                     )}
                 </div>
             </ErrorBoundary>
-        </SuncordModal>
+        </SunnycordModal>
     ));
 }

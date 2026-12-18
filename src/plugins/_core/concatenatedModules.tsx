@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -71,7 +71,7 @@ export default definePlugin({
     description: "Extract modules that have been concatenated by the bundler",
     authors: [Devs.Ven],
 
-    // Suncord.Plugins.plugins.ConcatenatedModules.iconsModule works too, without IconViewer
+    // Sunnycord.Plugins.plugins.ConcatenatedModules.iconsModule works too, without IconViewer
     iconsModule,
     loadAllIcons,
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@ import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { ColorUtils, React, showToast, Toasts } from "@webpack/common";
 
 const cl = classNameFactory("vc-better-audio-player-");
-const Native = IS_WEB ? null : SuncordNative.pluginHelpers.BetterAudioPlayer as PluginNative<typeof import("./native")>;
+const Native = IS_WEB ? null : SunnycordNative.pluginHelpers.BetterAudioPlayer as PluginNative<typeof import("./native")>;
 const MAX_FILE_SIZE = 12e6;
 
 interface PlayerInstance {

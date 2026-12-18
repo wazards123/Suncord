@@ -14,8 +14,8 @@ Electron main process: patches Discord, handles IPC, Quick CSS, themes, CSP and 
 | [`ipcPlugins.ts`](ipcPlugins.ts) | Runs plugins' native (main-process) code on request. |
 | [`memoryTrim.ts`](memoryTrim.ts) | Frees memory while Discord sits hidden in the tray. |
 | [`monacoWin.html`](monacoWin.html) | The window of the Quick CSS editor. |
-| [`patcher.ts`](patcher.ts) | Loads Discord with Suncord's preload and changes inside. |
-| [`patchWin32Updater.ts`](patchWin32Updater.ts) | Keeps Suncord installed when Discord updates itself on Windows. |
+| [`patcher.ts`](patcher.ts) | Loads Discord with Sunnycord's preload and changes inside. |
+| [`patchWin32Updater.ts`](patchWin32Updater.ts) | Keeps Sunnycord installed when Discord updates itself on Windows. |
 | [`preOpenRenderer.ts`](preOpenRenderer.ts) | Opens the renderer file early so antivirus scans don't slow startup. |
 | [`settings.ts`](settings.ts) | Reads and writes the settings file on disk. |
 

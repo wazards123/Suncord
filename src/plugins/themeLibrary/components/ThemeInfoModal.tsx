@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import { CodeBlock } from "@components/CodeBlock";
 import { Heading } from "@components/Heading";
 import { Heart } from "@components/Heart";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Theme, ThemeInfoModalProps } from "@plugins/themeLibrary/types";
 import { ClockIcon, WarningIcon } from "@plugins/themeLibrary/utils/Icons";
 import { copyToClipboard } from "@utils/clipboard";
@@ -21,13 +21,13 @@ import { Button, openModal, Parser, React, showToast, Toasts } from "@webpack/co
 
 import { logger } from "./ThemeTab";
 
-const Native = SuncordNative.pluginHelpers.ThemeLibrary as PluginNative<typeof import("../native")>;
+const Native = SunnycordNative.pluginHelpers.ThemeLibrary as PluginNative<typeof import("../native")>;
 const UserSummaryItem = findComponentByCodeLazy("defaultRenderUser", "showDefaultAvatarsForNullUsers");
 
 async function downloadTheme(theme: Theme) {
     try {
         // The browser has no native side or theme folder: the stub keeps uploaded themes in DataStore
-        if (IS_WEB) await SuncordNative.themes.uploadTheme(`${theme.name}.theme.css`, new TextDecoder().decode(Uint8Array.from(window.atob(theme.content), c => c.charCodeAt(0))));
+        if (IS_WEB) await SunnycordNative.themes.uploadTheme(`${theme.name}.theme.css`, new TextDecoder().decode(Uint8Array.from(window.atob(theme.content), c => c.charCodeAt(0))));
         else await Native.downloadTheme(theme);
         showToast(`Downloaded ${theme.name}!`, Toasts.Type.SUCCESS);
     } catch (err: unknown) {
@@ -50,7 +50,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
     const lastUpdated = Math.floor(new Date(last_updated ?? 0).getTime() / 1000);
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
             title={`${name} details`}
@@ -70,7 +70,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                         const exists = !IS_WEB && await Native.themeExists(theme);
                         if (exists) {
                             openModal(modalProps => (
-                                <SuncordModal
+                                <SunnycordModal
                                     {...modalProps}
                                     size="sm"
                                     title={t("Conflict!")}
@@ -100,7 +100,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                                             </div>
                                         </div>
                                     </Paragraph>
-                                </SuncordModal>
+                                </SunnycordModal>
                             ));
                         } else {
                             await downloadTheme(theme);
@@ -146,7 +146,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                             <Paragraph>
                                 {t("You can support the author by donating below!")}</Paragraph>
                             <Paragraph style={{ marginTop: "10px" }}>
-                                <Button onClick={() => SuncordNative.native.openExternal(donate)}>
+                                <Button onClick={() => SunnycordNative.native.openExternal(donate)}>
                                     <Heart />
                                     {t("Donate")}</Button>
                             </Paragraph>
@@ -180,7 +180,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                         <Button
                             disabled={!theme.content || theme.id === "preview"}
                             onClick={() => openModal(modalProps => (
-                                <SuncordModal
+                                <SunnycordModal
                                     {...modalProps}
                                     size="lg"
                                     title={t("Theme Source")}
@@ -203,7 +203,7 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                                     <Paragraph style={{ padding: "8px" }}>
                                         <CodeBlock lang="css" content={themeContent} />
                                     </Paragraph>
-                                </SuncordModal>
+                                </SunnycordModal>
                             ))}
                         >
                             {t("View Theme Source")}</Button>
@@ -231,6 +231,6 @@ export const ThemeInfoModal: React.FC<ThemeInfoModalProps> = ({ author, theme, .
                     )}
                 </div>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 };

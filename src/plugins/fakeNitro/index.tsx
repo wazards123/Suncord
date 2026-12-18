@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addMessagePreEditListener, addMessagePreSendListener, removeMessagePreEditListener, removeMessagePreSendListener } from "@api/MessageEvents";
 import { definePluginSettings } from "@api/Settings";
-import type { Emoji, Message, RenderModalProps, Sticker } from "@suncord/discord-types";
-import { StickerFormatType } from "@suncord/discord-types/enums";
+import type { Emoji, Message, RenderModalProps, Sticker } from "@sunnycord/discord-types";
+import { StickerFormatType } from "@sunnycord/discord-types/enums";
 import { ApngBlendOp, ApngDisposeOp, parseAPNG } from "@utils/apng";
 import { Devs } from "@utils/constants";
 import { getCurrentGuild } from "@utils/discord";

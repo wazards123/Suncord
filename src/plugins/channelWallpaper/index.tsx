@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { isSafeMediaUrl, isSnowflake } from "@shared/hosts";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { sendMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -53,7 +53,7 @@ const settings = definePluginSettings({
     },
     syncWithFriends: {
         type: OptionType.BOOLEAN,
-        description: "Sync wallpapers in DMs with friends who also use Suncord.",
+        description: "Sync wallpapers in DMs with friends who also use Sunnycord.",
         default: true,
         restartNeeded: false,
     },
@@ -68,7 +68,7 @@ const settings = definePluginSettings({
         sensitive: true,
         type: OptionType.STRING,
         description: "Password for the sync server.",
-        default: "suncord",
+        default: "sunnycord",
         restartNeeded: true,
     },
 });
@@ -227,7 +227,7 @@ function WallpaperUrlModal({ modalProps, onApply }: { modalProps: RenderModalPro
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={t("Wallpaper from a URL")}
@@ -239,7 +239,7 @@ function WallpaperUrlModal({ modalProps, onApply }: { modalProps: RenderModalPro
         >
             <TextInput autoFocus value={url} placeholder="https://" onChange={(value: string) => setUrl(value)} onKeyDown={(e: React.KeyboardEvent) => { if (e.key === "Enter") apply(); }} />
             {tried && !valid && <Text variant="text-sm/normal" color="text-feedback-critical" style={{ marginTop: 8 }}>{t("That isn't a link to an image or a video.")}</Text>}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

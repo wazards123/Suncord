@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,14 +10,14 @@ import { Patch } from "@utils/types";
 
 /*
  * Remembers which patches matched which Discord modules, so the next start only tests those instead of searching
- * every module for every patch's `find` (the biggest cost Suncord adds to startup).
+ * every module for every patch's `find` (the biggest cost Sunnycord adds to startup).
  *
- * The cache is keyed by Discord's build id and by the exact list of patches. Updating Discord, updating Suncord or
+ * The cache is keyed by Discord's build id and by the exact list of patches. Updating Discord, updating Sunnycord or
  * turning a patching plugin on or off changes the key, and that start scans everything again and rebuilds it.
  * A module the cache has never seen is always scanned in full.
  */
 
-const STORAGE_KEY = "SuncordPatchCache";
+const STORAGE_KEY = "SunnycordPatchCache";
 // 2: the first version skipped a module's later patches after its first match, so its records are incomplete
 const CACHE_VERSION = 2;
 const SAVE_DELAY = 10_000;

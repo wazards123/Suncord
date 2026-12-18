@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -39,7 +39,7 @@ const patchSDPDesc = desc => {
 
 export default definePlugin({
     name: "StereoScreenshareAudio",
-    description: "Patches Discord's WebRTC SDP to enable stereo audio while watching streams (should only be necessary in a browser or Suncord Desktop)",
+    description: "Patches Discord's WebRTC SDP to enable stereo audio while watching streams (should only be necessary in a browser or Sunnycord Desktop)",
     tags: ["Voice", "Utility"],
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
 

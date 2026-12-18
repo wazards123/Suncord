@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -27,7 +27,7 @@ async function Unwrap<T>(p: Promise<IpcRes<T>>) {
 }
 
 export async function checkForUpdates() {
-    changes = await Unwrap(SuncordNative.updater.getUpdates());
+    changes = await Unwrap(SunnycordNative.updater.getUpdates());
 
     // we only want to check this for the git updater, not the http updater
     if (!IS_STANDALONE) {
@@ -43,10 +43,10 @@ export async function checkForUpdates() {
 export async function update() {
     if (!isOutdated) return true;
 
-    const res = await Unwrap(SuncordNative.updater.update());
+    const res = await Unwrap(SunnycordNative.updater.update());
 
     if (res) {
-        if (!await Unwrap(SuncordNative.updater.rebuild()))
+        if (!await Unwrap(SunnycordNative.updater.rebuild()))
             throw new Error("The Build failed. Please try manually building the new update");
         // Only now: after a failed install the next click has to try again instead of reporting success
         isOutdated = false;
@@ -55,7 +55,7 @@ export async function update() {
     return res;
 }
 
-export const getRepo = () => Unwrap(SuncordNative.updater.getRepo());
+export const getRepo = () => Unwrap(SunnycordNative.updater.getRepo());
 
 export async function maybePromptToUpdate(confirmMessage: string, checkForDev = false) {
     if (IS_WEB || IS_UPDATER_DISABLED) return;

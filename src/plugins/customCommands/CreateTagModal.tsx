@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,8 +10,8 @@ import { Flex } from "@components/Flex";
 import { HeadingSecondary } from "@components/Heading";
 import { InfoIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { openModal, TextArea, TextInput, useState } from "@webpack/common";
 
@@ -43,7 +43,7 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
             : undefined;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={isEdit ? "Edit Tag" : "Create New Tag"}
             subtitle={isEdit ? "Edit your custom command." : "Create a new tag which will be registered as a slash command."}
@@ -119,6 +119,6 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
                         {t("View Arguments guide")}</Flex>
                 </ExpandableSection>
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -49,9 +49,9 @@ function measure() {
     // runs for plugins that are on, and the translation tables (@shared/externalLocales) never run
     if (process.argv.includes("--bundle")) {
         const renderer = readFileSync(join(ROOT, "dist", "renderer.js"), "latin1");
-        const tablesAt = renderer.lastIndexOf("\n/*suncord-locales\n");
+        const tablesAt = renderer.lastIndexOf("\n/*sunnycord-locales\n");
         const codeEnd = tablesAt === -1 ? renderer.length : tablesAt;
-        const chunksAt = renderer.lastIndexOf("\n/*suncord-chunks ", codeEnd);
+        const chunksAt = renderer.lastIndexOf("\n/*sunnycord-chunks ", codeEnd);
         metrics.rendererKilobytes = Math.ceil((chunksAt === -1 ? codeEnd : chunksAt) / 1024);
         metrics.pluginChunkKilobytes = chunksAt === -1 ? 0 : Math.ceil((codeEnd - chunksAt) / 1024);
         metrics.mainProcessKilobytes = Math.ceil(readFileSync(join(ROOT, "dist", "patcher.js")).length / 1024);

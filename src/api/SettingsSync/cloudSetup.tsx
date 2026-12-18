@@ -1,5 +1,5 @@
 ﻿/*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -29,11 +29,11 @@ export async function checkCloudUrlCsp() {
     const { host } = getCloudUrl();
     if (host === "api.vencord.dev") return true;
 
-    if (await SuncordNative.csp.isDomainAllowed(Settings.cloud.url, ["connect-src"])) {
+    if (await SunnycordNative.csp.isDomainAllowed(Settings.cloud.url, ["connect-src"])) {
         return true;
     }
 
-    const res = await SuncordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "Cloud Sync");
+    const res = await SunnycordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "Cloud Sync");
     if (res === "ok") {
         openModal(props => (
             <ConfirmModal

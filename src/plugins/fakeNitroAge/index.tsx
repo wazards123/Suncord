@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { get as dsGet, set as dsSet } from "@api/DataStore";
 import { UserAreaButton, UserAreaRenderProps } from "@api/UserArea";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { ModalCloseButton as ModalCloseButton_, ModalContent as ModalContent_, ModalFooter as ModalFooter_, ModalHeader as ModalHeader_, ModalRoot as ModalRoot_ } from "@utils/modal";
 import definePlugin, { IconComponent } from "@utils/types";
@@ -110,7 +110,7 @@ function NitroAgeModal({ modalProps }: { modalProps: any; }) {
     const customValid = !isNaN(inputMonths) && inputMonths >= 1 && inputMonths <= 999;
 
     return (
-        <ModalRoot {...modalProps} className={SUNCORD_THEME} size="small">
+        <ModalRoot {...modalProps} className={SUNNYCORD_THEME} size="small">
             <ModalHeader>
                 <span style={{ fontWeight: 700, fontSize: 16, flexGrow: 1 }}>{t("Fake Nitro Age")}</span>
                 <ModalCloseButton onClick={modalProps.onClose} />

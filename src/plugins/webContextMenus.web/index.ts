@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -34,12 +34,12 @@ const settings = definePluginSettings({
         default: false,
         restartNeeded: true,
         // Web slate menu has proper spellcheck suggestions and image context menu is also pretty good,
-        // so disable this by default. Suncord Desktop has none of its own, so it's always on there
-        hidden: IS_SUNCORD_DESKTOP,
+        // so disable this by default. Sunnycord Desktop has none of its own, so it's always on there
+        hidden: IS_SUNNYCORD_DESKTOP,
     }
 });
 
-const shouldAddBackMenus = () => IS_SUNCORD_DESKTOP || settings.store.addBack;
+const shouldAddBackMenus = () => IS_SUNNYCORD_DESKTOP || settings.store.addBack;
 
 const MEDIA_PROXY_URL = "https://media.discordapp.net";
 const CDN_URL = "cdn.discordapp.com";
@@ -69,7 +69,7 @@ export default definePlugin({
     tags: ["Utility"],
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
     enabledByDefault: true,
-    required: IS_SUNCORD_DESKTOP,
+    required: IS_SUNNYCORD_DESKTOP,
 
     settings,
 
@@ -104,7 +104,7 @@ export default definePlugin({
                 // Fix silly Discord calling the non web support copy
                 {
                     match: /\i\.\i\.copy/,
-                    replace: "Suncord.Util.copyToClipboard"
+                    replace: "Sunnycord.Util.copyToClipboard"
                 }
             ]
         },
@@ -224,7 +224,7 @@ export default definePlugin({
                 },
                 {
                     match: /\i\.\i\.copy(?=\(\i)/,
-                    replace: "Suncord.Util.copyToClipboard"
+                    replace: "Sunnycord.Util.copyToClipboard"
                 }
             ]
         },
@@ -259,8 +259,8 @@ export default definePlugin({
             });
         }
 
-        if (IS_SUNCORD_DESKTOP && SuncordDesktopNative.clipboard) {
-            SuncordDesktopNative.clipboard.copyImage(await imageData.arrayBuffer(), url);
+        if (IS_SUNNYCORD_DESKTOP && SunnycordDesktopNative.clipboard) {
+            SunnycordDesktopNative.clipboard.copyImage(await imageData.arrayBuffer(), url);
 
         } else {
             navigator.clipboard.write([

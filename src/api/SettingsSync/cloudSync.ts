@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -57,7 +57,7 @@ export async function putCloudSettings(manual?: boolean) {
 
         const { written } = await res.json();
         PlainSettings.cloud.settingsSyncVersion = written;
-        SuncordNative.settings.set(PlainSettings);
+        SunnycordNative.settings.set(PlainSettings);
 
         logger.info("Settings uploaded to cloud successfully");
 
@@ -146,7 +146,7 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
 
         // sync with server timestamp instead of local one
         PlainSettings.cloud.settingsSyncVersion = written;
-        SuncordNative.settings.set(PlainSettings);
+        SunnycordNative.settings.set(PlainSettings);
 
         logger.info("Settings loaded from cloud successfully");
         if (shouldNotify)

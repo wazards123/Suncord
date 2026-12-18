@@ -4,14 +4,14 @@ Helpers: logging, CSS, Discord helpers, i18n, constants, lazy loading.
 
 | Path | What it is |
 |---|---|
-| [`i18n/`](i18n) | Translations of Suncord's interface (English, Turkish, Russian, Spanish, French). |
+| [`i18n/`](i18n) | Translations of Sunnycord's interface (English, Turkish, Russian, Spanish, French). |
 | [`apng.ts`](apng.ts) | Decodes animated PNG images. |
 | [`banRisk.ts`](banRisk.ts) | Marks plugins that Discord could notice and punish. |
 | [`ChangeList.ts`](ChangeList.ts) | Tracks added and removed items in a set. |
 | [`clipboard.ts`](clipboard.ts) | Copy to and read from the clipboard. |
 | [`constants.ts`](constants.ts) | Project constants: repository link, plugin authors, platform flags. |
 | [`cspViolations.ts`](cspViolations.ts) | Collects links blocked by the Content Security Policy. |
-| [`css.ts`](css.ts) | CSS helpers: class name factories and Suncord's theme wrapper. |
+| [`css.ts`](css.ts) | CSS helpers: class name factories and Sunnycord's theme wrapper. |
 | [`dependencies.ts`](dependencies.ts) | Remote libraries loaded on demand (code highlighting). |
 | [`discord.tsx`](discord.tsx) | Discord helpers: translations, current channel and guild, invites. |
 | [`frameLimiter.ts`](frameLimiter.ts) | Caps Discord's animation frame rate to save power. |
@@ -39,8 +39,8 @@ Helpers: logging, CSS, Discord helpers, i18n, constants, lazy loading.
 | [`translateHook.ts`](translateHook.ts) | Translation for modules that can't import i18n directly. |
 | [`TTLMap.ts`](TTLMap.ts) | A map whose entries expire after a time. |
 | [`types.ts`](types.ts) | `definePlugin()` and the types every plugin uses. |
-| [`uiSounds.ts`](uiSounds.ts) | Soft synthesized sounds for Suncord's settings. |
-| [`updater.ts`](updater.ts) | Checks for and installs Suncord updates. |
+| [`uiSounds.ts`](uiSounds.ts) | Soft synthesized sounds for Sunnycord's settings. |
+| [`updater.ts`](updater.ts) | Checks for and installs Sunnycord updates. |
 | [`web-metadata.ts`](web-metadata.ts) | Version and file locations for the browser extension. |
 | [`web.ts`](web.ts) | Saving and choosing files in the browser. |
 | [`wrapMethod.ts`](wrapMethod.ts) | Safely wraps an object's method. |

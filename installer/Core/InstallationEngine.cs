@@ -5,7 +5,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     public enum InstallOperationKind
     {
@@ -71,7 +71,7 @@ namespace SuncordInstaller.Core
         public List<DiscordInstall> AffectedInstalls { get; private set; }
         public List<KnownMod> ReplacedMods { get; private set; }
         public bool WasUpdate { get; set; }
-        /// <summary>Set when the installed Suncord was newer than this installer's and was kept: its version, then this installer's</summary>
+        /// <summary>Set when the installed Sunnycord was newer than this installer's and was kept: its version, then this installer's</summary>
         public string KeptVersion { get; set; }
         public string PayloadVersion { get; set; }
 
@@ -92,7 +92,7 @@ namespace SuncordInstaller.Core
         // Processes are matched by name alone, so the self-tests' fake clients would close the developer's real Discord
         public static bool LeaveProcessesAlone { get; set; }
 
-        /// <summary>Checks which targets have another client mod injected that would conflict with Suncord.</summary>
+        /// <summary>Checks which targets have another client mod injected that would conflict with Sunnycord.</summary>
         public static List<ConflictItem> FindConflicts(IEnumerable<DiscordInstall> targets)
         {
             var list = new List<ConflictItem>();
@@ -206,14 +206,14 @@ namespace SuncordInstaller.Core
                 return outcome;
             }
 
-            bool allHadSuncord = true;
+            bool allHadSunnycord = true;
             foreach (var t in targets)
             {
-                if (!t.HasSuncord) allHadSuncord = false;
+                if (!t.HasSunnycord) allHadSunnycord = false;
                 foreach (var fm in t.ForeignMods)
                     if (!outcome.ReplacedMods.Contains(fm)) outcome.ReplacedMods.Add(fm);
             }
-            outcome.WasUpdate = allHadSuncord && !isRepair;
+            outcome.WasUpdate = allHadSunnycord && !isRepair;
 
             // One step to stage, one per payload file, then per target: closing it, patching each app folder, checking it
             int appDirCount = 0;
@@ -271,10 +271,10 @@ namespace SuncordInstaller.Core
                     step++;
                 }
 
-                // Suncord updates itself, so an installer kept in Downloads can be older than the Suncord it finds.
-                // Installing its payload then would take Suncord back to a release that may no longer work on
+                // Sunnycord updates itself, so an installer kept in Downloads can be older than the Sunnycord it finds.
+                // Installing its payload then would take Sunnycord back to a release that may no longer work on
                 // current Discord, so the newer files stay and only Discord is hooked again. But only when the
-                // current signed release says those files are Suncord's own: a file planted in the folder can claim
+                // current signed release says those files are Sunnycord's own: a file planted in the folder can claim
                 // any version, and reinstalling has to be able to put it right
                 Version payloadVersion = ReadPayloadVersion(Path.Combine(paths.StagingDir, "patcher.js"));
                 Version installedVersion = ReadPayloadVersion(Path.Combine(paths.Dist, "patcher.js"));
@@ -284,7 +284,7 @@ namespace SuncordInstaller.Core
                 {
                     Report(onProgress, InstallStage.ExtractingPayload, step, totalSteps,
                         "status.checkingRelease", new object[] { installedVersion.ToString() },
-                        "Checking the installed Suncord " + installedVersion + " against the current signed release",
+                        "Checking the installed Sunnycord " + installedVersion + " against the current signed release",
                         false, false, false);
                     keepInstalled = ReleaseManifest.MatchesInstalled(ReleaseManifest.Current(), paths.Dist);
                 }
@@ -294,7 +294,7 @@ namespace SuncordInstaller.Core
                     outcome.KeptVersion = installedVersion.ToString();
                     Report(onProgress, InstallStage.ExtractingPayload, step, totalSteps,
                         "status.keepingNewer", new object[] { installedVersion.ToString(), payloadVersion.ToString() },
-                        "Keeping Suncord " + installedVersion + ", which is newer than this installer's " + payloadVersion,
+                        "Keeping Sunnycord " + installedVersion + ", which is newer than this installer's " + payloadVersion,
                         true, false, false);
                 }
                 else
@@ -314,7 +314,7 @@ namespace SuncordInstaller.Core
                     }
                 }
                 FileOps.DeleteDirectory(paths.StagingDir, ct);
-                SyncClientLanguageSetting(paths, SuncordInstaller.Localization.Loc.CurrentLanguage);
+                SyncClientLanguageSetting(paths, SunnycordInstaller.Localization.Loc.CurrentLanguage);
                 step++;
 
                 foreach (var t in targets)
@@ -353,10 +353,10 @@ namespace SuncordInstaller.Core
                     ct.ThrowIfCancellationRequested();
                     Report(onProgress, InstallStage.Verifying, step, totalSteps,
                         "status.verifyingClient", new object[] { t.DisplayName },
-                        "Verifying Suncord loader in " + t.DisplayName, false, false, false);
+                        "Verifying Sunnycord loader in " + t.DisplayName, false, false, false);
 
                     var refreshed = DiscordLocator.Refresh(t);
-                    if (refreshed == null || !refreshed.HasSuncord)
+                    if (refreshed == null || !refreshed.HasSunnycord)
                         throw new InstallerException(FailureKind.VerificationFailed, "Verification failed for " + t.DisplayName, t.DisplayName);
 
                     outcome.AffectedInstalls.Add(refreshed);
@@ -495,7 +495,7 @@ namespace SuncordInstaller.Core
                     step++;
                 }
 
-                // Only remove %APPDATA%\Suncord\dist if no remaining Discord installations on the machine use Suncord
+                // Only remove %APPDATA%\Suncord\dist if no remaining Discord installations on the machine use Sunnycord
                 var allAfter = DiscordLocator.FindAll(paths);
                 if (customRoots != null)
                 {
@@ -506,7 +506,7 @@ namespace SuncordInstaller.Core
                     }
                 }
                 bool anyStillInstalled = false;
-                foreach (var d in allAfter) if (d.HasSuncord) anyStillInstalled = true;
+                foreach (var d in allAfter) if (d.HasSunnycord) anyStillInstalled = true;
                 if (!anyStillInstalled && Directory.Exists(paths.Dist))
                     FileOps.DeleteDirectory(paths.Dist, ct);
 
@@ -524,7 +524,7 @@ namespace SuncordInstaller.Core
                 }
 
                 Report(onProgress, InstallStage.Completed, totalSteps, totalSteps,
-                    "status.uninstallComplete", null, "Suncord uninstalled cleanly. User settings preserved.", false, false, true);
+                    "status.uninstallComplete", null, "Sunnycord uninstalled cleanly. User settings preserved.", false, false, true);
 
                 outcome.Success = true;
                 return outcome;
@@ -561,16 +561,16 @@ namespace SuncordInstaller.Core
             bool removeInjectorBinaries,
             CancellationToken ct)
         {
-            if (client == null || client.Mod == null || client.Mod.IsSuncord || client.IsStandalone)
+            if (client == null || client.Mod == null || client.Mod.IsSunnycord || client.IsStandalone)
                 return;
 
-            // Remove its discord_desktop_core hooks, but only on installs that now run Suncord.
+            // Remove its discord_desktop_core hooks, but only on installs that now run Sunnycord.
             // Other Discord flavours keep whatever the user put on them.
             if (installs != null)
             {
                 foreach (var inst in installs)
                 {
-                    if (!inst.HasSuncord) continue;
+                    if (!inst.HasSunnycord) continue;
                     foreach (var appDir in inst.AppDirs)
                     {
                         foreach (var coreIndex in DiscordLocator.FindDesktopCoreIndices(appDir.Path))
@@ -621,7 +621,7 @@ namespace SuncordInstaller.Core
             public string SavedAppFolder;
             public string SavedStubAsar;
             public Dictionary<string, string> SavedCoreFiles = new Dictionary<string, string>();
-            // resources/app is Suncord's from here on: the user's own was moved aside or there was none
+            // resources/app is Sunnycord's from here on: the user's own was moved aside or there was none
             public bool OwnsAppFolder;
             public bool RemovedOriginalAsar;
 
@@ -689,7 +689,7 @@ namespace SuncordInstaller.Core
             // Keep an existing resources/app around in case this has to be rolled back
             if (Directory.Exists(appDir.AppFolder))
             {
-                string prevApp = Path.Combine(appDir.ResourcesPath, "app.suncord-prev");
+                string prevApp = Path.Combine(appDir.ResourcesPath, "app.sunnycord-prev");
                 if (Directory.Exists(prevApp)) FileOps.DeleteDirectory(prevApp, ct);
                 FileOps.Move(appDir.AppFolder, prevApp, ct);
                 rb.SavedAppFolder = prevApp;
@@ -699,7 +699,7 @@ namespace SuncordInstaller.Core
             // app.asar can be Discord's real archive, another mod's stub file, or a stub folder
             if (Directory.Exists(appDir.AppAsar))
             {
-                string prevStub = Path.Combine(appDir.ResourcesPath, "app.asar.suncord-prev");
+                string prevStub = Path.Combine(appDir.ResourcesPath, "app.asar.sunnycord-prev");
                 if (FileOps.Exists(prevStub)) FileOps.DeletePath(prevStub, ct);
                 FileOps.Move(appDir.AppAsar, prevStub, ct);
                 rb.SavedStubAsar = prevStub;
@@ -724,14 +724,14 @@ namespace SuncordInstaller.Core
                 else
                 {
                     // Foreign stub file (e.g. Vencord/Equicord Stub app.asar)
-                    string prevStub = Path.Combine(appDir.ResourcesPath, "app.asar.suncord-prev");
+                    string prevStub = Path.Combine(appDir.ResourcesPath, "app.asar.sunnycord-prev");
                     if (FileOps.Exists(prevStub)) FileOps.DeletePath(prevStub, ct);
                     FileOps.Move(appDir.AppAsar, prevStub, ct);
                     rb.SavedStubAsar = prevStub;
                 }
             }
 
-            // Then Suncord's loader goes into resources/app
+            // Then Sunnycord's loader goes into resources/app
             FileOps.Retry(() => Directory.CreateDirectory(appDir.AppFolder), appDir.AppFolder, ct);
 
             string pkgJson = "{\n  \"name\": \"discord\",\n  \"main\": \"index.js\"\n}\n";
@@ -739,14 +739,14 @@ namespace SuncordInstaller.Core
             FileOps.Retry(() => FileOps.WriteAllTextAtomic(pkgPath, pkgJson), pkgPath, ct);
 
             string loaderJs =
-                "// Suncord Loader\n" +
+                "// Sunnycord Loader\n" +
                 "const { join } = require('path');\n" +
                 "const appData = process.env.APPDATA || (process.platform === 'darwin' ? join(process.env.HOME, 'Library/Application Support') : join(process.env.HOME, '.config'));\n" +
                 "const patcherPath = join(appData, 'Suncord', 'dist', 'patcher.js');\n" +
                 "try {\n" +
                 "    require(patcherPath);\n" +
                 "} catch (e) {\n" +
-                "    console.error('[Suncord] Failed to load patcher.js, falling back to vanilla _app.asar:', e);\n" +
+                "    console.error('[Sunnycord] Failed to load patcher.js, falling back to vanilla _app.asar:', e);\n" +
                 "    require(join(__dirname, '..', '_app.asar'));\n" +
                 "}\n";
             string indexPath = Path.Combine(appDir.AppFolder, "index.js");
@@ -928,7 +928,7 @@ namespace SuncordInstaller.Core
 
             try { File.Delete(path); } catch { }
             throw new InstallerException(FailureKind.PayloadMissing,
-                name + " does not match the hash this installer was built with. Download the installer again from https://github.com/wazards123/Suncord/releases/latest", name);
+                name + " does not match the hash this installer was built with. Download the installer again from https://github.com/wazards123/Sunnycord/releases/latest", name);
         }
 
         public static void ExtractPayloadAsset(string name, string dest, CancellationToken ct)
@@ -1037,7 +1037,7 @@ namespace SuncordInstaller.Core
                     try { FileOps.WriteAllTextAtomic(paths.SettingsFile, serialized); } catch { }
                 }
 
-                string stateFile = Path.Combine(paths.SuncordRoot, "installer-state.json");
+                string stateFile = Path.Combine(paths.SunnycordRoot, "installer-state.json");
                 var stateObj = new JsonObject();
                 stateObj["language"] = norm;
                 FileOps.WriteAllTextAtomic(stateFile, Json.Serialize(stateObj) + "\n");

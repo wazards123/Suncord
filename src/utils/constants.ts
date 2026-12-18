@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-export const SUNCORD_GUILD_ID = "1543323763695820942";
+export const SUNNYCORD_GUILD_ID = "1543323763695820942";
 export const SUPPORT_CHANNEL_ID = "1543359285503721573";
-export const REPO_URL = "https://github.com/wazards123/Suncord";
+export const REPO_URL = "https://github.com/wazards123/Sunnycord";
 
 const platform = navigator.platform.toLowerCase();
 export const IS_WINDOWS = platform.startsWith("win");
@@ -58,8 +58,8 @@ export const DevsById = /* #__PURE__*/ (() =>
     ))
 )() as Record<string, Dev>;
 
-export const SuncordDevs = Devs;
+export const SunnycordDevs = Devs;
 
 
 
-export const GUILD_IDS = [SUNCORD_GUILD_ID];
+export const GUILD_IDS = [SUNNYCORD_GUILD_ID];

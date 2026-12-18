@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,11 +7,11 @@
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { getErrorMessage } from "@plugins/serverBackup/api";
 import { createBackup, saveBackupFile, serializeBackup } from "@plugins/serverBackup/backup";
 import { ChannelTypes, GuildBackup } from "@plugins/serverBackup/types";
-import type { Guild, RenderModalProps } from "@suncord/discord-types";
+import type { Guild, RenderModalProps } from "@sunnycord/discord-types";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { openModal, showToast, useEffect, useState } from "@webpack/common";
@@ -62,7 +62,7 @@ function ExportModal({ props, guild }: { props: RenderModalProps; guild: Guild; 
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Export Server Backup")}
@@ -80,7 +80,7 @@ function ExportModal({ props, guild }: { props: RenderModalProps; guild: Guild; 
                         ? <BackupSummary backup={backup} />
                         : <Paragraph color="text-muted">{t("Reading the server data…")}</Paragraph>}
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

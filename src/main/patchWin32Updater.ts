@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -42,7 +42,7 @@ function patchLatest() {
 
         if (!existsSync(origAsar) || statSync(origAsar).isDirectory()) return;
 
-        console.info("[Suncord] Detected Host Update. Repatching...");
+        console.info("[Sunnycord] Detected Host Update. Repatching...");
 
         renameSync(origAsar, backupAsar);
         if (existsSync(appDir)) {
@@ -56,7 +56,7 @@ function patchLatest() {
         }));
         writeFileSync(join(appDir, "index.js"), `require(${JSON.stringify(join(__dirname, "patcher.js"))});`);
     } catch (err) {
-        console.error("[Suncord] Failed to repatch latest host update", err);
+        console.error("[Sunnycord] Failed to repatch latest host update", err);
     }
 }
 

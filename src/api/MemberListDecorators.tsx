@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Channel, User } from "@suncord/discord-types";
+import { Channel, User } from "@sunnycord/discord-types";
 import { JSX } from "react";
 
 export interface DecoratorProps {
@@ -49,10 +49,10 @@ export function __getDecorators(props: DecoratorProps, type: "guild" | "dm"): JS
     );
 
     return (
-        <SuncordOnly>
+        <SunnycordOnly>
             <div className="vc-member-list-decorators-wrapper">
                 {decorators}
             </div>
-        </SuncordOnly>
+        </SunnycordOnly>
     );
 }

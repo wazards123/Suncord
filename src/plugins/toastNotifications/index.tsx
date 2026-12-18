@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Button } from "@components/Button";
-import { Channel, Message } from "@suncord/discord-types";
-import { UserNotificationSetting } from "@suncord/discord-types/enums";
+import { Channel, Message } from "@sunnycord/discord-types";
+import { UserNotificationSetting } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import definePlugin, { makeRange, OptionType } from "@utils/types";

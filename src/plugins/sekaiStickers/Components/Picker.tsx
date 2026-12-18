@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { characters } from "@plugins/sekaiStickers/characters";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { React, ScrollerThin, TextInput } from "@webpack/common";
 
@@ -31,7 +31,7 @@ export default function CharSelectModal({ modalProps, setCharacter }: { modalPro
         });
     }, [search, characters]);
     return (
-        <SuncordModal {...modalProps} size="lg" title={t("Select character menu")}>
+        <SunnycordModal {...modalProps} size="lg" title={t("Select character menu")}>
             <Flex flexDirection="column" style={{ paddingTop: 12 }}>
                 <TextInput content="mafuyu" placeholder={t("Mafuyu")} onChange={(e: string) => setSearch(e)} />
                 <ScrollerThin style={{ height: 520 }}>
@@ -40,6 +40,6 @@ export default function CharSelectModal({ modalProps, setCharacter }: { modalPro
                     </div>
                 </ScrollerThin>
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

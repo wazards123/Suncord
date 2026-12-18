@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -79,8 +79,8 @@ const failedChecksOf = (/** @type {string} */ output) => output.split("\n").filt
 
 function run([name, file, from, to]) {
     const env = { ...process.env };
-    if (file) env.SUNCORD_MUTATION = JSON.stringify({ file, from, to });
-    else delete env.SUNCORD_MUTATION;
+    if (file) env.SUNNYCORD_MUTATION = JSON.stringify({ file, from, to });
+    else delete env.SUNNYCORD_MUTATION;
     return new Promise(resolve => {
         const child = spawn(process.execPath, [join(ROOT, "test", "security.mjs")], {
             cwd: ROOT,

@@ -1,5 +1,5 @@
 name: Bug/Crash Report
-description: Create a bug or crash report for Suncord.
+description: Create a bug or crash report for Sunnycord.
 labels: [bug]
 title: "[Bug] <title>"
 
@@ -7,19 +7,19 @@ body:
     - type: markdown
       attributes:
           value: |
-              GitHub Issues are for bugs in Suncord itself. For help, go to the [Suncord Discord server](https://discord.gg/suncord).
+              GitHub Issues are for bugs in Sunnycord itself. For help, go to the [Sunnycord Discord server](https://discord.gg/sunnycord).
 
               Plugins that a Discord update broke are found by a daily automatic test, so there's no need to report those.
               If a plugin works but does something wrong, report it here.
 
-              If Discord stays grey or won't start, first make sure you have the latest Suncord: download the installer again from https://github.com/wazards123/Suncord/releases/latest and click Update.
+              If Discord stays grey or won't start, first make sure you have the latest Sunnycord: download the installer again from https://github.com/wazards123/Sunnycord/releases/latest and click Update.
 
     - type: input
-      id: suncord-version
+      id: sunnycord-version
       attributes:
-          label: Suncord version
+          label: Sunnycord version
           description: |
-              Settings → Suncord shows it at the bottom. If Discord won't open, it's the first line of `%appdata%\Suncord\dist\patcher.js` (for example `// Suncord 2ab4baf`).
+              Settings → Sunnycord shows it at the bottom. If Discord won't open, it's the first line of `%appdata%\Suncord\dist\patcher.js` (for example `// Sunnycord 2ab4baf`).
           placeholder: "4.1.0 (2ab4baf)"
       validations:
           required: true
@@ -32,7 +32,7 @@ body:
               - Stable
               - PTB
               - Canary
-              - Suncord Desktop
+              - Sunnycord Desktop
               - Browser extension or userscript
       validations:
           required: true
@@ -51,7 +51,7 @@ body:
       attributes:
           label: What is the expected behaviour?
           description: Simply detail what the expected behaviour is.
-          placeholder: I expect Suncord/Discord to open the ... page instead of ..., it prevents me from doing ...
+          placeholder: I expect Sunnycord/Discord to open the ... page instead of ..., it prevents me from doing ...
       validations:
           required: true
 
@@ -92,7 +92,7 @@ body:
                 required: true
               - label: I am using Discord Stable or tried on Stable and this bug happens there as well
                 required: true
-              - label: I installed Suncord from suncord.com or built it from this repository's source
+              - label: I installed Sunnycord from sunnycord.com or built it from this repository's source
                 required: true
               - label: This is not a support request
                 required: true

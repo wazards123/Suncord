@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { FormSwitch } from "@components/FormSwitch";
-import { SuncordModal } from "@components/SuncordModal";
-import { Message, RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Message, RenderModalProps } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { getCurrentChannel } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -33,7 +33,7 @@ const settings = definePluginSettings({
     watermark: {
         type: OptionType.STRING,
         description: "Custom watermark text (max 32 characters)",
-        default: "Made with Suncord"
+        default: "Made with Sunnycord"
     },
     grayscale: {
         type: OptionType.BOOLEAN,
@@ -167,7 +167,7 @@ function QuoteModal({ message, ...props }: RenderModalProps & { message: Message
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
             title={t("Catch Them In 4K.")}
@@ -209,6 +209,6 @@ function QuoteModal({ message, ...props }: RenderModalProps & { message: Message
                     />
                 </div>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

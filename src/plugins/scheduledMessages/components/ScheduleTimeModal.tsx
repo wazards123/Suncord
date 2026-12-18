@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,10 +7,10 @@
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { ScheduledAttachment } from "@plugins/scheduledMessages/types";
 import { addScheduledMessage, getChannelDisplayInfo } from "@plugins/scheduledMessages/utils";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { findByPropsLazy } from "@webpack";
@@ -71,7 +71,7 @@ function ScheduleTimeModalInner({ channelId, content, attachments, rootProps, cl
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...rootProps}
             size="sm"
             title={t("Schedule Message")}
@@ -140,7 +140,7 @@ function ScheduleTimeModalInner({ channelId, content, attachments, rootProps, cl
                     <span>{error}</span>
                 </div>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

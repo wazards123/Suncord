@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { getIsSuncordHidden, onHiddenChange } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden, onHiddenChange } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Logger } from "@utils/Logger";
 import { classes } from "@utils/misc";
@@ -217,7 +217,7 @@ function HeaderBarButtons() {
         };
     }, []);
 
-    if (getIsSuncordHidden()) return null;
+    if (getIsSunnycordHidden()) return null;
 
     return Array.from(headerBarButtons)
         .sort(([, a], [, b]) => a.priority - b.priority)
@@ -241,7 +241,7 @@ function ChannelToolbarButtons() {
         };
     }, []);
 
-    if (getIsSuncordHidden()) return null;
+    if (getIsSunnycordHidden()) return null;
 
     return Array.from(channelToolbarButtons)
         .sort(([, a], [, b]) => a.priority - b.priority)

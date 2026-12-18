@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -46,7 +46,7 @@ export function readJsonDurably<T>(path: string): T | null {
     try {
         return JSON.parse(text);
     } catch (err) {
-        console.error(`[Suncord] ${path} is damaged, trying its backup`, err);
+        console.error(`[Sunnycord] ${path} is damaged, trying its backup`, err);
     }
 
     try {

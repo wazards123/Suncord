@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2023 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@
 import { Flogger, settings } from "@plugins/messageLoggerEnhanced";
 import { LoggedAttachment, LoggedMessage, LoggedMessageJSON } from "@plugins/messageLoggerEnhanced/types";
 import { memoize } from "@plugins/messageLoggerEnhanced/utils/memoize";
-import { MessageAttachment } from "@suncord/discord-types";
+import { MessageAttachment } from "@sunnycord/discord-types";
 
 import { downloadAttachment, getImage } from "./ImageManager";
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -37,9 +37,9 @@ export function watchPluginHealth() {
             title: broken.length === 1
                 ? t("{name} needs a fix for this Discord version", { name: broken[0] })
                 : t("{count} plugins need a fix for this Discord version", { count: broken.length }),
-            body: t("Discord changed code they rely on, so part of what they do may not work until Suncord updates them. Click to see which."),
+            body: t("Discord changed code they rely on, so part of what they do may not work until Sunnycord updates them. Click to see which."),
             noPersist: true,
-            onClick: () => SettingsRouter.openUserSettings("suncord_diagnostics_panel")
+            onClick: () => SettingsRouter.openUserSettings("sunnycord_diagnostics_panel")
         });
     }, CHECK_AFTER);
 }

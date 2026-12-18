@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@ import { HeaderBarButton } from "@api/HeaderBar";
 import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import type { CommandArgument, CommandContext } from "@suncord/discord-types";
+import type { CommandArgument, CommandContext } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { makeCodeblock } from "@utils/text";
@@ -20,7 +20,7 @@ import { openModal, RTCConnectionStore } from "@webpack/common";
 
 import { getLocation, type IPInfo, VoiceServerIcon, type VoiceServerInfo, VoiceServerModal } from "./VoiceServerModal";
 
-const Native = SuncordNative.pluginHelpers.VoiceServerInfo as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.VoiceServerInfo as PluginNative<typeof import("./native")>;
 const REQUEST_TIMEOUT_MS = 12_000;
 const activeRequests = new Set<AbortController>();
 

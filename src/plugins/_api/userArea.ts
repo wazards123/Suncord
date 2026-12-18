@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -34,7 +34,7 @@ export default definePlugin({
     ],
 
     renderButtons(props: { nameplate?: any; }) {
-        return Suncord.Api.UserArea._renderButtons({
+        return Sunnycord.Api.UserArea._renderButtons({
             nameplate: !this.shouldHideNameplate() ? props.nameplate : null,
             iconForeground: accountClasses.iconForeground,
             hideTooltips: this.shouldHideTooltips()

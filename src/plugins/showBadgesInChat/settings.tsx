@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,25 +14,25 @@ import { useEffect, UserStore, useState } from "@webpack/common";
 const settings = definePluginSettings({
     showSuncordDonor: {
         type: OptionType.BOOLEAN,
-        description: "Enable to show Suncord Donor badges in chat.",
+        description: "Enable to show Sunnycord Donor badges in chat.",
         hidden: true,
         default: true
     },
     SuncordDonorPosition: {
         type: OptionType.NUMBER,
-        description: "The position of the Suncord Donor badges.",
+        description: "The position of the Sunnycord Donor badges.",
         hidden: true,
         default: 0
     },
     showSuncordContributor: {
         type: OptionType.BOOLEAN,
-        description: "Enable to show Suncord Contributor badges in chat.",
+        description: "Enable to show Sunnycord Contributor badges in chat.",
         hidden: true,
         default: true
     },
     SuncordContributorPosition: {
         type: OptionType.NUMBER,
-        description: "The position of the Suncord Contributor badge.",
+        description: "The position of the Sunnycord Contributor badge.",
         hidden: true,
         default: 1
     },
@@ -71,8 +71,8 @@ export default settings;
 
 const BadgeSettings = () => {
     const [images, setImages] = useState([
-        { src: "https://cdn.discordapp.com/emojis/1026533070955872337.png", shown: settings.store.showSuncordDonor, title: "Suncord donor badges", key: "SuncordDonor", position: settings.store.SuncordDonorPosition },
-        { src: DEVELOPER_ICON, shown: settings.store.showSuncordContributor, title: "Suncord developer and contributor badges", key: "SuncordContributor", position: settings.store.SuncordContributorPosition },
+        { src: "https://cdn.discordapp.com/emojis/1026533070955872337.png", shown: settings.store.showSuncordDonor, title: "Sunnycord donor badges", key: "SunnycordDonor", position: settings.store.SuncordDonorPosition },
+        { src: DEVELOPER_ICON, shown: settings.store.showSuncordContributor, title: "Sunnycord developer and contributor badges", key: "SunnycordContributor", position: settings.store.SuncordContributorPosition },
         { src: "https://cdn.discordapp.com/badge-icons/bf01d1073931f921909045f3a39fd264.png", shown: settings.store.showDiscordProfile, title: "Discord profile badges (HypeSquad, Discord Staff, Early Supporter, etc.)", key: "DiscordProfile", position: settings.store.DiscordProfilePosition },
         { src: "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png", shown: settings.store.showDiscordNitro, title: "Nitro badge", key: "DiscordNitro", position: settings.store.DiscordNitroPosition }
     ]);
@@ -80,11 +80,11 @@ const BadgeSettings = () => {
     useEffect(() => {
         images.forEach(image => {
             switch (image.key) {
-                case "SuncordDonor":
+                case "SunnycordDonor":
                     settings.store.SuncordDonorPosition = image.position;
                     settings.store.showSuncordDonor = image.shown;
                     break;
-                case "SuncordContributor":
+                case "SunnycordContributor":
                     settings.store.SuncordContributorPosition = image.position;
                     settings.store.showSuncordContributor = image.shown;
                     break;

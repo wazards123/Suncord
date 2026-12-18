@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -23,13 +23,13 @@ export default definePlugin({
 
                     // textCommands = builtInCommands.filter(...)
                     match: /(?<=\w=)(\w)(\.filter\(.{0,60}tableflip)/,
-                    replace: "Suncord.Api.Commands._init($1)$2",
+                    replace: "Sunnycord.Api.Commands._init($1)$2",
                 },
                 {
                     // Discord now lists only its own few text commands (gif, me, shrug...) unless an experiment is on,
                     // from a copy made before any plugin registers its commands. Add the plugins' commands to that list
                     match: /(let \i=\i\?(\i):)(\i)(?=,\i=\i\.getConfig\(\{location:"getBuiltInCommands"\})/,
-                    replace: "$1Suncord.Api.Commands._withSuncord($3,$2)"
+                    replace: "$1Sunnycord.Api.Commands._withSunnycord($3,$2)"
                 }
             ],
         },
@@ -39,7 +39,7 @@ export default definePlugin({
             replacement: {
                 // return [2, cmd.execute(args, ctx)]
                 match: /,(\i)\.execute\((\i),(\i)\)/,
-                replace: (_, cmd, args, ctx) => `,Suncord.Api.Commands._handleCommand(${cmd}, ${args}, ${ctx})`
+                replace: (_, cmd, args, ctx) => `,Sunnycord.Api.Commands._handleCommand(${cmd}, ${args}, ${ctx})`
             }
         },
         // Show plugin name instead of "Built-In"

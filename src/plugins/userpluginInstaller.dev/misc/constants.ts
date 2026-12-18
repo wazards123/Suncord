@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 nin0
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -20,7 +20,7 @@ export function showInstallFinishedAlert(pluginToEnable: string, native: boolean
         confirmText: `Enable & ${native ? "restart" : "refresh"}`,
         cancelText: native ? "Restart" : "Refresh",
         onConfirm() {
-            !Suncord.Plugins.plugins[pluginToEnable] ? Suncord.Settings.plugins[pluginToEnable] = { enabled: true } : Suncord.Settings.plugins[pluginToEnable].enabled = true;
+            !Sunnycord.Plugins.plugins[pluginToEnable] ? Sunnycord.Settings.plugins[pluginToEnable] = { enabled: true } : Sunnycord.Settings.plugins[pluginToEnable].enabled = true;
             native ? relaunch() : window.location.reload();
         },
         onCancel: () => native ? relaunch() : window.location.reload()

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -31,7 +31,7 @@ function $lazy(name, load) {
             const plugin = load();
             // Read before $define: a module that threw while loading gives undefined on the next read, which then
             // throws here and keeps the getter instead of leaving undefined in the registry
-            if (plugin.name !== name) console.error(`[Suncord] Lazy plugin ${name} resolved to a plugin named ${plugin.name}`);
+            if (plugin.name !== name) console.error(`[Sunnycord] Lazy plugin ${name} resolved to a plugin named ${plugin.name}`);
             $define(name, plugin);
             $onLoaded(plugin);
             return plugin;

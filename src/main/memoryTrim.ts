@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,10 +13,10 @@ import { dirname, join } from "path";
 // ask Chromium to behave as if the system were low on memory: it drops decoded images and Blink caches and
 // runs a full V8 garbage collection in every process. Nothing visible changes; the memory is simply returned
 // to the OS until the window is shown again.
-// Suncord Desktop on Windows then hands what its processes still hold back to Windows as well, through the app's own
+// Sunnycord Desktop on Windows then hands what its processes still hold back to Windows as well, through the app's own
 // small helper (desktop/trim/Trim.cs): Windows gives those pages to other programs that need memory and brings them back
 // as the window is used again. Hidden in the tray, the app then shows a few tens of MB in Task Manager
-const WORKING_SET_HELPER = IS_SUNCORD_DESKTOP && process.platform === "win32" ? join(dirname(process.execPath), "SuncordDesktopTrim.exe") : null;
+const WORKING_SET_HELPER = IS_SUNNYCORD_DESKTOP && process.platform === "win32" ? join(dirname(process.execPath), "SunnycordDesktopTrim.exe") : null;
 const FIRST_TRIM_DELAY = 60_000;
 const REPEAT_TRIM_INTERVAL = 10 * 60_000;
 // The system takes a moment to reclaim pages after Chromium lets go of them

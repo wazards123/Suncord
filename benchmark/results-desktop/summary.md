@@ -1,4 +1,4 @@
-| Metric | Suncord Desktop |
+| Metric | Sunnycord Desktop |
 |---|---:|
 | Total RAM (MB) | **551** |
 | Renderer RAM (MB) | **302** |

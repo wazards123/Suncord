@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./styles.css";
 
-import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
+import { filled, pixelIcon, SOFT } from "@components/SunnycordIcons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
 import { removeFromArray } from "@utils/misc";
@@ -47,19 +47,19 @@ export default definePlugin({
     startAt: StartAt.WebpackReady,
     toolboxActions: {
         "Open Icons Tab": function() {
-            SettingsRouter.openUserSettings("suncord_icon_viewer_panel");
+            SettingsRouter.openUserSettings("sunnycord_icon_viewer_panel");
         },
     },
     settingsAboutComponent: SettingsAbout,
     start() {
         SettingsPlugin.customEntries.push({
-            key: "suncord_icon_viewer",
+            key: "sunnycord_icon_viewer",
             title: "Icon Finder",
             Component: IconsTab,
             Icon: IconFinderTabIcon
         });
     },
     stop() {
-        removeFromArray(SettingsPlugin.customEntries, e => e.key === "suncord_icon_viewer");
+        removeFromArray(SettingsPlugin.customEntries, e => e.key === "sunnycord_icon_viewer");
     },
 });

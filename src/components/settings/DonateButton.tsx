@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Heart } from "@components/Heart";
-import { ButtonProps } from "@suncord/discord-types";
+import { ButtonProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Button } from "@webpack/common";
 export default function DonateButton({
@@ -18,7 +18,7 @@ export default function DonateButton({
             {...props}
             look={look}
             color={color}
-            onClick={() => SuncordNative.native.openExternal("https://github.com/wazards123/Suncord")}
+            onClick={() => SunnycordNative.native.openExternal("https://github.com/wazards123/Sunnycord")}
             className="vc-donate-button"
         >
             <Heart />

@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ export const IS_ANTI_CRASH_TEST = process.argv.includes("--anti-crash-test");
 export const IS_STANDALONE = process.argv.includes("--standalone");
 
 export const IS_UPDATER_DISABLED = process.argv.includes("--disable-updater");
-export const gitHash = process.env.SUNCORD_HASH || (() => {
+export const gitHash = process.env.SUNNYCORD_HASH || (() => {
     try {
         return execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
     } catch {
@@ -60,7 +60,7 @@ export const gitHash = process.env.SUNCORD_HASH || (() => {
 
 export const banner = {
     js: `
-// Suncord ${gitHash}
+// Sunnycord ${gitHash}
 // Version: ${VERSION}
 // Standalone: ${IS_STANDALONE}
 // Platform: ${IS_STANDALONE === false ? process.platform : "Universal"}
@@ -89,7 +89,7 @@ export async function buildOrWatchAll(buildConfigs) {
         ));
     } else {
         await Promise.all(buildConfigs.map(async cfg => {
-            const res = await build(process.env.SUNCORD_METAFILE ? { ...cfg, metafile: true } : cfg);
+            const res = await build(process.env.SUNNYCORD_METAFILE ? { ...cfg, metafile: true } : cfg);
             if (res.metafile) (await import("fs")).writeFileSync(`${cfg.outfile ?? cfg.outdir}.meta.json`, JSON.stringify(res.metafile));
             return res;
         }))
@@ -135,14 +135,14 @@ export async function exists(path) {
 /**
  * Whether a plugin with this target suffix (myPlugin.dev, myPlugin.desktop...) stays out of a build of this kind
  * @param {string} target
- * @param {"web" | "discordDesktop" | "suncordDesktop"} kind
+ * @param {"web" | "discordDesktop" | "sunnycordDesktop"} kind
  */
 export const isExcludedTarget = (target, kind) =>
     (target === "dev" && !IS_DEV) ||
     (target === "web" && kind === "discordDesktop") ||
     (target === "desktop" && kind === "web") ||
     (target === "discordDesktop" && kind !== "discordDesktop") ||
-    (target === "suncordDesktop" && kind !== "suncordDesktop");
+    (target === "sunnycordDesktop" && kind !== "sunnycordDesktop");
 
 /**
  * State shared by the passes of the chunked desktop renderer build (see ./pluginChunks.mjs). Without it, lazy plugins
@@ -178,14 +178,14 @@ async function resolvePluginEntry(base, dirent) {
 function pluginChunkRuntime(chunks) {
     // Each is required on first use, so a module the core only loads on demand stays that way
     const getters = (chunks.exposes ?? []).map(({ key }, i) =>
-        key === "import-plugins:~plugins" ? "$selfModule" : `()=>require("~suncord-expose:${i}")`);
+        key === "import-plugins:~plugins" ? "$selfModule" : `()=>require("~sunnycord-expose:${i}")`);
 
     const runtime = readFileSync("./scripts/build/module/pluginChunkRuntime.js", "utf-8");
     return `${runtime}\nconst $coreModules=[${getters.join(",")}];\nconst $manifestChunk=${JSON.stringify(chunks.manifestChunk ?? "")};\nconst $screenChunk=${JSON.stringify(chunks.screenChunk ?? "")};\n`;
 }
 
 /**
- * @type {(kind: "web" | "discordDesktop" | "suncordDesktop", chunks?: PluginChunkState) => import("esbuild").Plugin}
+ * @type {(kind: "web" | "discordDesktop" | "sunnycordDesktop", chunks?: PluginChunkState) => import("esbuild").Plugin}
  */
 export const globPlugins = (kind, chunks) => ({
     name: "glob-plugins",
@@ -201,8 +201,8 @@ export const globPlugins = (kind, chunks) => ({
         if (chunks) {
             // Core modules that plugin code outside the script imports, each read through its own small module so
             // it resolves exactly as it did from the plugin. Files are reached by their absolute path instead
-            build.onResolve({ filter: /^~suncord-expose:\d+$/ }, args => ({ namespace: "suncord-expose", path: args.path }));
-            build.onLoad({ filter: /.*/, namespace: "suncord-expose" }, ({ path }) => {
+            build.onResolve({ filter: /^~sunnycord-expose:\d+$/ }, args => ({ namespace: "sunnycord-expose", path: args.path }));
+            build.onLoad({ filter: /.*/, namespace: "sunnycord-expose" }, ({ path }) => {
                 const expose = chunks.exposes?.[Number(path.slice(path.indexOf(":") + 1))];
                 if (!expose) throw new Error(`Unknown core export ${path}`);
                 // Only the names the chunks import, so the rest of the module can still be left out of the core
@@ -221,7 +221,7 @@ export const globPlugins = (kind, chunks) => ({
                 if (!watch) css = (await esbuild.transform(css, { loader: "css", minify: true, target: ["chrome120"] })).code;
                 const key = relative(process.cwd(), path).replaceAll("\\", "/");
                 (chunks.screenCss ??= {})[key] = css;
-                return { loader: "js", contents: `(window.SuncordScreenStyles ??= []).push({ k: ${JSON.stringify(key)} });` };
+                return { loader: "js", contents: `(window.SunnycordScreenStyles ??= []).push({ k: ${JSON.stringify(key)} });` };
             });
         }
 
@@ -294,7 +294,7 @@ export const globPlugins = (kind, chunks) => ({
                 }
             }
             flushLazyRecords();
-            if (process.env.SUNCORD_LAZY_REPORT) console.log(`[${kind}] lazy plugins: ${pluginsCode.split("$lazy(").length - 1}, eager: ${pluginsCode.split("$eager(").length - 1}`);
+            if (process.env.SUNNYCORD_LAZY_REPORT) console.log(`[${kind}] lazy plugins: ${pluginsCode.split("$lazy(").length - 1}, eager: ${pluginsCode.split("$eager(").length - 1}`);
             code += readFileSync("./scripts/build/module/lazyPluginRegistry.js", "utf-8");
             code += chunks ? pluginChunkRuntime(chunks) : "export function preloadPluginCode() {}\nexport function getPluginListInfo() {}\nexport function getScreenStyle() { return \"\"; }\n";
             code += pluginsCode;
@@ -337,7 +337,7 @@ export const gitRemotePlugin = {
             namespace: "git-remote", path: args.path
         }));
         build.onLoad({ filter, namespace: "git-remote" }, async () => {
-            const remote = process.env.SUNCORD_REMOTE || "wazards123/Suncord";
+            const remote = process.env.SUNNYCORD_REMOTE || "wazards123/Sunnycord";
             return { contents: `export default "${remote}"` };
         });
     }
@@ -422,7 +422,7 @@ export const stylePlugin = {
             path: relative(process.cwd(), join(resolveDir, path.replace("?managed", ""))),
             namespace: "managed-style",
         }));
-        // `import "./style.css?screen"` is for Suncord's own screens: kept in the script and only added to the page
+        // `import "./style.css?screen"` is for Sunnycord's own screens: kept in the script and only added to the page
         // the first time one of them is drawn (enableScreenStyles in @api/Styles)
         onResolve({ filter: /\.css\?screen$/, namespace: "file" }, ({ path, resolveDir }) => ({
             path: relative(process.cwd(), join(resolveDir, path.replace("?screen", ""))),
@@ -449,7 +449,7 @@ export const stylePlugin = {
                 contents: `${styleModule
                     .replaceAll("STYLE_SOURCE", JSON.stringify(css))
                     .replaceAll("STYLE_NAME", JSON.stringify(path))
-                     }\n((window.SuncordPluginStyles ??= {})[${JSON.stringify(folder)}] ??= []).push(${JSON.stringify(path)});\n`
+                     }\n((window.SunnycordPluginStyles ??= {})[${JSON.stringify(folder)}] ??= []).push(${JSON.stringify(path)});\n`
             };
         });
         onLoad({ filter: /\.css$/, namespace: "screen-style" }, async ({ path }) => {
@@ -458,7 +458,7 @@ export const stylePlugin = {
 
             return {
                 loader: "js",
-                contents: `(window.SuncordScreenStyles ??= []).push(${JSON.stringify(css)});`
+                contents: `(window.SunnycordScreenStyles ??= []).push(${JSON.stringify(css)});`
             };
         });
         onLoad({ filter: /\.css$/, namespace: "managed-style" }, async ({ path }) => {
@@ -502,8 +502,8 @@ export const commonOpts = {
     external: ["~plugins", "~git-hash", "~git-remote", "/assets/*"],
     inject: ["./scripts/build/inject/react.mjs"],
     jsx: "transform",
-    jsxFactory: "SuncordCreateElement",
-    jsxFragment: "SuncordFragment"
+    jsxFactory: "SunnycordCreateElement",
+    jsxFragment: "SunnycordFragment"
 };
 
 const escapedBuiltinModules = builtinModules
@@ -512,7 +512,7 @@ const escapedBuiltinModules = builtinModules
 const builtinModuleRegex = new RegExp(`^(node:)?(${escapedBuiltinModules})$`);
 
 // Must match LOCALES_MARKER in src/shared/externalLocales.ts
-const LOCALES_MARKER = "\n/*suncord-locales\n";
+const LOCALES_MARKER = "\n/*sunnycord-locales\n";
 
 /** A desktop renderer's code without the translation tables after it */
 export const stripLocales = text => {

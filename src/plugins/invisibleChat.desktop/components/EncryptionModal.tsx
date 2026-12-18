@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { encrypt } from "@plugins/invisibleChat.desktop/index";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { insertTextIntoChatInputBox } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { openModal, React, TextInput } from "@webpack/common";
@@ -33,7 +33,7 @@ function EncModal(props: RenderModalProps) {
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Encrypt Message")}
@@ -79,7 +79,7 @@ function EncModal(props: RenderModalProps) {
                     setNoCover(e);
                 }}
             />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

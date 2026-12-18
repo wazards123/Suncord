@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import { GuildMember, RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { GuildMember, RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { openModal, Parser, React } from "@webpack/common";
@@ -17,7 +17,7 @@ const cl = classNameFactory("vc-inrole-");
 export function showInRoleModal(members: GuildMember[], roleId: string, channelId: string) {
     openModal((props: RenderModalProps) =>
         <ErrorBoundary>
-            <SuncordModal
+            <SunnycordModal
                 {...props}
                 size="md"
                 title={
@@ -37,7 +37,7 @@ export function showInRoleModal(members: GuildMember[], roleId: string, channelI
                         ) : <Paragraph>{t("Looks like no online cached members with that role were found. Try scrolling down on your member list to cache more users!")}</Paragraph>
                     }
                 </div>
-            </SuncordModal>
+            </SunnycordModal>
         </ErrorBoundary>
     );
 }

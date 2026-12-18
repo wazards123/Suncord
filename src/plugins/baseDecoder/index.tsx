@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import { definePluginSettings } from "@api/Settings";
 import { CodeBlock } from "@components/CodeBlock";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -65,7 +65,7 @@ function decodeBase64Strings(base64Strings) {
 function openDecodedBase64Modal(decodedContent) {
     openModal(props => (
         <ErrorBoundary>
-            <SuncordModal
+            <SunnycordModal
                 {...props}
                 size="lg"
                 title={t("Decoded Base64 Content")}
@@ -81,7 +81,7 @@ function openDecodedBase64Modal(decodedContent) {
                         <CodeBlock key={index} content={content} lang="" />
                     ))}
                 </div>
-            </SuncordModal>
+            </SunnycordModal>
         </ErrorBoundary>
     ));
 }

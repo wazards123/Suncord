@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,14 +10,14 @@ import badges from "@plugins/_api/badges";
 import { CONTRIBUTOR_ICON, DEVELOPER_ICON } from "@plugins/_api/badges/badgeArt";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
-import { isPluginDev,isSuncordDeveloper } from "@utils/misc";
+import { isPluginDev,isSunnycordDeveloper } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { findComponentByCodeLazy, findCssClassesLazy } from "@webpack";
 
 const { roleIcon } = findCssClassesLazy("roleIcon", "separator");
 const RoleIconComponent = findComponentByCodeLazy("#{intl::ROLE_ICON_ALT_TEXT}");
 
-import { User } from "@suncord/discord-types";
+import { User } from "@sunnycord/discord-types";
 import { JSX } from "react";
 
 import settings from "./settings";
@@ -39,7 +39,7 @@ const discordBadges: readonly [number, string, string][] = Object.freeze([
 function CheckBadge({ badge, author }: { badge: string; author: User; }): JSX.Element | null {
 
     switch (badge) {
-        case "SuncordDonor":
+        case "SunnycordDonor":
             return (
                 <span style={{ order: settings.store.SuncordDonorPosition }}>
                     {badges.getDonorBadges(author.id)?.map(badge => (
@@ -53,15 +53,15 @@ function CheckBadge({ badge, author }: { badge: string; author: User; }): JSX.El
                     ))}
                 </span>
             );
-        case "SuncordContributor": {
+        case "SunnycordContributor": {
             // Only one fits in chat: the panda for developers, the bamboo for contributors
-            if (!isPluginDev(author.id) && !isSuncordDeveloper(author.id)) return null;
-            const developer = isSuncordDeveloper(author.id);
+            if (!isPluginDev(author.id) && !isSunnycordDeveloper(author.id)) return null;
+            const developer = isSunnycordDeveloper(author.id);
             return (
                 <span style={{ order: settings.store.SuncordContributorPosition }}>
                     <RoleIconComponent
                         className={roleIcon}
-                        name={developer ? t("Suncord Developer") : t("Suncord Contributor")}
+                        name={developer ? t("Sunnycord Developer") : t("Sunnycord Contributor")}
                         size={20}
                         src={developer ? DEVELOPER_ICON : CONTRIBUTOR_ICON}
                     />
@@ -109,8 +109,8 @@ function ChatBadges({ author }: { author: User; }) {
 
     return (
         <span className="vc-sbic-badge-row" style={{ margin: "2px" }}>
-            {settings.store.showSuncordDonor && <CheckBadge badge={"SuncordDonor"} author={author} />}
-            {settings.store.showSuncordContributor && <CheckBadge badge={"SuncordContributor"} author={author} />}
+            {settings.store.showSuncordDonor && <CheckBadge badge={"SunnycordDonor"} author={author} />}
+            {settings.store.showSuncordContributor && <CheckBadge badge={"SunnycordContributor"} author={author} />}
             {settings.store.showDiscordProfile && <CheckBadge badge={"DiscordProfile"} author={author} />}
             {settings.store.showDiscordNitro && <CheckBadge badge={"DiscordNitro"} author={author} />}
         </span>

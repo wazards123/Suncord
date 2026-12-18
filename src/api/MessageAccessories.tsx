@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Logger } from "@utils/Logger";
 import { JSX, ReactNode } from "react";
@@ -41,11 +41,11 @@ export function _modifyAccessories(
     try {
         for (const [key, accessory] of accessories.entries()) {
             const res = (
-                <SuncordOnly key={key}>
+                <SunnycordOnly key={key}>
                     <ErrorBoundary noop message={`Failed to render ${key} Message Accessory`}>
                         <accessory.render {...props} />
                     </ErrorBoundary>
-                </SuncordOnly>
+                </SunnycordOnly>
             );
 
             elements.splice(

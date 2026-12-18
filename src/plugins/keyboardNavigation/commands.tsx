@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { showNotification } from "@api/Notifications";
 import { Settings } from "@api/Settings";
-import { gitHashShort } from "@shared/suncordUserAgent";
+import { gitHashShort } from "@shared/sunnycordUserAgent";
 import { copyToClipboard } from "@utils/clipboard";
 import { relaunch } from "@utils/native";
 import { checkForUpdates, getRepo } from "@utils/updater";
@@ -26,15 +26,15 @@ export interface ButtonAction {
 }
 
 export const actions: ButtonAction[] = [
-    { id: "openSuncordSettings", label: "Open Suncord tab", callback: async () => await SettingsRouter.openUserSettings("suncord_main_panel"), registrar: "Suncord" },
-    { id: "openPluginSettings", label: "Open Plugin tab", callback: () => SettingsRouter.openUserSettings("suncord_plugins_panel"), registrar: "Suncord" },
-    { id: "openThemesSettings", label: "Open Themes tab", callback: () => SettingsRouter.openUserSettings("suncord_themes_panel"), registrar: "Suncord" },
-    { id: "openUpdaterSettings", label: "Open Updater tab", callback: () => SettingsRouter.openUserSettings("suncord_updater_panel"), registrar: "Suncord" },
-    { id: "openBackupSettings", label: "Open Backup & Restore tab", callback: () => SettingsRouter.openUserSettings("suncord_backup_restore_panel"), registrar: "Suncord" },
-    { id: "restartClient", label: "Restart Client", callback: () => relaunch(), registrar: "Suncord" },
-    { id: "openQuickCSSFile", label: "Open Quick CSS File", callback: () => SuncordNative.quickCss.openEditor(), registrar: "Suncord" },
-    { id: "openSettingsFolder", label: "Open Settings Folder", callback: () => SuncordNative.settings.openFolder(), registrar: "Suncord" },
-    { id: "openInGithub", label: "Open in Github", callback: async () => SuncordNative.native.openExternal(await getRepo()), registrar: "Suncord" },
+    { id: "openSunnycordSettings", label: "Open Sunnycord tab", callback: async () => await SettingsRouter.openUserSettings("sunnycord_main_panel"), registrar: "Sunnycord" },
+    { id: "openPluginSettings", label: "Open Plugin tab", callback: () => SettingsRouter.openUserSettings("sunnycord_plugins_panel"), registrar: "Sunnycord" },
+    { id: "openThemesSettings", label: "Open Themes tab", callback: () => SettingsRouter.openUserSettings("sunnycord_themes_panel"), registrar: "Sunnycord" },
+    { id: "openUpdaterSettings", label: "Open Updater tab", callback: () => SettingsRouter.openUserSettings("sunnycord_updater_panel"), registrar: "Sunnycord" },
+    { id: "openBackupSettings", label: "Open Backup & Restore tab", callback: () => SettingsRouter.openUserSettings("sunnycord_backup_restore_panel"), registrar: "Sunnycord" },
+    { id: "restartClient", label: "Restart Client", callback: () => relaunch(), registrar: "Sunnycord" },
+    { id: "openQuickCSSFile", label: "Open Quick CSS File", callback: () => SunnycordNative.quickCss.openEditor(), registrar: "Sunnycord" },
+    { id: "openSettingsFolder", label: "Open Settings Folder", callback: () => SunnycordNative.settings.openFolder(), registrar: "Sunnycord" },
+    { id: "openInGithub", label: "Open in Github", callback: async () => SunnycordNative.native.openExternal(await getRepo()), registrar: "Sunnycord" },
 
     {
         id: "openInBrowser", label: "Open in Browser", callback: async () => {
@@ -43,7 +43,7 @@ export const actions: ButtonAction[] = [
 
             try {
                 new URL(newUrl); // Throws if invalid
-                SuncordNative.native.openExternal(newUrl);
+                SunnycordNative.native.openExternal(newUrl);
             } catch {
                 Toasts.show({
                     message: "Invalid URL",
@@ -54,7 +54,7 @@ export const actions: ButtonAction[] = [
                     }
                 });
             }
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     },
 
     {
@@ -79,7 +79,7 @@ export const actions: ButtonAction[] = [
             if (choice && enabled) {
                 return togglePlugin(choice, enabled.id === "enable");
             }
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     },
 
     {
@@ -110,7 +110,7 @@ export const actions: ButtonAction[] = [
                     }
                 });
             }
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     },
 
     {
@@ -125,7 +125,7 @@ export const actions: ButtonAction[] = [
                     position: Toasts.Position.BOTTOM
                 }
             });
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     },
 
     {
@@ -134,12 +134,12 @@ export const actions: ButtonAction[] = [
 
             if (isOutdated) {
                 setTimeout(() => showNotification({
-                    title: "An Suncord update is available!",
+                    title: "An Sunnycord update is available!",
                     body: "Click here to view the update",
                     permanent: true,
                     noPersist: true,
                     onClick() {
-                        SettingsRouter.openUserSettings("suncord_updater_panel");
+                        SettingsRouter.openUserSettings("sunnycord_updater_panel");
                     }
                 }), 10_000);
             } else {
@@ -152,7 +152,7 @@ export const actions: ButtonAction[] = [
                     }
                 });
             }
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     },
 
     {
@@ -172,7 +172,7 @@ export const actions: ButtonAction[] = [
             if (choice) {
                 NavigationRouter.transitionToGuild(choice.id);
             }
-        }, registrar: "Suncord"
+        }, registrar: "Sunnycord"
     }
 ];
 

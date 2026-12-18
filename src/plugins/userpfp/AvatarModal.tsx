@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import { set } from "@api/DataStore";
 import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { IconUtils, React, TextInput, Toasts, UserStore, useState } from "@webpack/common";
@@ -95,7 +95,7 @@ export function SetAvatarModal({ userId, modalProps }: { userId: string; modalPr
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={t("Custom Avatar")}
@@ -157,6 +157,6 @@ export function SetAvatarModal({ userId, modalProps }: { userId: string; modalPr
                     />
                 </div>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

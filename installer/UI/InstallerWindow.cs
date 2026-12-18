@@ -13,10 +13,10 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using SuncordInstaller.Core;
-using SuncordInstaller.Localization;
+using SunnycordInstaller.Core;
+using SunnycordInstaller.Localization;
 
-namespace SuncordInstaller.UI
+namespace SunnycordInstaller.UI
 {
     public enum WizardScreen
     {
@@ -31,7 +31,7 @@ namespace SuncordInstaller.UI
     // Palette and type, taken from the logo: ice-blue pixel letters, a cobalt shade, panda black and white.
     static class Ink
     {
-        // Suncord's warm sunset palette (same as src/suncordUi.css)
+        // Sunnycord's warm sunset palette (same as src/sunnycordUi.css)
         public static readonly Color Night = Color.FromRgb(0x1A, 0x11, 0x0B);
         public static readonly Color Panel = Color.FromRgb(0x24, 0x17, 0x0E);
         public static readonly Color PanelHi = Color.FromRgb(0x2F, 0x1F, 0x12);
@@ -361,7 +361,7 @@ namespace SuncordInstaller.UI
             Loc.Initialize(_prefs.Language);
             _logo = LoadLogo();
 
-            Title = "Suncord Installer";
+            Title = "Sunnycord Installer";
             Width = WinW;
             Height = WinH;
             ResizeMode = ResizeMode.CanMinimize;
@@ -414,7 +414,7 @@ namespace SuncordInstaller.UI
             }
             _headerLeft.Children.Add(new TextBlock
             {
-                Text = "Suncord",
+                Text = "Sunnycord",
                 FontFamily = Ink.Display,
                 FontSize = 17,
                 FontWeight = FontWeights.SemiBold,
@@ -1123,7 +1123,7 @@ namespace SuncordInstaller.UI
             {
                 create.Enabled = false;
                 restore.Enabled = false;
-                RunInBackground(() => MigrationEngine.CreateBackup(_paths, "Suncord", "manual", CancellationToken.None), _ =>
+                RunInBackground(() => MigrationEngine.CreateBackup(_paths, "Sunnycord", "manual", CancellationToken.None), _ =>
                 {
                     _backups = MigrationEngine.ListBackups(_paths);
                     _selectedBackupIdx = 0;
@@ -1150,9 +1150,9 @@ namespace SuncordInstaller.UI
         {
             if (cta == null) return;
             var targets = GetSelectedTargets();
-            bool allSuncord = targets.Count > 0;
-            foreach (var t in targets) if (!t.HasSuncord) allSuncord = false;
-            string key = _mainTab == 2 ? "action.uninstall" : (_mainTab == 1 ? "action.repair" : (allSuncord ? "action.update" : "action.install"));
+            bool allSunnycord = targets.Count > 0;
+            foreach (var t in targets) if (!t.HasSunnycord) allSunnycord = false;
+            string key = _mainTab == 2 ? "action.uninstall" : (_mainTab == 1 ? "action.repair" : (allSunnycord ? "action.update" : "action.install"));
             cta.Text = Loc.T(key);
             if (_mainTab == 2) cta.SetColors(Ink.Ember, Color.FromRgb(0xF5, 0x8D, 0x83), Ink.Night);
             else cta.SetColors(Ink.Cobalt, Ink.CobaltHi, Ink.Paper);
@@ -1195,7 +1195,7 @@ namespace SuncordInstaller.UI
             _progPercent = new TextBlock { FontFamily = Ink.Display, FontSize = 30, FontWeight = FontWeights.SemiBold, Foreground = Ink.Frozen(Ink.Ice), Text = "0%" };
             DockPanel.SetDock(_progPercent, Dock.Right);
             titleRow.Children.Add(_progPercent);
-            string titleKey = _opMode == 2 ? "prog.uninstallingTitle" : (_opMode == 1 ? "prog.repairingTitle" : (AllSelectedHaveSuncord() ? "prog.updatingTitle" : "prog.installingTitle"));
+            string titleKey = _opMode == 2 ? "prog.uninstallingTitle" : (_opMode == 1 ? "prog.repairingTitle" : (AllSelectedHaveSunnycord() ? "prog.updatingTitle" : "prog.installingTitle"));
             titleRow.Children.Add(new TextBlock { Text = Loc.T(titleKey), FontFamily = Ink.Display, FontSize = 24, FontWeight = FontWeights.SemiBold, Foreground = Ink.Frozen(Ink.Paper), VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 3), TextTrimming = TextTrimming.CharacterEllipsis });
             info.Children.Add(titleRow);
             _progStatus = new TextBlock { Text = Loc.T("status.preparingInstall"), FontFamily = Ink.Body, FontSize = 13, Foreground = Ink.Frozen(Ink.Mist), TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 14) };
@@ -1693,11 +1693,11 @@ namespace SuncordInstaller.UI
             return list;
         }
 
-        bool AllSelectedHaveSuncord()
+        bool AllSelectedHaveSunnycord()
         {
             var t = GetSelectedTargets();
             if (t.Count == 0) return false;
-            foreach (var d in t) if (!d.HasSuncord) return false;
+            foreach (var d in t) if (!d.HasSunnycord) return false;
             return true;
         }
 
@@ -1872,7 +1872,7 @@ namespace SuncordInstaller.UI
         static void GetInstallStatus(DiscordInstall d, out string text, out Color col)
         {
             if (d.IsDamaged) { text = Loc.T("card.status.damaged"); col = Ink.Ember; return; }
-            if (d.HasSuncord) { text = Loc.T("card.status.suncord"); col = Ink.Bamboo; return; }
+            if (d.HasSunnycord) { text = Loc.T("card.status.sunnycord"); col = Ink.Bamboo; return; }
             if (d.ForeignMods.Count > 0) { text = d.ForeignMods[0].DisplayName; col = Ink.Honey; return; }
             text = Loc.T("card.status.vanilla");
             col = Ink.Ice;

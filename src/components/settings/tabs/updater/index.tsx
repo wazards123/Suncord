@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -40,13 +40,13 @@ function Updater() {
         <SettingsTab>
             <FormSwitch
                 title={t("Automatically update")}
-                description={t("Automatically update Suncord without confirmation prompt")}
+                description={t("Automatically update Sunnycord without confirmation prompt")}
                 value={settings.autoUpdate}
                 onChange={(v: boolean) => settings.autoUpdate = v}
             />
             <FormSwitch
                 title={t("Get notified when an automatic update completes")}
-                description={t("Show a notification when Suncord automatically updates")}
+                description={t("Show a notification when Sunnycord automatically updates")}
                 value={settings.autoUpdateNotification}
                 onChange={(v: boolean) => settings.autoUpdateNotification = v}
                 disabled={!settings.autoUpdate}

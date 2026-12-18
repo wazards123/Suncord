@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./styles.css";
 
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HEART_PALETTE, HEART_ROWS, PANDA_PALETTE, PANDA_ROWS, PixelArt } from "@components/settings/SpecialCard";
 import { classNameFactory } from "@utils/css";
@@ -20,7 +20,7 @@ import type { ReactNode } from "react";
 // yawn is triggered by something the user did. The panda's visits are the hidden plugin PandaVisits
 
 const cl = classNameFactory("ec-delight-");
-const logger = new Logger("Suncord", "#ffd27a");
+const logger = new Logger("Sunnycord", "#ffd27a");
 
 const IDLE_TIME = 90_000;
 const RAIN_PIECES = 30;
@@ -54,7 +54,7 @@ function mount(content: ReactNode) {
     };
 }
 
-/** Suncord shows no mascot in the corner: the messages that used to pop up there are dropped */
+/** Sunnycord shows no mascot in the corner: the messages that used to pop up there are dropped */
 export function peek(_text: string, _time?: number) { }
 
 /** Clicking the logo only wakes it up (in its own component); nothing pops up */
@@ -102,7 +102,7 @@ function BambooRain() {
 }
 
 export function bambooRain() {
-    if (getIsSuncordHidden()) return;
+    if (getIsSunnycordHidden()) return;
 
     if (prefersLessMotion()) {
         peek(t("bamboo for everyone 🎋"));
@@ -221,7 +221,7 @@ export function installDelight() {
     });
     const typed = [
         createKeySequence([..."bamboo"], bambooRain),
-        createKeySequence([..."suncord"], () => peek(t("that's my house! 🏠"))),
+        createKeySequence([..."sunnycord"], () => peek(t("that's my house! 🏠"))),
         createKeySequence([..."zzz"], () => peek(t("shh… the panda is napping 💤"))),
         createKeySequence([..."do a barrel roll"], () => {
             barrelRoll();

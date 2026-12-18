@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { generateId } from "@api/Commands";
 import ErrorBoundary from "@components/ErrorBoundary";
-import type { Message, MessageAttachment } from "@suncord/discord-types";
+import type { Message, MessageAttachment } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { LazyComponent } from "@utils/react";

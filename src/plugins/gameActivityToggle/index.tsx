@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import { getUserSettingLazy } from "@api/UserSettings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import SuncordToolboxPlugin from "@plugins/suncordToolbox";
+import SunnycordToolboxPlugin from "@plugins/sunnycordToolbox";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";
@@ -32,10 +32,10 @@ const settings = definePluginSettings({
         description: "Where to show the game activity toggle button",
         options: [
             { label: "Next to Mute/Deafen", value: "PANEL", default: true },
-            { label: "Suncord Toolbox", value: "TOOLBOX" }
+            { label: "Sunnycord Toolbox", value: "TOOLBOX" }
         ],
         get hidden() {
-            return !isPluginEnabled(SuncordToolboxPlugin.name);
+            return !isPluginEnabled(SunnycordToolboxPlugin.name);
         }
     }
 });
@@ -75,7 +75,7 @@ function GameActivityToggleButton(props: { nameplate?: any; }) {
     const { location } = settings.use(["location"]);
     const showCurrentGame = ShowCurrentGame.useSetting();
 
-    if (location !== "PANEL" && isPluginEnabled(SuncordToolboxPlugin.name)) return null;
+    if (location !== "PANEL" && isPluginEnabled(SunnycordToolboxPlugin.name)) return null;
 
     return (
         <Button

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -332,7 +332,7 @@ export default definePlugin({
         {
             find: '"UserProfilePopout");',
             replacement: {
-                match: /userId:\i\.id,guild:\i\}\)(?=(?:,Suncord\.Plugins\.plugins\[[^\]]+\]\.\w+\(arguments\[0\]\))*])/,
+                match: /userId:\i\.id,guild:\i\}\)(?=(?:,Sunnycord\.Plugins\.plugins\[[^\]]+\]\.\w+\(arguments\[0\]\))*])/,
                 replace: "$&,$self.profilePopoutComponent(arguments[0])"
             }
         }

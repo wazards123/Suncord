@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Activity, Application, User } from "@suncord/discord-types";
+import { Activity, Application, User } from "@sunnycord/discord-types";
 import { CSSProperties, ImgHTMLAttributes, JSX } from "react";
 
-export type { Application, User } from "@suncord/discord-types";
+export type { Application, User } from "@sunnycord/discord-types";
 
 export interface Developer {
     id: string;

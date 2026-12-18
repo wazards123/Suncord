@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -48,12 +48,12 @@ export interface SearchQuery {
     limit?: number;
 }
 
-const DB_NAME = "SuncordMessageVault";
+const DB_NAME = "SunnycordMessageVault";
 const MESSAGES = "messages";
 const SAVED = "saved";
 const MAX_SCAN = 400_000;
 
-const OWNER_KEY = "SuncordMessageVault_owner";
+const OWNER_KEY = "SunnycordMessageVault_owner";
 const dbPromises = new Map<string, Promise<IDBDatabase>>();
 
 /**

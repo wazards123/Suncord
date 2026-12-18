@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -76,7 +76,7 @@ export function getSettingEntries() {
 function askForRestart() {
     if (restartAsked) return;
     restartAsked = true;
-    showNotice(t("Suncord was updated. Restart Discord to search every plugin's settings."), t("Restart now"), relaunch);
+    showNotice(t("Sunnycord was updated. Restart Discord to search every plugin's settings."), t("Restart now"), relaunch);
 }
 
 export function searchSettings(query: string) {

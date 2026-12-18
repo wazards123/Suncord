@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import BadgeAPIPlugin from "@plugins/_api/badges";
 import type { DiscordBadgeRef } from "@plugins/_api/badges/discordBadges";
@@ -21,7 +21,7 @@ export const enum BadgeRarity {
     RARE = 2,
     EPIC = 3,
     MYTHIC = 5,
-    /** Suncord's own tier, above Discord's rarest. Only Suncord developers have it */
+    /** Sunnycord's own tier, above Discord's rarest. Only Sunnycord developers have it */
     CELESTIAL = 6
 }
 
@@ -31,7 +31,7 @@ export interface BadgeDetails {
     flavor?: string;
     /** Where the badge comes from, or when it was given */
     era?: string;
-    /** Small label above the description, such as "Suncord Badge" */
+    /** Small label above the description, such as "Sunnycord Badge" */
     label?: string;
     /** How the badge is earned */
     text: string;
@@ -42,7 +42,7 @@ export interface BadgeDetails {
 
 export interface ProfileBadge {
     /**
-     * Badge id, unused by suncord, required by discord
+     * Badge id, unused by sunnycord, required by discord
      */
     id: string,
     /** The tooltip to show on hover. Required for image badges */
@@ -76,7 +76,7 @@ export interface ProfileBadge {
     details?: BadgeDetails | ((userInfo: BadgeUserArgs) => BadgeDetails);
     /**
      * The Discord badge this one stands for, such as a badge CustomProfile shows. It then looks and opens exactly
-     * like Discord's own, with Discord's name, rarity and wording, instead of as an Suncord badge
+     * like Discord's own, with Discord's name, rarity and wording, instead of as an Sunnycord badge
      */
     discordBadge?: DiscordBadgeRef;
 
@@ -88,7 +88,7 @@ export interface ProfileBadge {
 }
 
 /** Every badge this API hands to Discord carries this, so the badge list can tell them from Discord's own */
-export type AddedBadge = ProfileBadge & BadgeUserArgs & { isSuncordBadge: true; };
+export type AddedBadge = ProfileBadge & BadgeUserArgs & { isSunnycordBadge: true; };
 
 const Badges = new Set<ProfileBadge>();
 
@@ -131,9 +131,9 @@ export function _getBadges(args: BadgeUserArgs) {
                 ...args,
                 ...badge,
                 component: badge.component && ErrorBoundary.wrap(badge.component, { noop: true }),
-                isSuncordBadge: true as const
+                isSunnycordBadge: true as const
             }))
-            : [{ ...args, ...badge, isSuncordBadge: true as const }];
+            : [{ ...args, ...badge, isSunnycordBadge: true as const }];
 
         if (badge.position === BadgePosition.START) {
             badges.unshift(...b);
@@ -148,13 +148,13 @@ export function _getBadges(args: BadgeUserArgs) {
             ...donorBadges.map(badge => ({
                 ...args,
                 ...badge,
-                isSuncordBadge: true as const
+                isSunnycordBadge: true as const
             }))
         );
     }
 
     // Hidden, only the badges that pass as Discord's own stay
-    return getIsSuncordHidden() ? badges.filter(badge => badge.discordBadge) : badges;
+    return getIsSunnycordHidden() ? badges.filter(badge => badge.discordBadge) : badges;
 }
 
 export interface BadgeUserArgs {

@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Logger } from "@utils/Logger";
 import { findComponentByCodeLazy } from "@webpack";
@@ -75,5 +75,5 @@ function UserAreaButtons({ props }: { props: UserAreaRenderProps; }) {
 }
 
 export function _renderButtons(props: UserAreaRenderProps) {
-    return [<SuncordOnly key="vc-user-area-buttons"><UserAreaButtons props={props} /></SuncordOnly>];
+    return [<SunnycordOnly key="vc-user-area-buttons"><UserAreaButtons props={props} /></SunnycordOnly>];
 }

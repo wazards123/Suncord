@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Guild, GuildMember, Role } from "@suncord/discord-types";
-import { PermissionOverwriteType } from "@suncord/discord-types/enums";
+import { Guild, GuildMember, Role } from "@sunnycord/discord-types";
+import { PermissionOverwriteType } from "@sunnycord/discord-types/enums";
 import { classNameFactory } from "@utils/css";
 import { extractAndLoadChunksLazy, findByPropsLazy } from "@webpack";
 import { GuildRoleStore } from "@webpack/common";

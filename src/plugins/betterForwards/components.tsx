@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@ import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
 import { AtIcon, DiscordIconSizes, RightArrow, TextIcon } from "@components/Icons";
 import { iconsModule } from "@plugins/_core/concatenatedModules";
-import { BasicGuild, Channel, Guild, GuildProfile, Message, MessageAttachment } from "@suncord/discord-types";
+import { BasicGuild, Channel, Guild, GuildProfile, Message, MessageAttachment } from "@sunnycord/discord-types";
 import { getGuildAcronym, getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { getUserAvatarUrl, identity } from "@utils/misc";

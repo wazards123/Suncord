@@ -2,13 +2,13 @@
 
 ## Reporting a problem
 
-Please don't open a public issue for a vulnerability. Use [private vulnerability reporting](https://github.com/wazards123/Suncord/security/advisories/new), or message a maintainer on the [Suncord server](https://discord.gg/suncord).
+Please don't open a public issue for a vulnerability. Use [private vulnerability reporting](https://github.com/wazards123/Sunnycord/security/advisories/new), or message a maintainer on the [Sunnycord server](https://discord.gg/sunnycord).
 
 Include what an attacker can do, the steps to reproduce it, and the version you tested.
 
 ## Threat model
 
-Suncord runs inside a logged-in Discord client on the user's PC. That makes it a useful target: whoever controls it gets the Discord account and a process with full access to the machine.
+Sunnycord runs inside a logged-in Discord client on the user's PC. That makes it a useful target: whoever controls it gets the Discord account and a process with full access to the machine.
 
 ### Who we defend against
 
@@ -22,8 +22,8 @@ Suncord runs inside a logged-in Discord client on the user's PC. That makes it a
 
 ### What we don't defend against
 
-- **Code already running as the user.** Malware on the PC can read anything Suncord can.
-- **Plugins the user chose to enable.** They run with Suncord's own access, so a plugin is trusted once it ships.
+- **Code already running as the user.** Malware on the PC can read anything Sunnycord can.
+- **Plugins the user chose to enable.** They run with Sunnycord's own access, so a plugin is trusted once it ships.
 - **A compromised release key.** It would let an attacker sign updates. Keep it offline and backed up.
 
 ### Where the boundaries are
@@ -54,7 +54,7 @@ Each boundary assumes the one before it failed. A page that somehow reaches the 
 | Requests into this PC or the LAN | Address checks at connect time, so DNS rebinding fails; embedded IPv4 is blocked too | `test/security.mjs` |
 | Script in links and hrefs | One shared protocol check for web and desktop | `test/security.mjs`, `test/fuzz.mjs` |
 | Files written outside their folder | Path and Windows device name checks | `test/security.mjs`, `test/fuzz.mjs` |
-| A planted `powershell.exe` | Programs run by full path, enforced by lint | `scripts/eslint/suncordRules.mjs` |
+| A planted `powershell.exe` | Programs run by full path, enforced by lint | `scripts/eslint/sunnycordRules.mjs` |
 | Secrets in logs and backups | Log redaction; `sensitive` settings (keys, and the addresses data goes to) stay out of exports and sync | `test/security.mjs`, lint |
 | Zip bombs and oversized replies | Limits that don't trust the size a server claims | `test/security.mjs` |
 | A hostile dependency update | Locked versions, new releases held back for a week, install scripts allowlisted | `pnpm-workspace.yaml`, CI |
@@ -71,4 +71,4 @@ node scripts/verifyReproducible.mjs --release version.json
 
 It rebuilds with the same inputs and compares the result against the signed hashes.
 
-Windows and macOS will warn about the installer, because it isn't code-signed. `installerSha256` in the signed `version.json` is the hash to check it against; the site serves the same value as `SuncordInstaller.exe.sha256`. The installer itself only installs payload files that match the hashes embedded when it was built, so a file dropped next to it under one of their names is refused.
+Windows and macOS will warn about the installer, because it isn't code-signed. `installerSha256` in the signed `version.json` is the hash to check it against; the site serves the same value as `SunnycordInstaller.exe.sha256`. The installer itself only installs payload files that match the hashes embedded when it was built, so a file dropped next to it under one of their names is refused.

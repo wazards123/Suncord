@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Ported to Suncord from Nightcord (coll, viciouscal); see https://git.nightcord.su/nightcord/nightcord
+// Ported to Sunnycord from Nightcord (coll, viciouscal); see https://git.nightcord.su/nightcord/nightcord
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";

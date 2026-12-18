@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -86,8 +86,8 @@ function makeShortcuts() {
         wp: Webpack,
         wpc: { getter: () => Webpack.cache },
         wreq: { getter: () => Webpack.wreq },
-        wpPatcher: { getter: () => Suncord.WebpackPatcher },
-        wpInstances: { getter: () => Suncord.WebpackPatcher.allWebpackInstances },
+        wpPatcher: { getter: () => Sunnycord.WebpackPatcher },
+        wpInstances: { getter: () => Sunnycord.WebpackPatcher.allWebpackInstances },
         wpsearch: search,
         wpex: extract,
         wpexs: (code: string) => extract(findModuleId(code)!),
@@ -103,11 +103,11 @@ function makeShortcuts() {
         findAllComponentsByCode: (...code: string[]) => findAll(filters.componentByCode(...code)),
         findExportedComponent: (...props: string[]) => findByProps(...props)[props[0]],
         findStore: findStoreWrapper(Webpack.findStore),
-        PluginsApi: { getter: () => Suncord.Plugins },
-        plugins: { getter: () => Suncord.Plugins.plugins },
-        Settings: { getter: () => Suncord.Settings },
-        Api: { getter: () => Suncord.Api },
-        Util: { getter: () => Suncord.Util },
+        PluginsApi: { getter: () => Sunnycord.Plugins },
+        plugins: { getter: () => Sunnycord.Plugins.plugins },
+        Settings: { getter: () => Sunnycord.Settings },
+        Api: { getter: () => Sunnycord.Api },
+        Util: { getter: () => Sunnycord.Util },
         reload: () => location.reload(),
         restart: IS_WEB ? DESKTOP_ONLY("restart") : relaunch,
         canonicalizeMatch,
@@ -133,7 +133,7 @@ function makeShortcuts() {
 
                     if (s.parentElement?.tagName === "HEAD")
                         doc.head.append(n);
-                    else if (n.id?.startsWith("suncord-") || n.id?.startsWith("vcd-"))
+                    else if (n.id?.startsWith("sunnycord-") || n.id?.startsWith("vcd-"))
                         doc.documentElement.append(n);
                     else
                         doc.body.append(n);
@@ -146,7 +146,7 @@ function makeShortcuts() {
             doc.addEventListener("close", () => root.unmount(), { once: true });
         },
 
-        preEnable: (plugin: string) => (Suncord.Settings.plugins[plugin] ??= { enabled: true }).enabled = true,
+        preEnable: (plugin: string) => (Sunnycord.Settings.plugins[plugin] ??= { enabled: true }).enabled = true,
 
         channel: { getter: () => getCurrentChannel(), preload: false },
         channelId: { getter: () => Common.SelectedChannelStore.getChannelId(), preload: false },
@@ -178,8 +178,8 @@ function loadAndCacheShortcut(key: string, val: any, forceLoad: boolean) {
     function unwrapProxy(value: any) {
         if (value[SYM_LAZY_GET]) {
             if (forceLoad) currentVal[SYM_LAZY_GET]();
-        } else if (value.$$suncordGetWrappedComponent) {
-            return forceLoad ? value.$$suncordGetWrappedComponent() : value;
+        } else if (value.$$sunnycordGetWrappedComponent) {
+            return forceLoad ? value.$$sunnycordGetWrappedComponent() : value;
         }
 
         return value;
@@ -256,7 +256,7 @@ export default definePlugin({
         this.eagerLoad(false);
 
         if (!IS_WEB) {
-            const Native = SuncordNative.pluginHelpers.ConsoleShortcuts as PluginNative<typeof import("./native")>;
+            const Native = SunnycordNative.pluginHelpers.ConsoleShortcuts as PluginNative<typeof import("./native")>;
             Native.initDevtoolsOpenEagerLoad();
         }
     },

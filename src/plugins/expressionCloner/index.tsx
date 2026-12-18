@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,9 +9,9 @@ import { migratePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
 import { CheckedTextInput } from "@components/CheckedTextInput";
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
-import { Guild, GuildSticker } from "@suncord/discord-types";
-import { StickerFormatType } from "@suncord/discord-types/enums";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Guild, GuildSticker } from "@sunnycord/discord-types";
+import { StickerFormatType } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { getGuildAcronym } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -319,7 +319,7 @@ function buildMenuItem(type: "Emoji" | "Sticker", fetchData: () => Promisable<Om
                     const url = getUrl(data, 128);
 
                     return modalProps => (
-                        <SuncordModal
+                        <SunnycordModal
                             {...modalProps}
                             title={
                                 <Flex gap="0.5em" alignItems="center">
@@ -336,7 +336,7 @@ function buildMenuItem(type: "Emoji" | "Sticker", fetchData: () => Promisable<Om
                             }
                         >
                             <CloneModal data={data} />
-                        </SuncordModal>
+                        </SunnycordModal>
                     );
                 })
             }

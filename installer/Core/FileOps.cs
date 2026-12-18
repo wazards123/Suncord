@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     public enum FailureKind
     {
@@ -94,7 +94,7 @@ namespace SuncordInstaller.Core
         {
             string dir = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            string tmp = path + ".suncord-tmp";
+            string tmp = path + ".sunnycord-tmp";
             File.WriteAllText(tmp, content, Utf8);
             if (File.Exists(path))
             {

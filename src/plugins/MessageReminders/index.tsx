@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,9 +8,9 @@ import { findGroupChildrenByChildId } from "@api/ContextMenu";
 import { get, set } from "@api/DataStore";
 import { showNotification } from "@api/Notifications";
 import { Flex } from "@components/Flex";
-import { Message, RenderModalProps } from "@suncord/discord-types";
+import { Message, RenderModalProps } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { ModalCloseButton, ModalContent, ModalHeader, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
@@ -92,7 +92,7 @@ function RemindersModal({ rootProps }: { rootProps: RenderModalProps; }) {
     }
 
     return (
-        <ModalRoot {...rootProps} className={SUNCORD_THEME} size={ModalSize.MEDIUM}>
+        <ModalRoot {...rootProps} className={SUNNYCORD_THEME} size={ModalSize.MEDIUM}>
             <ModalHeader>
                 <Flex style={{ alignItems: "center", width: "100%" }}>
                     <Text variant="heading-lg/semibold" style={{ flexGrow: 1 }}>{t("Reminders (")}{list.length})</Text>

@@ -6,8 +6,8 @@ The Windows installer (C#/WPF): finds Discord installs, patches them, updates an
 |---|---|
 | [`Core/`](Core) | Install, update, repair and uninstall logic, payload checks and Discord detection. |
 | [`Localization/`](Localization) | The installer's translations. |
-| [`Tests/`](Tests) | Self-tests run with `SuncordInstaller.exe --self-test`. |
-| [`UI/`](UI) | The installer's windows, drawn in Suncord's warm palette. |
+| [`Tests/`](Tests) | Self-tests run with `SunnycordInstaller.exe --self-test`. |
+| [`UI/`](UI) | The installer's windows, drawn in Sunnycord's warm palette. |
 | [`app.manifest`](app.manifest) | Windows manifest for the installer (DPI awareness, permissions). |
 | [`InstallerGUI.cs`](InstallerGUI.cs) | Installer entry point and command-line options. |
 

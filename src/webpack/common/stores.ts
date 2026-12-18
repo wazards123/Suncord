@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import * as t from "@suncord/discord-types";
+import * as t from "@sunnycord/discord-types";
 import { findByCodeLazy, findByPropsLazy } from "@webpack";
 
 import { waitForStore } from "./internal";
@@ -162,7 +162,7 @@ waitForStore("ThemeStore", m => {
     ThemeStore = m;
     // Importing this directly causes all webpack commons to be imported, which can easily cause circular dependencies.
     // For this reason, use a non import access here.
-    Suncord.Api.Themes.initQuickCssThemeStore(m);
+    Sunnycord.Api.Themes.initQuickCssThemeStore(m);
 });
 
 export let SortedGuildStore: t.SortedGuildStore;

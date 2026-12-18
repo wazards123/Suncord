@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,9 +10,9 @@ import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { HeadingPrimary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import type { Theme, ThemeLikeProps } from "@plugins/themeLibrary/types";
-import { User } from "@suncord/discord-types";
+import { User } from "@sunnycord/discord-types";
 import { useI18n } from "@utils/i18n";
 import { proxyLazy } from "@utils/lazy";
 import { Margins } from "@utils/margins";
@@ -67,7 +67,7 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ theme, themeLinks, likedTh
 
         if (requiresThemeAttributes && !Settings.plugins.ThemeAttributes.enabled) {
             openModal(modalProps => (
-                <SuncordModal
+                <SunnycordModal
                     {...modalProps}
                     size="sm"
                     title={t("Hold on!")}
@@ -92,7 +92,7 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ theme, themeLinks, likedTh
                         <p>{t("This theme requires the ThemeAttributes plugin to work properly!")}</p>
                         <p>{t("Do you want to enable it?")}</p>
                     </Paragraph>
-                </SuncordModal>
+                </SunnycordModal>
             ));
         } else {
             handleAddRemoveTheme();
@@ -105,9 +105,9 @@ export const ThemeCard: React.FC<ThemeCardProps> = ({ theme, themeLinks, likedTh
         const source = metadata.match(/@source\s+(.+)/)?.[1] || "";
 
         if (source) {
-            SuncordNative.native.openExternal(source);
+            SunnycordNative.native.openExternal(source);
         } else {
-            SuncordNative.native.openExternal(`${apiUrl}/${theme.id}`);
+            SunnycordNative.native.openExternal(`${apiUrl}/${theme.id}`);
         }
     };
 

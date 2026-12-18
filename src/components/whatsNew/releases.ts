@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { AppsIcon, PulseIcon, ShieldCheckIcon, SlidersIcon, SparkleIcon,SuncordMark } from "@components/SuncordIcons";
+import { AppsIcon, PulseIcon, ShieldCheckIcon, SlidersIcon, SparkleIcon,SunnycordMark } from "@components/SunnycordIcons";
 import type { IconProps } from "@utils/types";
 import type { ComponentType } from "react";
 
@@ -35,17 +35,17 @@ export const RELEASES: Release[] = [
             {
                 Icon: PulseIcon,
                 title: "Discord's updates",
-                description: "Plugins Discord's November updates broke work again, and Suncord's notifications show again."
+                description: "Plugins Discord's November updates broke work again, and Sunnycord's notifications show again."
             },
             {
-                Icon: SuncordMark,
+                Icon: SunnycordMark,
                 title: "Panda visits",
                 description: "Now and then the panda somersaults along the bottom of Discord. Click it to catch it."
             },
             {
                 Icon: SparkleIcon,
-                title: "Plugins in Suncord's look",
-                description: "About 75 plugin windows open in Suncord's colors, and switches and settings move like a hand moved them."
+                title: "Plugins in Sunnycord's look",
+                description: "About 75 plugin windows open in Sunnycord's colors, and switches and settings move like a hand moved them."
             },
             {
                 Icon: SlidersIcon,
@@ -55,7 +55,7 @@ export const RELEASES: Release[] = [
             {
                 Icon: AppsIcon,
                 title: "Downloads on GitHub",
-                description: "Installers come from Suncord's GitHub releases now, with a checksum for every file."
+                description: "Installers come from Sunnycord's GitHub releases now, with a checksum for every file."
             }
         ]
     }

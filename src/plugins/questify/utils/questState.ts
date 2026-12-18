@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { ignoredQuestIDsKey } from "@plugins/questify/settings/def";
-import type { Quest } from "@suncord/discord-types";
-import { QuestTaskType } from "@suncord/discord-types/enums";
+import type { Quest } from "@sunnycord/discord-types";
+import { QuestTaskType } from "@sunnycord/discord-types/enums";
 import { QuestStore } from "@webpack/common";
 
 import { getActiveAutoCompletes, getAutoCompleteQuestTarget, getQuestAutoCompleteEntry, hasEnabledAutoCompleteQuestTask } from "./completion";

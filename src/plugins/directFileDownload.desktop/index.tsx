@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,13 +12,13 @@ import definePlugin, { PluginNative } from "@utils/types";
 import { findComponentByCodeLazy, findCssClassesLazy } from "@webpack";
 import { Clickable } from "@webpack/common";
 
-const Native = SuncordNative.pluginHelpers.DirectFileDownload as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.DirectFileDownload as PluginNative<typeof import("./native")>;
 
 const AttachmentButton = findComponentByCodeLazy("__unsupportedReactNodeAsText", "caretConfig");
 const ButtonWrapperClasses = findCssClassesLazy("hoverButton", "hoverButtonGroup");
 
 function saveAttachment(downloadURL: string) {
-    Native.saveAttachment(downloadURL).catch(() => SuncordNative.native.openExternal(downloadURL));
+    Native.saveAttachment(downloadURL).catch(() => SunnycordNative.native.openExternal(downloadURL));
 }
 
 export default definePlugin({

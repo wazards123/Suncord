@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { React } from "@webpack/common";
 
 interface ConfirmModalProps extends RenderModalProps {
@@ -33,7 +33,7 @@ export function ConfirmModal({ title, message, confirmText, cancelText, onConfir
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={title}
@@ -51,7 +51,7 @@ export function ConfirmModal({ title, message, confirmText, cancelText, onConfir
             ]}
         >
             <Paragraph>{message}</Paragraph>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -62,7 +62,7 @@ export function ImportProfilesModal({ title, message, onOverride, onMerge, onCan
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={title}
@@ -85,6 +85,6 @@ export function ImportProfilesModal({ title, message, onOverride, onMerge, onCan
             ]}
         >
             <Paragraph>{message}</Paragraph>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

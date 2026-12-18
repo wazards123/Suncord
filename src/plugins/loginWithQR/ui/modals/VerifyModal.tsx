@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BaseText } from "@components/BaseText";
 import { Button, TextButton } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { images } from "@plugins/loginWithQR/images";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { getIntlMessage } from "@utils/discord";
 import { t as translateText } from "@utils/i18n";
 import { findByPropsLazy } from "@webpack";
@@ -102,7 +102,7 @@ function VerifyModal({
     }, [state]);
 
     return (
-        <SuncordModal size="sm" {...props} title={translateText("Verify Login")}>
+        <SunnycordModal size="sm" {...props} title={translateText("Verify Login")}>
             <div className={cl("device-content")}>
                 {state === VerifyState.LoggedIn ? (
                     <>
@@ -207,7 +207,7 @@ function VerifyModal({
                     </TextButton>
                 )}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

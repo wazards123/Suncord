@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@ import { IS_SAFE_MODE } from "@api/SafeMode";
 import { Settings, useSettings } from "@api/Settings";
 import { CogWheel, InfoIcon } from "@components/Icons";
 import { AddonCard } from "@components/settings/AddonCard";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { BAN_RISK } from "@utils/banRisk";
 import { useI18n } from "@utils/i18n";
 import { relaunch } from "@utils/native";
@@ -80,7 +80,7 @@ function Card({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, i
         // Discord's Alerts no longer show a third button, so this uses a modal with its own actions
         const vars = { name: plugin.name, others: conflicts.join(", ") };
         openModal(props => (
-            <SuncordModal
+            <SunnycordModal
                 {...props}
                 size="sm"
                 title={t("{name} and {others} don't mix", vars)}
@@ -109,10 +109,10 @@ function Card({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, i
         ));
     }
 
-    // Loading a plugin's code throws with needsRestart when Suncord's files were replaced since Discord started (see
+    // Loading a plugin's code throws with needsRestart when Sunnycord's files were replaced since Discord started (see
     // pluginChunkRuntime.js), and only a restart brings the plugin back. The switch used to just slide back
     function explain(e: unknown): never {
-        if ((e as { needsRestart?: boolean; } | null)?.needsRestart) showNotice(t("Suncord was updated. Restart Discord to load {name}.", { name: plugin.name }), t("Restart now"), relaunch);
+        if ((e as { needsRestart?: boolean; } | null)?.needsRestart) showNotice(t("Sunnycord was updated. Restart Discord to load {name}.", { name: plugin.name }), t("Restart now"), relaunch);
         throw e;
     }
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import "./style.css";
 
 import { definePluginSettings } from "@api/Settings";
-import type { Channel } from "@suncord/discord-types";
-import { ChannelType } from "@suncord/discord-types/enums";
+import type { Channel } from "@sunnycord/discord-types";
+import { ChannelType } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { getGuildAcronym, insertTextIntoChatInputBox } from "@utils/discord";
 import { Logger } from "@utils/Logger";

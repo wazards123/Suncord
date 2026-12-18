@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import { settings } from "@plugins/richPresence/settings";
 import { NameFormat } from "@plugins/richPresence/types";
 import { SfmResponse, SfmTrackData } from "@plugins/richPresence/types/statsfm";
-import { Activity, ActivityButton } from "@suncord/discord-types";
-import { ActivityFlags, ActivityType } from "@suncord/discord-types/enums";
+import { Activity, ActivityButton } from "@sunnycord/discord-types";
+import { ActivityFlags, ActivityType } from "@sunnycord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { findByPropsLazy } from "@webpack";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";

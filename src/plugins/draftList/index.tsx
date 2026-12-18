@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./styles.css";
 
-import { SuncordModal } from "@components/SuncordModal";
-import { Channel } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Channel } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
@@ -49,7 +49,7 @@ function DraftsModal(props: { transitionState: number; onClose(): void; }) {
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
             title={t("Unsent messages")}
@@ -88,7 +88,7 @@ function DraftsModal(props: { transitionState: number; onClose(): void; }) {
                     })}
                 </ul>
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -98,7 +98,7 @@ export function openDrafts() {
 
 export default definePlugin({
     name: "DraftList",
-    description: "Lists every chat where you left a message unsent, so you can go back and finish it. Open it from the Suncord Toolbox in the title bar.",
+    description: "Lists every chat where you left a message unsent, so you can go back and finish it. Open it from the Sunnycord Toolbox in the title bar.",
     tags: ["Chat", "Utility"],
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
 

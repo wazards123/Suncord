@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@ import { Flex } from "@components/Flex";
 import { CopyIcon, LinkIcon } from "@components/Icons";
 import OpenInAppPlugin from "@plugins/openInApp";
 import { isSafeLink } from "@shared/externalLinks";
-import { ConnectedAccount, User } from "@suncord/discord-types";
+import { ConnectedAccount, User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import definePlugin, { OptionType } from "@utils/types";
@@ -154,7 +154,7 @@ export default definePlugin({
             // Same find as ReviewDB
             find: '"UserProfilePopout");',
             replacement: {
-                match: /userId:\i\.id,guild:\i\}\)(?=(?:,Suncord\.Plugins\.plugins\[[^\]]+\]\.\w+\(arguments\[0\]\))*])/,
+                match: /userId:\i\.id,guild:\i\}\)(?=(?:,Sunnycord\.Plugins\.plugins\[[^\]]+\]\.\w+\(arguments\[0\]\))*])/,
                 replace: "$&,$self.profilePopoutComponent(arguments[0])"
             }
         }

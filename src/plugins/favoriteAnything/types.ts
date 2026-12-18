@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Channel, Embed, EmbedJSON, Message, MessageAttachment, TextInput } from "@suncord/discord-types";
+import { Channel, Embed, EmbedJSON, Message, MessageAttachment, TextInput } from "@sunnycord/discord-types";
 import { Component, ComponentClass, ComponentProps, ComponentPropsWithRef, Key, PropsWithChildren, ReactNode, RefObject } from "react";
 import { JsonValue, PartialDeep } from "type-fest";
 

@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ApplicationIntegrationType } from "@suncord/discord-types/enums";
+import { ApplicationIntegrationType } from "@sunnycord/discord-types/enums";
 import { OAuth2AuthorizeModal, openModal,showToast, Toasts } from "@webpack/common";
 
 import { apiConstants, authFetch, getData } from "./api";

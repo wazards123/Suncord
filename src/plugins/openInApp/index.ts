@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -66,7 +66,7 @@ const pluginSettings = definePluginSettings(
 );
 
 
-const Native = SuncordNative.pluginHelpers.OpenInApp as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.OpenInApp as PluginNative<typeof import("./native")>;
 
 export default definePlugin({
     name: "OpenInApp",
@@ -128,7 +128,7 @@ export default definePlugin({
                 showToast("Opened link in native app", Toasts.Type.SUCCESS);
 
                 const newUrl = url.replace(rule.match, rule.replace);
-                SuncordNative.native.openExternal(newUrl);
+                SunnycordNative.native.openExternal(newUrl);
 
                 event?.preventDefault();
                 return true;
@@ -147,7 +147,7 @@ export default definePlugin({
     handleAccountView(e: MouseEvent, platformType: string, userId: string) {
         const rule = UrlReplacementRules[platformType];
         if (rule?.accountViewReplace && pluginSettings.store[platformType]) {
-            SuncordNative.native.openExternal(rule.accountViewReplace(userId));
+            SunnycordNative.native.openExternal(rule.accountViewReplace(userId));
             e.preventDefault();
             return true;
         }

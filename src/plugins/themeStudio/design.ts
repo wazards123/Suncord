@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -46,7 +46,7 @@ export const DISCORD_DESIGN: ThemeDesign = { accent: "", background: "", radius:
 
 export const PRESETS: { name: string; design: ThemeDesign; }[] = ([
     { name: "Discord", design: DISCORD_DESIGN },
-    { name: "Suncord", design: { accent: "#ff8a1f", background: "#1a110b", radius: 1.2, glass: 10, font: "geometric", scrollbars: "accent" } },
+    { name: "Sunnycord", design: { accent: "#ff8a1f", background: "#1a110b", radius: 1.2, glass: 10, font: "geometric", scrollbars: "accent" } },
     { name: "Dawn", design: { accent: "#ffb38a", background: "#2a1a24", radius: 1.5, glass: 14 } },
     { name: "Golden Hour", design: { accent: "#ffc94a", background: "#231a0d", radius: 1.2, glass: 12 } },
     { name: "Solar Flare", design: { accent: "#ff4f1f", background: "#170b07", radius: 0.6, glass: 16, scrollbars: "accent" } },
@@ -214,9 +214,9 @@ export function generateThemeCss(design: ThemeDesign, { neutrals, blurples }: Di
 }
 
 export const toThemeFile = (css: string) => `/**
- * @name Suncord Studio Theme
- * @description Made with Suncord's Theme Studio
- * @author Suncord
+ * @name Sunnycord Studio Theme
+ * @description Made with Sunnycord's Theme Studio
+ * @author Sunnycord
  * @version 1.0.0
  */
 

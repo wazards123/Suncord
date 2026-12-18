@@ -1,18 +1,18 @@
 {
-    "name": "suncord",
+    "name": "sunnycord",
     "private": "true",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "A Discord client mod with plugins, themes and a settings panel",
-    "homepage": "https://github.com/wazards123/Suncord#readme",
+    "homepage": "https://github.com/wazards123/Sunnycord#readme",
     "bugs": {
-        "url": "https://github.com/wazards123/Suncord/issues"
+        "url": "https://github.com/wazards123/Sunnycord/issues"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/wazards123/Suncord.git"
+        "url": "git+https://github.com/wazards123/Sunnycord.git"
     },
     "license": "GPL-3.0-or-later",
-    "author": "The Suncord team",
+    "author": "The Sunnycord team",
     "scripts": {
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
         "buildStandalone": "pnpm build --standalone",
@@ -24,7 +24,7 @@
         "dev": "pnpm watch",
         "watchWeb": "pnpm buildWeb --watch",
         "generatePluginJson": "tsx scripts/generatePluginList.ts",
-        "generateTypes": "tspc --emitDeclarationOnly --declaration --outDir packages/suncord-types --allowJs false",
+        "generateTypes": "tspc --emitDeclarationOnly --declaration --outDir packages/sunnycord-types --allowJs false",
         "inject": "node scripts/runInstaller.mjs -- --install",
         "uninject": "node scripts/runInstaller.mjs -- --uninstall",
         "lint": "eslint",
@@ -66,7 +66,7 @@
         "yaml-js": "^0.3.1"
     },
     "devDependencies": {
-        "@suncord/discord-types": "link:packages/discord-types",
+        "@sunnycord/discord-types": "link:packages/discord-types",
         "@stylistic/eslint-plugin": "^5.10.0",
         "@types/chrome": "^0.2.0",
         "@types/lodash": "^4.17.24",

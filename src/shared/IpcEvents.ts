@@ -1,56 +1,56 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 export const enum IpcEvents {
-    INIT_FILE_WATCHERS = "SuncordInitFileWatchers",
+    INIT_FILE_WATCHERS = "SunnycordInitFileWatchers",
 
-    OPEN_QUICKCSS = "SuncordOpenQuickCss",
-    GET_QUICK_CSS = "SuncordGetQuickCss",
-    SET_QUICK_CSS = "SuncordSetQuickCss",
-    QUICK_CSS_UPDATE = "SuncordQuickCssUpdate",
+    OPEN_QUICKCSS = "SunnycordOpenQuickCss",
+    GET_QUICK_CSS = "SunnycordGetQuickCss",
+    SET_QUICK_CSS = "SunnycordSetQuickCss",
+    QUICK_CSS_UPDATE = "SunnycordQuickCssUpdate",
 
-    GET_SETTINGS = "SuncordGetSettings",
-    SET_SETTINGS = "SuncordSetSettings",
+    GET_SETTINGS = "SunnycordGetSettings",
+    SET_SETTINGS = "SunnycordSetSettings",
 
-    GET_THEMES_LIST = "SuncordGetThemesList",
-    GET_THEME_DATA = "SuncordGetThemeData",
-    GET_THEME_SYSTEM_VALUES = "SuncordGetThemeSystemValues",
-    THEME_UPDATE = "SuncordThemeUpdate",
+    GET_THEMES_LIST = "SunnycordGetThemesList",
+    GET_THEME_DATA = "SunnycordGetThemeData",
+    GET_THEME_SYSTEM_VALUES = "SunnycordGetThemeSystemValues",
+    THEME_UPDATE = "SunnycordThemeUpdate",
 
-    OPEN_EXTERNAL = "SuncordOpenExternal",
-    OPEN_THEMES_FOLDER = "SuncordOpenThemesFolder",
-    OPEN_SETTINGS_FOLDER = "SuncordOpenSettingsFolder",
+    OPEN_EXTERNAL = "SunnycordOpenExternal",
+    OPEN_THEMES_FOLDER = "SunnycordOpenThemesFolder",
+    OPEN_SETTINGS_FOLDER = "SunnycordOpenSettingsFolder",
 
-    GET_UPDATES = "SuncordGetUpdates",
-    GET_REPO = "SuncordGetRepo",
-    UPDATE = "SuncordUpdate",
-    BUILD = "SuncordBuild",
-    CONFIRM_UPDATE = "SuncordConfirmUpdate",
-    GET_UPDATE_TRUST = "SuncordGetUpdateTrust",
-    TAKE_ROLLBACK_NOTICE = "SuncordTakeRollbackNotice",
+    GET_UPDATES = "SunnycordGetUpdates",
+    GET_REPO = "SunnycordGetRepo",
+    UPDATE = "SunnycordUpdate",
+    BUILD = "SunnycordBuild",
+    CONFIRM_UPDATE = "SunnycordConfirmUpdate",
+    GET_UPDATE_TRUST = "SunnycordGetUpdateTrust",
+    TAKE_ROLLBACK_NOTICE = "SunnycordTakeRollbackNotice",
 
-    BOOT_CONFIRM = "SuncordBootConfirm",
-    BOOT_REPORT_CRASH = "SuncordBootReportCrash",
-    BOOT_REQUEST_SAFE_MODE = "SuncordBootRequestSafeMode",
+    BOOT_CONFIRM = "SunnycordBootConfirm",
+    BOOT_REPORT_CRASH = "SunnycordBootReportCrash",
+    BOOT_REQUEST_SAFE_MODE = "SunnycordBootRequestSafeMode",
 
-    GET_MEMORY_STATS = "SuncordGetMemoryStats",
-    TRIM_MEMORY = "SuncordTrimMemory",
+    GET_MEMORY_STATS = "SunnycordGetMemoryStats",
+    TRIM_MEMORY = "SunnycordTrimMemory",
 
-    OPEN_MONACO_EDITOR = "SuncordOpenMonacoEditor",
-    GET_MONACO_THEME = "SuncordGetMonacoTheme",
+    OPEN_MONACO_EDITOR = "SunnycordOpenMonacoEditor",
+    GET_MONACO_THEME = "SunnycordGetMonacoTheme",
 
-    GET_PLUGIN_IPC_METHOD_MAP = "SuncordGetPluginIpcMethodMap",
+    GET_PLUGIN_IPC_METHOD_MAP = "SunnycordGetPluginIpcMethodMap",
 
-    CSP_IS_DOMAIN_ALLOWED = "SuncordCspIsDomainAllowed",
-    CSP_REMOVE_OVERRIDE = "SuncordCspRemoveOverride",
-    CSP_REQUEST_ADD_OVERRIDE = "SuncordCspRequestAddOverride",
+    CSP_IS_DOMAIN_ALLOWED = "SunnycordCspIsDomainAllowed",
+    CSP_REMOVE_OVERRIDE = "SunnycordCspRemoveOverride",
+    CSP_REQUEST_ADD_OVERRIDE = "SunnycordCspRequestAddOverride",
 
-    GET_RENDERER_CSS = "SuncordGetRendererCss",
-    RENDERER_CSS_UPDATE = "SuncordRendererCssUpdate",
-    PRELOAD_GET_RENDERER_JS = "SuncordPreloadGetRendererJs",
+    GET_RENDERER_CSS = "SunnycordGetRendererCss",
+    RENDERER_CSS_UPDATE = "SunnycordRendererCssUpdate",
+    PRELOAD_GET_RENDERER_JS = "SunnycordPreloadGetRendererJs",
 
-    SUPPORTS_WINDOWS_MATERIAL = "SuncordSupportsWindowsMaterial",
+    SUPPORTS_WINDOWS_MATERIAL = "SunnycordSupportsWindowsMaterial",
 }

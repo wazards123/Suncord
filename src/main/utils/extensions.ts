@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -56,7 +56,7 @@ export async function installExt(id: string) {
 
         const buf = await fetchBuffer(url, {
             headers: {
-                "User-Agent": `Electron ${process.versions.electron} ~ Suncord (https://github.com/wazards123/Suncord)`
+                "User-Agent": `Electron ${process.versions.electron} ~ Sunnycord (https://github.com/wazards123/Sunnycord)`
             }
         });
 

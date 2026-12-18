@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,7 +21,7 @@ for (const [plugin, methods] of Object.entries(PluginNatives)) {
     const mappings = PluginIpcMappings[plugin] = {};
 
     for (const [methodName, method] of entries) {
-        const key = `SuncordPluginNative_${plugin}_${methodName}`;
+        const key = `SunnycordPluginNative_${plugin}_${methodName}`;
         handleIpc(key, method);
         mappings[methodName] = key;
     }

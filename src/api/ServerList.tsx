@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { ComponentType } from "react";
 
@@ -41,10 +41,10 @@ export const renderAll = (position: ServerListRenderPosition) => {
     return Array.from(getRenderMap(position).entries())
         .sort((a, b) => b[1] - a[1])
         .map(([Component], i) => (
-            <SuncordOnly key={i}>
+            <SunnycordOnly key={i}>
                 <ErrorBoundary noop>
                     <Component />
                 </ErrorBoundary>
-            </SuncordOnly>
+            </SunnycordOnly>
         ));
 };

@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BanchoStatusEnum, GameState, Modes, TosuApi } from "@plugins/richPresence/types/tosu";
-import { Activity } from "@suncord/discord-types";
-import { ActivityType } from "@suncord/discord-types/enums";
+import { Activity } from "@sunnycord/discord-types";
+import { ActivityType } from "@sunnycord/discord-types/enums";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 
 const OSU_APP_ID = "367827983903490050";

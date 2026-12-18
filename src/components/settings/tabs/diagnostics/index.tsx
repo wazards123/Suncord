@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -15,7 +15,7 @@ import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
-import { ShieldCheckIcon } from "@components/SuncordIcons";
+import { ShieldCheckIcon } from "@components/SunnycordIcons";
 import type { MemoryStats } from "@main/memoryTrim";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";
@@ -37,7 +37,7 @@ function MemorySection() {
     const [freeing, setFreeing] = useState(false);
     const [lastFreed, setLastFreed] = useState<number>();
 
-    const refresh = () => SuncordNative.native.getMemoryStats().then(setStats);
+    const refresh = () => SunnycordNative.native.getMemoryStats().then(setStats);
 
     useEffect(() => {
         refresh();
@@ -48,7 +48,7 @@ function MemorySection() {
 
     async function freeMemory() {
         setFreeing(true);
-        setLastFreed(await SuncordNative.native.trimMemory());
+        setLastFreed(await SunnycordNative.native.trimMemory());
         await refresh();
         setFreeing(false);
     }
@@ -135,7 +135,7 @@ function PluginHealth() {
                 ? (
                     <>
                         <Paragraph className={Margins.bottom8}>
-                            {t("Discord changed code these plugins rely on, so part of what they do may not work until Suncord updates them. Everything else they do keeps working.")}
+                            {t("Discord changed code these plugins rely on, so part of what they do may not work until Sunnycord updates them. Everything else they do keeps working.")}
                         </Paragraph>
                         <div className={cl("table")}>
                             {broken.map(name => (
@@ -168,8 +168,8 @@ function SafeModeSection() {
             <HeadingSecondary>{t("Safe mode")}</HeadingSecondary>
             <Paragraph className={Margins.bottom8}>
                 {IS_SAFE_MODE
-                    ? t("Discord is running in safe mode right now: Suncord's plugins, themes and Custom CSS are off. Restart to bring them back.")
-                    : t("Starts Discord once with Suncord's plugins, themes and Custom CSS off, to see whether one of them causes a problem. Suncord does this by itself when Discord fails to start three times in a row.")}
+                    ? t("Discord is running in safe mode right now: Sunnycord's plugins, themes and Custom CSS are off. Restart to bring them back.")
+                    : t("Starts Discord once with Sunnycord's plugins, themes and Custom CSS off, to see whether one of them causes a problem. Sunnycord does this by itself when Discord fails to start three times in a row.")}
             </Paragraph>
             <Button variant="secondary" onClick={IS_SAFE_MODE ? relaunch : restartInSafeMode}>
                 {IS_SAFE_MODE ? t("Restart normally") : t("Restart in safe mode")}
@@ -198,8 +198,8 @@ function GameModeSwitch() {
 function Diagnostics() {
     return (
         <SettingsTab>
-            {(IS_DISCORD_DESKTOP || IS_SUNCORD_DESKTOP) && <MemorySection />}
-            {(IS_DISCORD_DESKTOP || IS_SUNCORD_DESKTOP) && <GameModeSwitch />}
+            {(IS_DISCORD_DESKTOP || IS_SUNNYCORD_DESKTOP) && <MemorySection />}
+            {(IS_DISCORD_DESKTOP || IS_SUNNYCORD_DESKTOP) && <GameModeSwitch />}
             <PluginHealth />
             <PluginTimes />
             <SafeModeSection />

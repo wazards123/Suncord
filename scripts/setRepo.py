@@ -1,8 +1,8 @@
-"""Points Suncord at its own GitHub repository and update signing key.
+"""Points Sunnycord at its own GitHub repository and update signing key.
 
     python scripts/setRepo.py <owner/repo> <public-key.pem>
 
-Replaces the repository, the suncord.com links (a domain Suncord doesn't own) and the public half of the update
+Replaces the repository, the sunnycord.com links (a domain Sunnycord doesn't own) and the public half of the update
 signing key everywhere a client, the installer or the install scripts read them. Rerun it if the repo moves or the
 key is replaced. The private key never goes in the repository.
 """
@@ -28,28 +28,28 @@ def pem_body(b64: str) -> str:
 
 SUBS = [
     # Files a client downloads
-    ("https://suncord.com/version.json", f"{RAW}/version.json"),
-    ("https://suncord.com/install.sh", f"{RAW}/install.sh"),
-    ("https://suncord.com/SuncordFiles.tar.gz", f"{LATEST}/download/SuncordFiles.tar.gz"),
-    ("https://suncord.com/${BUNDLE}", f"{LATEST}/download/${{BUNDLE}}"),
+    ("https://sunnycord.com/version.json", f"{RAW}/version.json"),
+    ("https://sunnycord.com/install.sh", f"{RAW}/install.sh"),
+    ("https://sunnycord.com/SunnycordFiles.tar.gz", f"{LATEST}/download/SunnycordFiles.tar.gz"),
+    ("https://sunnycord.com/${BUNDLE}", f"{LATEST}/download/${{BUNDLE}}"),
     # Pages people open
-    ("https://suncord.com/download#suncord-desktop", LATEST),
-    ("https://suncord.com/download", LATEST),
-    ("https://suncord.com/trust", LATEST),
-    ("https://suncord.com/source", GH),
-    ("https://suncord.com/code-signing-policy", f"{GH}/blob/main/SECURITY.md"),
-    ("https://suncord.com/cloud/privacy", "https://vencord.dev/cloud/privacy"),
+    ("https://sunnycord.com/download#sunnycord-desktop", LATEST),
+    ("https://sunnycord.com/download", LATEST),
+    ("https://sunnycord.com/trust", LATEST),
+    ("https://sunnycord.com/source", GH),
+    ("https://sunnycord.com/code-signing-policy", f"{GH}/blob/main/SECURITY.md"),
+    ("https://sunnycord.com/cloud/privacy", "https://vencord.dev/cloud/privacy"),
     # Cloud settings sync goes to Vencord's cloud, which speaks the same API
-    ('url: "https://suncord.com/"', 'url: "https://api.vencord.dev/"'),
-    ('host === "suncord.com"', 'host === "api.vencord.dev"'),
-    ("https://suncord.com/", f"{GH}/"),
-    ("https://suncord.com", GH),
-    ("Could not reach suncord.com or GitHub", "Could not reach GitHub"),
-    ("suncord.com has them in one archive", "the GitHub release has them in one archive"),
+    ('url: "https://sunnycord.com/"', 'url: "https://api.vencord.dev/"'),
+    ('host === "sunnycord.com"', 'host === "api.vencord.dev"'),
+    ("https://sunnycord.com/", f"{GH}/"),
+    ("https://sunnycord.com", GH),
+    ("Could not reach sunnycord.com or GitHub", "Could not reach GitHub"),
+    ("sunnycord.com has them in one archive", "the GitHub release has them in one archive"),
 ]
-# Only the old "Suncord/Suncord" repo name; a plain [\w]+/Suncord would also hit paths like browser/Suncord.ts
-REPO_RE = re.compile(r"\bSuncord/Suncord\b(?!Desktop|\.ts)")
-assert REPO_RE.sub("x/y", "github.com/Suncord/Suncord browser/Suncord.ts Suncord/SuncordDesktop") == "github.com/x/y browser/Suncord.ts Suncord/SuncordDesktop"
+# Only the old "Sunnycord/Sunnycord" repo name; a plain [\w]+/Sunnycord would also hit paths like browser/Sunnycord.ts
+REPO_RE = re.compile(r"\bSunnycord/Sunnycord\b(?!Desktop|\.ts)")
+assert REPO_RE.sub("x/y", "github.com/Sunnycord/Sunnycord browser/Sunnycord.ts Sunnycord/SunnycordDesktop") == "github.com/x/y browser/Sunnycord.ts Sunnycord/SunnycordDesktop"
 
 SKIP_DIRS = {"node_modules", "dist", "dist_compressed", "node-v22", ".git", "test", "benchmark"}
 SKIP_FILES = {"docs/FILES.md", "scripts/setRepo.py"}

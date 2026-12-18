@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { InfoIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
-import { Message } from "@suncord/discord-types";
+import { Message } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { sendMessage } from "@utils/discord";
@@ -139,7 +139,7 @@ export default definePlugin({
                     // we need to anchor to the one that is used as an onClick handler
                     match: /((\i)=\i\.useCallback\(\()(\)=>\{)(null!=\i&&\i\.\i\.clearDraft)(?=.{1500,2000}onClick:\2)/,
                     replace: (_, beforeParen, _1, beforeBody, body) =>
-                        `${beforeParen}suncordArg1${beforeBody}$self.setShift(suncordArg1);${body}`,
+                        `${beforeParen}sunnycordArg1${beforeBody}$self.setShift(sunnycordArg1);${body}`,
                     predicate: () => settings.store.dontFollowForwards
                 }
             ]

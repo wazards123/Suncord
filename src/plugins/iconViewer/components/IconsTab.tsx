@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@ import { TooltipContainer } from "@components/TooltipContainer";
 import { iconsModule, loadAllIcons } from "@plugins/_core/concatenatedModules";
 import { IconsDef } from "@plugins/iconViewer/types";
 import { debounce } from "@shared/debounce";
-import { Icon } from "@suncord/discord-types";
+import { Icon } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
 import { classes } from "@utils/misc";

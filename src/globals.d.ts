@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -29,16 +29,16 @@ declare global {
     export var IS_REPORTER: boolean;
     export var IS_ANTI_CRASH_TEST: boolean;
     export var IS_DISCORD_DESKTOP: boolean;
-    export var IS_SUNCORD_DESKTOP: boolean;
+    export var IS_SUNNYCORD_DESKTOP: boolean;
     export var VERSION: string;
     export var BUILD_TIMESTAMP: number;
 
-    export var SuncordNative: typeof import("./SuncordNative").default;
-    export var Suncord: typeof import("./Suncord");
-    export var SuncordStyles: Map<string, Style>;
-    export var SuncordPluginStyles: Record<string, string[]> | undefined;
-    /** CSS of Suncord's own screens, or where it is in the desktop build (see enableScreenStyles in @api/Styles) */
-    export var SuncordScreenStyles: Array<string | { k: string; }> | undefined;
+    export var SunnycordNative: typeof import("./SunnycordNative").default;
+    export var Sunnycord: typeof import("./Sunnycord");
+    export var SunnycordStyles: Map<string, Style>;
+    export var SunnycordPluginStyles: Record<string, string[]> | undefined;
+    /** CSS of Sunnycord's own screens, or where it is in the desktop build (see enableScreenStyles in @api/Styles) */
+    export var SunnycordScreenStyles: Array<string | { k: string; }> | undefined;
     export var appSettings: {
         set(setting: string, v: any): void;
     };
@@ -49,7 +49,7 @@ declare global {
      * If you really must use it, mark your plugin as Desktop App only by naming it Foo.desktop.ts(x)
      */
     export var DiscordNative: any;
-    export var SuncordDesktopNative: any;
+    export var SunnycordDesktopNative: any;
 
     interface Window extends Record<PropertyKey, any> { }
 }

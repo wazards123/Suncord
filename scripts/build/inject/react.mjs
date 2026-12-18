@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -16,6 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-export const SuncordFragment = /* #__PURE__*/ Symbol.for("react.fragment");
-export let SuncordCreateElement =
-    (...args) => (SuncordCreateElement = Suncord.Webpack.Common.React.createElement)(...args);
+export const SunnycordFragment = /* #__PURE__*/ Symbol.for("react.fragment");
+export let SunnycordCreateElement =
+    (...args) => (SunnycordCreateElement = Sunnycord.Webpack.Common.React.createElement)(...args);

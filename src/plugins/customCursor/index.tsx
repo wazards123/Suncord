@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -55,8 +55,8 @@ function pixelSvg(rows: string[]) {
 
 const PRESETS: CursorPreset[] = [
     {
-        label: "Suncord",
-        value: "suncord",
+        label: "Sunnycord",
+        value: "sunnycord",
         ...arrowAndHand("url(#g)", "#fdf6ec", '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e8731c"/></linearGradient>')
     },
     {
@@ -80,7 +80,7 @@ const PRESETS: CursorPreset[] = [
         ...arrowAndHand("url(#g)", "#ffffff", '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#f27ea0"/></linearGradient>')
     },
     {
-        // Hard-edged cursors in the pixel style of the Suncord logo
+        // Hard-edged cursors in the pixel style of the Sunnycord logo
         label: "Pixel",
         value: "pixel",
         arrow: {

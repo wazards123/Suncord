@@ -1,15 +1,15 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Auth } from "@plugins/reviewDB/auth";
 import { ReviewType } from "@plugins/reviewDB/entities";
 import { REVIEWS_PER_PAGE, UserReviewsData } from "@plugins/reviewDB/reviewDbApi";
 import { cl } from "@plugins/reviewDB/utils";
-import * as t from "@suncord/discord-types";
+import * as t from "@sunnycord/discord-types";
 import { t as translateText } from "@utils/i18n";
 import { useForceUpdater } from "@utils/react";
 import { DefaultExtractAndLoadChunksRegex, extractAndLoadChunksLazy, findComponentByCodeLazy } from "@webpack";
@@ -34,7 +34,7 @@ function ReviewsModal({ modalProps, modalKey, discordId, name, type }: { modalPr
     const ownReview = data?.reviews.find(r => r.sender.discordID === Auth.user?.discordID);
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="lg"
             title={
@@ -86,7 +86,7 @@ function ReviewsModal({ modalProps, modalKey, discordId, name, type }: { modalPr
                     type={type}
                 />
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

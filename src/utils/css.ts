@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,8 +11,8 @@ export function createAndAppendStyle(id: string, target: HTMLElement) {
     return style;
 }
 
-/** Puts an element and everything inside it, Discord's own components included, in Suncord's colors. See suncordTheme.css */
-export const SUNCORD_THEME = "ec-theme theme-dark";
+/** Puts an element and everything inside it, Discord's own components included, in Sunnycord's colors. See sunnycordTheme.css */
+export const SUNNYCORD_THEME = "ec-theme theme-dark";
 
 export const classNameToSelector = (name: string, prefix = "") => name.split(" ").map(n => `.${prefix}${n}`).join("");
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,7 +18,7 @@ import * as $MessageUpdater from "./MessageUpdater";
 import * as $NicknameIcons from "./NicknameIcons";
 import * as $Notices from "./Notices";
 import * as $Notifications from "./Notifications";
-import * as $SuncordVisibility from "./SuncordVisibility";
+import * as $SunnycordVisibility from "./SunnycordVisibility";
 export * as PluginManager from "./PluginManager";
 import * as $HeaderBar from "./HeaderBar";
 import * as $ProfileCollections from "./ProfileCollections";
@@ -129,9 +129,9 @@ export const UserArea = $UserArea;
 export const HeaderBar = $HeaderBar;
 
 /**
- * Hiding everything Suncord shows, as the HideSuncord plugin does with F8
+ * Hiding everything Sunnycord shows, as the HideSunnycord plugin does with F8
  */
-export const SuncordVisibility = $SuncordVisibility;
+export const SunnycordVisibility = $SunnycordVisibility;
 
 export const NicknameIcons = $NicknameIcons;
 

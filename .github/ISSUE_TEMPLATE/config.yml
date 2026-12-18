@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 Suncord Discord server
-    url: https://discord.gg/suncord
-    about: For plugin requests, support questions, and general help - join the Suncord server
+  - name: 💬 Sunnycord Discord server
+    url: https://discord.gg/sunnycord
+    about: For plugin requests, support questions, and general help - join the Sunnycord server
   - name: 🔌 Plugin Requests
-    url: https://discord.gg/suncord
-    about: Want a new plugin? Request it on the Suncord server, not here
-  - name: ⬇️ Download the latest Suncord
-    url: https://github.com/wazards123/Suncord/releases/latest
+    url: https://discord.gg/sunnycord
+    about: Want a new plugin? Request it on the Sunnycord server, not here
+  - name: ⬇️ Download the latest Sunnycord
+    url: https://github.com/wazards123/Sunnycord/releases/latest
     about: Discord grey or not starting? Get the newest installer first and click Update
-  - name: 🖥️ Suncord Desktop app problems
-    url: https://github.com/Suncord/SuncordDesktop/issues
-    about: The window, tray, taskbar, screen sharing, setup or updates of Suncord Desktop. Plugin bugs stay here
+  - name: 🖥️ Sunnycord Desktop app problems
+    url: https://github.com/Sunnycord/SunnycordDesktop/issues
+    about: The window, tray, taskbar, screen sharing, setup or updates of Sunnycord Desktop. Plugin bugs stay here

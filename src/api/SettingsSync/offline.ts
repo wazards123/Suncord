@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -93,25 +93,25 @@ export async function importSettings(data: string) {
     if ("settings" in parsed && "quickCss" in parsed) {
         keepLocalSettings(parsed.settings);
         Object.assign(PlainSettings, parsed.settings);
-        await SuncordNative.settings.set(parsed.settings);
-        await SuncordNative.quickCss.set(parsed.quickCss);
+        await SunnycordNative.settings.set(parsed.settings);
+        await SunnycordNative.quickCss.set(parsed.quickCss);
     } else
-        throw new Error("Invalid Settings. Is this even a Suncord Settings file?");
+        throw new Error("Invalid Settings. Is this even a Sunnycord Settings file?");
 }
 
 export async function exportSettings({ minify }: { minify?: boolean; } = {}) {
-    const settings = structuredClone(SuncordNative.settings.get());
+    const settings = structuredClone(SunnycordNative.settings.get());
     // Backups get shared for support and cloud sync leaves the device
     for (const pluginName of Object.keys(Plugins)) {
         for (const key of sensitiveKeysOf(pluginName)) delete settings.plugins[pluginName]?.[key];
     }
 
-    const quickCss = await SuncordNative.quickCss.get();
+    const quickCss = await SunnycordNative.quickCss.get();
     return JSON.stringify({ settings, quickCss }, null, minify ? undefined : 4);
 }
 
 export async function downloadSettingsBackup() {
-    const filename = `suncord-settings-backup-${moment().format("YYYY-MM-DD")}.json`;
+    const filename = `sunnycord-settings-backup-${moment().format("YYYY-MM-DD")}.json`;
     const backup = await exportSettings();
     const data = new TextEncoder().encode(backup);
 
@@ -126,7 +126,7 @@ export async function uploadSettingsBackup(showToast = true): Promise<void> {
     if (IS_DISCORD_DESKTOP) {
         const [file] = await DiscordNative.fileManager.openFiles({
             filters: [
-                { name: t("Suncord Settings Backup"), extensions: ["json"] },
+                { name: t("Sunnycord Settings Backup"), extensions: ["json"] },
                 { name: "all", extensions: ["*"] }
             ]
         });

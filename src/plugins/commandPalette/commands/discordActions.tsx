@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { getUserSettingLazy } from "@api/UserSettings";
 import type { PaletteCommand } from "@plugins/commandPalette/api/types";
 import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "@plugins/commandPalette/ui/icons";
-import type { Theme } from "@suncord/discord-types";
+import type { Theme } from "@sunnycord/discord-types";
 import { findByCodeLazy } from "@webpack";
 import { showToast, ThemeStore, Toasts, VoiceActions } from "@webpack/common";
 

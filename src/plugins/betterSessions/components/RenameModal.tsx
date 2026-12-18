@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { TextButton } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { SessionInfo } from "@plugins/betterSessions/types";
 import { getDefaultName, savedSessionsCache, saveSessionsToDataStore } from "@plugins/betterSessions/utils";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Forms, React, TextInput } from "@webpack/common";
 import { KeyboardEvent } from "react";
@@ -30,7 +30,7 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             title={t("Rename")}
             actions={[
@@ -68,6 +68,6 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
                 >
                     {t("Reset Name")}</TextButton>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

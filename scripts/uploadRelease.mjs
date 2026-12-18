@@ -1,33 +1,33 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Builds and publishes an Suncord release in one go.
+// Builds and publishes an Sunnycord release in one go.
 //
 //   node-v22\node.exe scripts/uploadRelease.mjs [--set-version 4.0.26] [--dry-run] [--push]
 //
 // 1. Checks the code (tsc) and that the version in InstallerGUI.cs and package.json match.
-// 2. Builds the desktop files, the browser extension, and the self-tested SuncordInstaller.exe.
+// 2. Builds the desktop files, the browser extension, and the self-tested SunnycordInstaller.exe.
 // 3. Writes and signs version.json, with a SHA-256 for each of the four update files, and puts the downloads (the
 //    installers, the extension, the update files' archive and SHA256SUMS) in dist/release.
 // 4. Copies install.sh, the update files' archive and version.json into the local site folder. The site serves no
 //    executables: its download links go to the GitHub release (scripts/githubRelease.mjs). Nothing is deployed:
-//    uploading that folder to suncord.com stays a manual step.
+//    uploading that folder to sunnycord.com stays a manual step.
 // 5. Commits dist/ and version.json in the local public repo clone, on top of the source commit
 //    `node scripts/syncPublicRepo.mjs --commit` made there first. Only with --push is it pushed to
-//    GitHub; that push is the update: every Suncord checks version.json there and asks to restart. Then the
+//    GitHub; that push is the update: every Sunnycord checks version.json there and asks to restart. Then the
 //    downloads go up as the GitHub release v<version>, which becomes the latest one the site links to.
 //
 // --dry-run   steps 1-3 only; nothing outside this folder (and the Desktop installer copy) changes
 // --site-only steps 1-4: refresh the local site folder, leave the public repo alone
 // --push      also push the release commit to GitHub (without it, nothing leaves this PC)
 // --here      steps 1-3, then commit the release in this repository (it is the public one); push it yourself
-// --desktop   also release Suncord Desktop, from its own repository Suncord/SuncordDesktop. Its six update files
+// --desktop   also release Sunnycord Desktop, from its own repository Sunnycord/SunnycordDesktop. Its six update files
 //             (dist/) and its signed version.json are committed to the local clone of that repository with a copy of
-//             the app's code (scripts/syncDesktopRepo.mjs). A new runtime (Electron as Suncord Desktop, 140 MB) goes up
-//             with SuncordDesktopSetup.exe as the GitHub release desktop-<version>-electron<electron> there; a release
+//             the app's code (scripts/syncDesktopRepo.mjs). A new runtime (Electron as Sunnycord Desktop, 140 MB) goes up
+//             with SunnycordDesktopSetup.exe as the GitHub release desktop-<version>-electron<electron> there; a release
 //             whose version and Electron are already up there keeps that zip and only pushes the clone. Its version is in
 //             desktop/app.json. With --push the files are uploaded first and the clone pushed before the release is
 //             published, so the manifest never names a zip that isn't there
@@ -39,22 +39,22 @@ import { homedir } from "os";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
-import { DESKTOP_RELEASE_DIR, DESKTOP_RELEASE_REPO, DESKTOP_SETUP, publishDesktopRelease, publishSuncordRelease, RELEASE_DIR, RELEASE_FILES } from "./githubRelease.mjs";
+import { DESKTOP_RELEASE_DIR, DESKTOP_RELEASE_REPO, DESKTOP_SETUP, publishDesktopRelease, publishSunnycordRelease, RELEASE_DIR, RELEASE_FILES } from "./githubRelease.mjs";
 
 const ROOT =join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const NODE_DIR = dirname(process.execPath);
 // The site folder and the public clone sit next to this repo
-const SITE_DIR = process.env.SUNCORD_SITE_DIR ?? join(ROOT, "..", "Suncord-site");
-const PUBLIC_REPO = process.env.SUNCORD_PUBLIC_REPO ?? join(ROOT, "..", "suncord");
+const SITE_DIR = process.env.SUNNYCORD_SITE_DIR ?? join(ROOT, "..", "Sunnycord-site");
+const PUBLIC_REPO = process.env.SUNNYCORD_PUBLIC_REPO ?? join(ROOT, "..", "sunnycord");
 // The updater reads version.json from here and rejects files that don't match their checksum
-const RAW_BASE = "https://raw.githubusercontent.com/wazards123/Suncord/main";
+const RAW_BASE = "https://raw.githubusercontent.com/wazards123/Sunnycord/main";
 const UPDATE_FILES = ["patcher.js", "preload.js", "renderer.js", "renderer.css"];
 // The same four files in one archive on the site. install.sh uses it until GitHub has a checksummed
 // release, and Cloudflare blocks the site's .js files for scripts, so they can't be fetched one by one
-const BUNDLE = "SuncordFiles.tar.gz";
+const BUNDLE = "SunnycordFiles.tar.gz";
 // Signs version.json. It never goes in a repo: without it there are no more updates, and whoever has it can ship one
-const SIGNING_KEY = process.env.SUNCORD_UPDATE_KEY ?? join(homedir(), ".suncord", "update-signing-key.pem");
+const SIGNING_KEY = process.env.SUNNYCORD_UPDATE_KEY ?? join(homedir(), ".sunnycord", "update-signing-key.pem");
 const PUBLIC_KEY = join(ROOT, "src", "main", "updater", "updateKey.pem");
 
 const args = process.argv.slice(2);
@@ -64,11 +64,11 @@ const push = args.includes("--push");
 const desktop = args.includes("--desktop");
 // Only a --desktop release needs it, and this repository doesn't ship scripts/syncDesktopRepo.mjs
 const { changedThere, DESKTOP_REPO, syncDesktopRepo } = desktop ? await import("./syncDesktopRepo.mjs") : {};
-// What Suncord Desktop's updater swaps in (SUNCORD_FILES in src/main/updater/common.ts for that build)
-const DESKTOP_FILES = ["suncordDesktopMain.js", "suncordDesktopPreload.js", "suncordDesktopRenderer.js", "suncordDesktopRenderer.css", "main.js", "preload.js"];
+// What Sunnycord Desktop's updater swaps in (SUNNYCORD_FILES in src/main/updater/common.ts for that build)
+const DESKTOP_FILES = ["sunnycordDesktopMain.js", "sunnycordDesktopPreload.js", "sunnycordDesktopRenderer.js", "sunnycordDesktopRenderer.css", "main.js", "preload.js"];
 // Where they are served from: the repository's dist/, with version.json at its root. Kept in step with MANIFEST_URL in
 // src/main/updater/common.ts, and FileBase and DesktopUrl in the installer
-const DESKTOP_RAW = "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main";
+const DESKTOP_RAW = "https://raw.githubusercontent.com/Sunnycord/SunnycordDesktop/main";
 const setVersion = args.includes("--set-version") ? args[args.indexOf("--set-version") + 1] : null;
 
 const step = msg => console.log(`\n== ${msg}`);
@@ -114,7 +114,7 @@ if (version !== packageVersion) fail(`InstallerGUI.cs says ${version} but packag
 const uncommitted = git(ROOT, "status", "--porcelain", "--untracked-files=no");
 if (uncommitted && !dryRun) fail(`commit your changes first, so the release matches a commit:\n${uncommitted}`);
 
-if (!existsSync(SIGNING_KEY)) fail(`no update signing key at ${SIGNING_KEY}; set SUNCORD_UPDATE_KEY or restore it from your backup`);
+if (!existsSync(SIGNING_KEY)) fail(`no update signing key at ${SIGNING_KEY}; set SUNNYCORD_UPDATE_KEY or restore it from your backup`);
 const signingKey = createPrivateKey(readFileSync(SIGNING_KEY, "utf8"));
 
 const publicKey = readFileSync(PUBLIC_KEY, "utf8").replaceAll("\r\n", "\n").trim();
@@ -123,7 +123,7 @@ for (const script of ["install.sh", "linux/gui.py"]) {
     if (!readFileSync(join(ROOT, script), "utf8").replaceAll("\r\n", "\n").includes(publicKey)) fail(`${script} has a different public key than the client`);
 }
 
-step(`Releasing Suncord ${version}${dryRun ? " (dry run)" : ""}`);
+step(`Releasing Sunnycord ${version}${dryRun ? " (dry run)" : ""}`);
 step("Type-checking");
 run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit", "-p", "."]);
 
@@ -135,19 +135,19 @@ const releasedAt = Date.now();
 const buildHash = releasedAt.toString(16).slice(-7);
 
 step("Building the desktop files");
-run(process.execPath, ["scripts/build/build.mjs", "--standalone"], { env: { SUNCORD_HASH: buildHash, SUNCORD_REMOTE: "wazards123/Suncord", SOURCE_DATE_EPOCH: String(releasedAt + 1) } });
+run(process.execPath, ["scripts/build/build.mjs", "--standalone"], { env: { SUNNYCORD_HASH: buildHash, SUNNYCORD_REMOTE: "wazards123/Sunnycord", SOURCE_DATE_EPOCH: String(releasedAt + 1) } });
 
 step("Building the browser extension");
 run(process.execPath, ["scripts/build/buildWeb.mjs"]);
 // Mozilla only signs Firefox extensions built from minified code when the source comes along
-git(ROOT, "archive", "--format=zip", "-o", join(DIST, "SuncordSource.zip"), "HEAD");
+git(ROOT, "archive", "--format=zip", "-o", join(DIST, "SunnycordSource.zip"), "HEAD");
 
-step("Building and testing SuncordInstaller.exe");
+step("Building and testing SunnycordInstaller.exe");
 run("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/buildInstaller.ps1"]);
 
 if (desktop) {
-    step("Building Suncord Desktop");
-    // From the suncordDesktop* files the release build above made, so they carry the same hash and time
+    step("Building Sunnycord Desktop");
+    // From the sunnycordDesktop* files the release build above made, so they carry the same hash and time
     run(process.execPath, ["scripts/build/buildDesktopApp.mjs"]);
     run(process.execPath, ["test/desktop.mjs"]);
 }
@@ -164,14 +164,14 @@ const assets = UPDATE_FILES.map(name => ({
     url: `${RAW_BASE}/dist/${name}`,
     sha256: sha256(join(DIST, name))
 }));
-const installerSha256 = sha256(join(ROOT, "SuncordInstaller.exe"));
+const installerSha256 = sha256(join(ROOT, "SunnycordInstaller.exe"));
 const versionData = {
     version,
     hash: buildHash,
     updatedAt: releasedAt,
     date: new Date(releasedAt).toISOString(),
-    downloadUrl: "https://github.com/wazards123/Suncord/releases/latest",
-    bundle: `https://github.com/wazards123/Suncord/releases/latest/download/${BUNDLE}`,
+    downloadUrl: "https://github.com/wazards123/Sunnycord/releases/latest",
+    bundle: `https://github.com/wazards123/Sunnycord/releases/latest/download/${BUNDLE}`,
     // What people can check their download against, on the site's /trust page
     installerSha256,
     signature: signManifest({ version, hash: buildHash, updatedAt: releasedAt, installerSha256, assets }, signingKey),
@@ -182,7 +182,7 @@ writeFileSync(join(DIST, "version.json"), versionJson);
 step("version.json");
 console.log(versionJson);
 
-// Suncord Desktop's own manifest, signed the same way. Its version names the Electron it was built on, so an app on an
+// Sunnycord Desktop's own manifest, signed the same way. Its version names the Electron it was built on, so an app on an
 // older Electron downloads the new zip instead of taking files that may not run on it (needsNewApp in the updater)
 let desktopBuild = null;
 let desktopJson = "";
@@ -193,7 +193,7 @@ let desktopJson = "";
 // Kept in step with ReleaseBase in installer/Core/DesktopEngine.cs
 const RUNTIME_REPO = DESKTOP_RELEASE_REPO;
 async function publishedRuntime(/** @type {string} */ version, /** @type {string} */ url) {
-    if (!existsSync(join(DESKTOP_REPO, ".git"))) fail(`${DESKTOP_REPO} is not a git clone; set SUNCORD_DESKTOP_REPO`);
+    if (!existsSync(join(DESKTOP_REPO, ".git"))) fail(`${DESKTOP_REPO} is not a git clone; set SUNNYCORD_DESKTOP_REPO`);
     try {
         git(DESKTOP_REPO, "fetch", "-q", "origin", "main");
         if (!git(DESKTOP_REPO, "ls-tree", "--name-only", "origin/main", "version.json")) return null;
@@ -203,8 +203,8 @@ async function publishedRuntime(/** @type {string} */ version, /** @type {string
         const res = await fetch(url, { method: "HEAD", redirect: "follow" });
         return res.ok ? manifest.installerSha256 : null;
     } catch (e) {
-        if (!dryRun) fail(`couldn't read what Suncord/SuncordDesktop has published: ${e instanceof Error ? e.message : e}`);
-        console.warn("Couldn't read what Suncord/SuncordDesktop has published, so this dry run counts the runtime as new.");
+        if (!dryRun) fail(`couldn't read what Sunnycord/SunnycordDesktop has published: ${e instanceof Error ? e.message : e}`);
+        console.warn("Couldn't read what Sunnycord/SunnycordDesktop has published, so this dry run counts the runtime as new.");
         return null;
     }
 }
@@ -223,9 +223,9 @@ if (desktop) {
     try {
         conflicts = changedThere("origin/main");
     } catch (e) {
-        if (!dryRun) fail(`couldn't compare with Suncord/SuncordDesktop: ${e instanceof Error ? e.message : e}`);
+        if (!dryRun) fail(`couldn't compare with Sunnycord/SunnycordDesktop: ${e instanceof Error ? e.message : e}`);
     }
-    if (conflicts.length) fail(`Suncord/SuncordDesktop changed files since its last release that this tree has differently:\n  ${conflicts.join("\n  ")}\nBring those changes into this tree first (git -C "${DESKTOP_REPO}" log -p origin/main -- <file>).`);
+    if (conflicts.length) fail(`Sunnycord/SunnycordDesktop changed files since its last release that this tree has differently:\n  ${conflicts.join("\n  ")}\nBring those changes into this tree first (git -C "${DESKTOP_REPO}" log -p origin/main -- <file>).`);
     newRuntime = !keptSha256;
     runtime = { tag, url, sha256: keptSha256 ?? desktopBuild.zipSha256 };
     const desktopData = {
@@ -233,7 +233,7 @@ if (desktop) {
         hash: buildHash,
         updatedAt: releasedAt,
         date: new Date(releasedAt).toISOString(),
-        downloadUrl: "https://github.com/wazards123/Suncord/releases/latest",
+        downloadUrl: "https://github.com/wazards123/Sunnycord/releases/latest",
         // Setup checks the runtime zip against this before unpacking it
         installerSha256: runtime.sha256,
         signature: signManifest({ version: desktopVersion, hash: buildHash, updatedAt: releasedAt, installerSha256: runtime.sha256, assets: desktopAssets }, signingKey),
@@ -241,15 +241,15 @@ if (desktop) {
     };
     desktopJson = `${JSON.stringify(desktopData, null, 2)}\n`;
     writeFileSync(join(DIST, "desktop-version.json"), desktopJson);
-    step("Suncord Desktop's version.json");
+    step("Sunnycord Desktop's version.json");
     console.log(desktopJson);
 
     rmSync(DESKTOP_RELEASE_DIR, { recursive: true, force: true });
     if (newRuntime) {
         mkdirSync(DESKTOP_RELEASE_DIR, { recursive: true });
         copyFileSync(join(DIST, desktopBuild.zip), join(DESKTOP_RELEASE_DIR, desktopBuild.zip));
-        // The installer under the name that makes it Suncord Desktop's setup (installer/InstallerGUI.cs)
-        copyFileSync(join(ROOT, "SuncordInstaller.exe"), join(DESKTOP_RELEASE_DIR, DESKTOP_SETUP));
+        // The installer under the name that makes it Sunnycord Desktop's setup (installer/InstallerGUI.cs)
+        copyFileSync(join(ROOT, "SunnycordInstaller.exe"), join(DESKTOP_RELEASE_DIR, DESKTOP_SETUP));
         const desktopSums = [desktopBuild.zip, DESKTOP_SETUP].map(name => `${sha256(join(DESKTOP_RELEASE_DIR, name))}  ${name}`);
         writeFileSync(join(DESKTOP_RELEASE_DIR, "SHA256SUMS"), `${desktopSums.join("\n")}\n`);
     }
@@ -262,10 +262,10 @@ if (desktop) {
 step(`Downloads in ${RELEASE_DIR}`);
 rmSync(RELEASE_DIR, { recursive: true, force: true });
 mkdirSync(RELEASE_DIR, { recursive: true });
-copyFileSync(join(ROOT, "SuncordInstaller.exe"), join(RELEASE_DIR, "SuncordInstaller.exe"));
-copyFileSync(join(DIST, "Installer", "SuncordInstaller.zip"), join(RELEASE_DIR, "SuncordInstaller.zip"));
-copyFileSync(join(DIST, "extension-chrome.zip"), join(RELEASE_DIR, "SuncordWeb.zip"));
-copyFileSync(join(DIST, "extension-firefox.zip"), join(RELEASE_DIR, "SuncordWeb-Firefox.zip"));
+copyFileSync(join(ROOT, "SunnycordInstaller.exe"), join(RELEASE_DIR, "SunnycordInstaller.exe"));
+copyFileSync(join(DIST, "Installer", "SunnycordInstaller.zip"), join(RELEASE_DIR, "SunnycordInstaller.zip"));
+copyFileSync(join(DIST, "extension-chrome.zip"), join(RELEASE_DIR, "SunnycordWeb.zip"));
+copyFileSync(join(DIST, "extension-firefox.zip"), join(RELEASE_DIR, "SunnycordWeb-Firefox.zip"));
 copyFileSync(join(DIST, BUNDLE), join(RELEASE_DIR, BUNDLE));
 const sums = RELEASE_FILES.filter(name => name !== "SHA256SUMS").map(name => `${sha256(join(RELEASE_DIR, name))}  ${name}`);
 writeFileSync(join(RELEASE_DIR, "SHA256SUMS"), `${sums.join("\n")}\n`);
@@ -292,30 +292,30 @@ if (args.includes("--here")) {
 // ---- 4. Site folder --------------------------------------------------------------------------------
 
 step(`Copying the release into ${SITE_DIR}`);
-if (!existsSync(SITE_DIR)) fail(`${SITE_DIR} doesn't exist; set SUNCORD_SITE_DIR`);
-// The four files go to the site only inside the archive: Cloudflare's warning on suncord.com holds some single .js
+if (!existsSync(SITE_DIR)) fail(`${SITE_DIR} doesn't exist; set SUNNYCORD_SITE_DIR`);
+// The four files go to the site only inside the archive: Cloudflare's warning on sunnycord.com holds some single .js
 // files back, so a dist folder there never worked as a mirror
 copyFileSync(join(DIST, BUNDLE), join(SITE_DIR, BUNDLE));
 copyFileSync(join(ROOT, "install.sh"), join(SITE_DIR, "install.sh"));
 mkdirSync(join(SITE_DIR, "linux"), { recursive: true });
 copyFileSync(join(ROOT, "linux", "gui.py"), join(SITE_DIR, "linux", "gui.py"));
 // Old download links and docs point at this name; it was always the shell installer
-copyFileSync(join(ROOT, "install.sh"), join(SITE_DIR, "SuncordInstallerCli-linux"));
+copyFileSync(join(ROOT, "install.sh"), join(SITE_DIR, "SunnycordInstallerCli-linux"));
 writeFileSync(join(SITE_DIR, "version.json"), versionJson);
 // The installer's hash, as text: the file itself is on the GitHub release
-writeFileSync(join(SITE_DIR, "SuncordInstaller.exe.sha256"), `${installerSha256}  SuncordInstaller.exe\n`);
+writeFileSync(join(SITE_DIR, "SunnycordInstaller.exe.sha256"), `${installerSha256}  SunnycordInstaller.exe\n`);
 console.log(`Copied ${BUNDLE}, install.sh, version.json and the installers' checksums.`);
 
 if (siteOnly) {
-    console.log(`\nSite folder refreshed; the public repo was not touched. Upload ${SITE_DIR} to suncord.com when you're ready.`);
+    console.log(`\nSite folder refreshed; the public repo was not touched. Upload ${SITE_DIR} to sunnycord.com when you're ready.`);
     process.exit(0);
 }
 
 // ---- 5. Public repo --------------------------------------------------------------------------------
 
 step(`Committing the release in ${PUBLIC_REPO}`);
-if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNCORD_PUBLIC_REPO`);
-if (!/\bSuncord\/Suncord\b/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Suncord`);
+if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNNYCORD_PUBLIC_REPO`);
+if (!/\bSunnycord\/Sunnycord\b/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Sunnycord`);
 if (git(PUBLIC_REPO, "rev-parse", "--abbrev-ref", "HEAD") !== "main") fail(`${PUBLIC_REPO} is not on the main branch`);
 git(PUBLIC_REPO, "pull", "--ff-only");
 
@@ -329,10 +329,10 @@ git(PUBLIC_REPO, "add", "-f", "--", ...releasePaths);
 git(PUBLIC_REPO, "commit", "-m", `Release ${version}`, "--", ...releasePaths);
 console.log(git(PUBLIC_REPO, "log", "--oneline", "-1"));
 
-// Suncord Desktop's release in its own repository: the six files and the manifest, with a copy of the app's code
+// Sunnycord Desktop's release in its own repository: the six files and the manifest, with a copy of the app's code
 let desktopCommit = null;
 if (desktopBuild) {
-    step(`Committing Suncord Desktop ${desktopBuild.version} in ${DESKTOP_REPO}`);
+    step(`Committing Sunnycord Desktop ${desktopBuild.version} in ${DESKTOP_REPO}`);
     git(DESKTOP_REPO, "pull", "--ff-only");
     const appDir = join(DIST, desktopBuild.folder, "resources", "app");
     mkdirSync(join(DESKTOP_REPO, "dist"), { recursive: true });
@@ -341,7 +341,7 @@ if (desktopBuild) {
     desktopCommit = syncDesktopRepo({
         commit: true,
         include: ["dist", "version.json", "CHANGELOG.md", "README.md", "CONTRIBUTING.md", ".github"],
-        message: `Suncord Desktop ${desktopBuild.version}`
+        message: `Sunnycord Desktop ${desktopBuild.version}`
     }).commit;
     console.log(desktopCommit ?? "Already up to date.");
 }
@@ -349,15 +349,15 @@ if (desktopBuild) {
 if (!push) {
     console.log(`\nNot pushed. Users get the update once you push it: git -C "${PUBLIC_REPO}" push (or rerun with --push)`);
     console.log(`After the push, put the downloads up: node scripts/githubRelease.mjs ${version}`);
-    if (desktopCommit) console.log(`Suncord Desktop is committed in ${DESKTOP_REPO}; rerun with --push to upload its release and push it.`);
+    if (desktopCommit) console.log(`Sunnycord Desktop is committed in ${DESKTOP_REPO}; rerun with --push to upload its release and push it.`);
 } else {
     step("Pushing");
     run("git", ["push"], { cwd: PUBLIC_REPO });
-    console.log("\nPushed. Every Suncord picks the update up within 15 minutes (or on its next start) and asks to restart.");
+    console.log("\nPushed. Every Sunnycord picks the update up within 15 minutes (or on its next start) and asks to restart.");
 
     step(`Publishing the downloads as the GitHub release v${version}`);
     try {
-        console.log(await publishSuncordRelease(version, git(PUBLIC_REPO, "rev-parse", "HEAD")));
+        console.log(await publishSunnycordRelease(version, git(PUBLIC_REPO, "rev-parse", "HEAD")));
     } catch (e) {
         // The update is out either way; until this is done the site's download links still give the previous release
         console.error(`\nThe downloads aren't up: ${e instanceof Error ? e.message : e}\nRetry with: node scripts/githubRelease.mjs ${version}`);
@@ -365,15 +365,15 @@ if (!push) {
     }
 
     if (desktopBuild) {
-        step(newRuntime ? `Publishing Suncord Desktop as the GitHub release ${runtime.tag}` : `Pushing Suncord Desktop ${desktopBuild.version}`);
+        step(newRuntime ? `Publishing Sunnycord Desktop as the GitHub release ${runtime.tag}` : `Pushing Sunnycord Desktop ${desktopBuild.version}`);
         try {
             if (newRuntime) console.log(await publishDesktopRelease({ tag: runtime.tag, version: desktopBuild.version, zip: desktopBuild.zip, desktopRepo: DESKTOP_REPO }));
             else run("git", ["push"], { cwd: DESKTOP_REPO });
         } catch (e) {
-            console.error(`\nSuncord Desktop isn't released: ${e instanceof Error ? e.message : e}\nIts commit is in ${DESKTOP_REPO}; retry with ${newRuntime ? "node scripts/githubRelease.mjs --desktop" : `git -C "${DESKTOP_REPO}" push`}.`);
+            console.error(`\nSunnycord Desktop isn't released: ${e instanceof Error ? e.message : e}\nIts commit is in ${DESKTOP_REPO}; retry with ${newRuntime ? "node scripts/githubRelease.mjs --desktop" : `git -C "${DESKTOP_REPO}" push`}.`);
             process.exitCode = 1;
         }
     }
 }
 
-console.log(`\nLast step: upload ${SITE_DIR} to suncord.com for the new version.json, install.sh and ${BUNDLE}. Its download links go to the latest GitHub release, so they need no change.`);
+console.log(`\nLast step: upload ${SITE_DIR} to sunnycord.com for the new version.json, install.sh and ${BUNDLE}. Its download links go to the latest GitHub release, so they need no change.`);

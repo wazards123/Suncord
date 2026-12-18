@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIn
 import { startAutoFetchingQuests } from "@plugins/questify/settings/fetching";
 import { validateIgnoredQuests } from "@plugins/questify/settings/ignoredQuests";
 import { canShowBadge, canShowButton, canShowPill } from "@plugins/questify/utils/ui";
-import { QuestRewardType, QuestTaskType } from "@suncord/discord-types/enums";
+import { QuestRewardType, QuestTaskType } from "@sunnycord/discord-types/enums";
 import { t } from "@utils/i18n";
 import type { JSX } from "react";
 

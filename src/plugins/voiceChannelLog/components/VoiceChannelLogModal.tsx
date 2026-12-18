@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { clearLogs, getVcLogs, vcLogSubscribe } from "@plugins/voiceChannelLog/logs";
 import { cl } from "@plugins/voiceChannelLog/utils";
-import { Channel, RenderModalProps } from "@suncord/discord-types";
+import { Channel, RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { AccessibilityStore, openModal, React, ScrollerThin } from "@webpack/common";
@@ -24,7 +24,7 @@ export function VoiceChannelLogModal({ channel, props }: { channel: Channel; pro
     const logs = React.useSyncExternalStore(vcLogSubscribe, () => getVcLogs(channel.id));
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="lg"
             title={`${channel.name} logs`}
@@ -57,6 +57,6 @@ export function VoiceChannelLogModal({ channel, props }: { channel: Channel; pro
                     <div className={cl("empty")}>{t("No logs to display.")}</div>
                 )}
             </ScrollerThin>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

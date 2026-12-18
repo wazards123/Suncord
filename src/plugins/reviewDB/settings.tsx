@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -51,7 +51,7 @@ export const settings = definePluginSettings({
                 <Button
                     variant="positive"
                     onClick={() => {
-                        SuncordNative.native.openExternal("https://github.com/sponsors/mantikafasi");
+                        SunnycordNative.native.openExternal("https://github.com/sponsors/mantikafasi");
                     }}
                 >
                     {t("Support ReviewDB development")}</Button>
@@ -62,7 +62,7 @@ export const settings = definePluginSettings({
                     if (token)
                         url += `/api/redirect?token=${encodeURIComponent(token)}`;
 
-                    SuncordNative.native.openExternal(url);
+                    SunnycordNative.native.openExternal(url);
                 }}>
                     {t("ReviewDB website")}</Button>
 

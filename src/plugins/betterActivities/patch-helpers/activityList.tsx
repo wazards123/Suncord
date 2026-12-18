@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import { TwitchIcon } from "@plugins/betterActivities/components/TwitchIcon";
 import { settings } from "@plugins/betterActivities/settings";
 import { ActivityListIcon, ActivityListProps, ApplicationIcon, IconCSSProperties } from "@plugins/betterActivities/types";
 import { cl, getApplicationIcons } from "@plugins/betterActivities/utils";
-import { Activity } from "@suncord/discord-types";
+import { Activity } from "@sunnycord/discord-types";
 import { findComponentByCodeLazy } from "@webpack";
 import { React, Tooltip } from "@webpack/common";
 import { JSX } from "react";

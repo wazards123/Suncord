@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -38,7 +38,7 @@ const NO_ERROR = {};
 const ErrorBoundary = LazyComponent(() => {
     // This component is used in a lot of files which end up importing other Webpack commons and causing circular imports.
     // For this reason, use a non import access here.
-    return class ErrorBoundary extends Suncord.Webpack.Common.React.PureComponent<React.PropsWithChildren<Props>> {
+    return class ErrorBoundary extends Sunnycord.Webpack.Common.React.PureComponent<React.PropsWithChildren<Props>> {
         override state = {
             error: NO_ERROR as any,
             stack: "",
@@ -86,7 +86,7 @@ const ErrorBoundary = LazyComponent(() => {
                 );
 
             const { translate } = translateHook;
-            const msg = this.props.message || translate("This little part of Suncord tripped over itself. Everything else still works, and the details below help us fix it.");
+            const msg = this.props.message || translate("This little part of Sunnycord tripped over itself. Everything else still works, and the details below help us fix it.");
 
             return (
                 <ErrorCard style={{ overflow: "hidden" }}>

@@ -1,11 +1,11 @@
 // ==UserScript==
-// @name            Suncord
-// @description     Suncord for Discord in your browser: plugins, themes and a settings panel right inside Discord
+// @name            Sunnycord
+// @description     Sunnycord for Discord in your browser: plugins, themes and a settings panel right inside Discord
 // @version         %version%
 // @author          rootpoi (https://github.com/rootpoii)
-// @namespace       https://github.com/wazards123/Suncord
-// @supportURL      https://github.com/wazards123/Suncord/issues
-// @icon            https://raw.githubusercontent.com/wazards123/Suncord/refs/heads/main/browser/icon.png
+// @namespace       https://github.com/wazards123/Sunnycord
+// @supportURL      https://github.com/wazards123/Sunnycord/issues
+// @icon            https://raw.githubusercontent.com/wazards123/Sunnycord/refs/heads/main/browser/icon.png
 // @license         GPL-3.0
 // @match           https://discord.com/*
 // @match           https://ptb.discord.com/*
@@ -25,4 +25,4 @@
 // to overwrite stuff on the window on sites that use CSP. Use Tampermonkey or use a chromium based browser
 // https://github.com/violentmonkey/violentmonkey/issues/997
 
-// this is a compiled and minified version of Suncord. For the source code, visit the GitHub repo
+// this is a compiled and minified version of Sunnycord. For the source code, visit the GitHub repo

@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import { Logger } from "@utils/Logger";
 import { Menu, React } from "@webpack/common";
 import type { ReactElement } from "react";
@@ -121,8 +121,8 @@ interface ContextMenuProps {
 
 export function _usePatchContextMenu(props: ContextMenuProps) {
     if (!Menu.MenuItem) return props; // Prevent crashes in case we fail to acquire menu items for some reason
-    // Menus are built each time they open, so while Suncord is hidden they simply get none of its entries
-    if (getIsSuncordHidden()) return props;
+    // Menus are built each time they open, so while Sunnycord is hidden they simply get none of its entries
+    if (getIsSunnycordHidden()) return props;
 
     props = {
         ...props,

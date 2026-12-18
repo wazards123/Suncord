@@ -1,12 +1,12 @@
 # components
 
-Shared React components and Suncord's screens (settings tabs, welcome, what's new).
+Shared React components and Sunnycord's screens (settings tabs, welcome, what's new).
 
 | Path | What it is |
 |---|---|
 | [`delight/`](delight) | Small easter eggs and celebration effects. |
 | [`safeMode/`](safeMode) | Safe mode screen, used when a plugin crashes Discord at startup. |
-| [`settings/`](settings) | The Suncord settings panel inside Discord: home, plugins, themes, updater, sync, diagnostics. |
+| [`settings/`](settings) | The Sunnycord settings panel inside Discord: home, plugins, themes, updater, sync, diagnostics. |
 | [`shortcuts/`](shortcuts) | Keyboard shortcut handling. |
 | [`welcome/`](welcome) | First-run welcome screen. |
 | [`whatsNew/`](whatsNew) | The "What's new" screen shown after an update. |
@@ -44,8 +44,8 @@ Shared React components and Suncord's screens (settings tabs, welcome, what's ne
 | [`Notice.tsx`](Notice.tsx) | Inline info and warning boxes. |
 | [`Paragraph.tsx`](Paragraph.tsx) | Paragraph text. |
 | [`Span.tsx`](Span.tsx) | Inline text. |
-| [`SuncordIcons.tsx`](SuncordIcons.tsx) | Suncord's pixel art: the sun logo, the wordmark and icons. |
-| [`SuncordModal.tsx`](SuncordModal.tsx) | Modal dialog in Suncord's style. |
+| [`SunnycordIcons.tsx`](SunnycordIcons.tsx) | Sunnycord's pixel art: the sun logo, the wordmark and icons. |
+| [`SunnycordModal.tsx`](SunnycordModal.tsx) | Modal dialog in Sunnycord's style. |
 | [`Switch.css`](Switch.css) | Switch styles. |
 | [`Switch.tsx`](Switch.tsx) | On/off switch. |
 | [`TooltipContainer.tsx`](TooltipContainer.tsx) | Wraps content with a tooltip. |

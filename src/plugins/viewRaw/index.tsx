@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,8 +12,8 @@ import { CodeBlock } from "@components/CodeBlock";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingSecondary } from "@components/Heading";
 import { Margins } from "@components/margins";
-import { SuncordModal } from "@components/SuncordModal";
-import { Message } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Message } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { copyWithToast, getCurrentGuild, getIntlMessage } from "@utils/discord";
 import { isTruthy } from "@utils/guards";
@@ -65,7 +65,7 @@ function cleanMessage(msg: Message) {
 function openViewRawModal(json: string, type: string, msgContent?: string) {
     openModal(props => (
         <ErrorBoundary>
-            <SuncordModal
+            <SunnycordModal
                 {...props}
                 title={`Raw ${type} Data`}
                 size="xl"
@@ -90,7 +90,7 @@ function openViewRawModal(json: string, type: string, msgContent?: string) {
                     </>
                 )}
                 <CodeBlock className="vc-viewRaw-codeBlock" content={json} lang="json" />
-            </SuncordModal>
+            </SunnycordModal>
         </ErrorBoundary >
     ));
 }

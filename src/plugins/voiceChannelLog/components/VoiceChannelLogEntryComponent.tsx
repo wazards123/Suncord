@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import "./VoiceChannelLogEntryComponent.css";
 import { getCallStartTime } from "@plugins/voiceChannelLog/logs";
 import { VoiceChannelLogEntry } from "@plugins/voiceChannelLog/types";
 import { cl, downloadSound, formatElapsedTime, getEmojiUrl, playSound } from "@plugins/voiceChannelLog/utils";
-import { Channel } from "@suncord/discord-types";
+import { Channel } from "@sunnycord/discord-types";
 import { openUserProfile } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { ApplicationStore, Clickable, closeAllModals,IconUtils, NavigationRouter, Timestamp, Tooltip, UserStore } from "@webpack/common";

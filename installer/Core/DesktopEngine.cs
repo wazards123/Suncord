@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     /// <summary>Something the setup couldn't do, with the message to show (a Loc key) and what went wrong underneath</summary>
     public sealed class DesktopSetupException : Exception
@@ -23,24 +23,24 @@ namespace SuncordInstaller.Core
     }
 
     /// <summary>
-    /// Installs, updates and removes Suncord Desktop (Suncord/SuncordDesktop) for the signed-in Windows user, without
-    /// admin rights. Its runtime (Electron, with Suncord's name and icon) is one zip from a release of Suncord/SuncordDesktop, checked against
+    /// Installs, updates and removes Sunnycord Desktop (Sunnycord/SunnycordDesktop) for the signed-in Windows user, without
+    /// admin rights. Its runtime (Electron, with Sunnycord's name and icon) is one zip from a release of Sunnycord/SunnycordDesktop, checked against
     /// the SHA-256 the signed desktop manifest carries. Its six own files come from that repository's dist/, each checked against
     /// the same manifest, so a new install starts on the current release even when the runtime is older.
     /// </summary>
     public sealed class DesktopEngine
     {
         /// <summary>The app's own files, which its updater keeps current. Kept in step with DESKTOP_FILES in scripts/uploadRelease.mjs</summary>
-        public static readonly string[] AppFiles = { "suncordDesktopMain.js", "suncordDesktopPreload.js", "suncordDesktopRenderer.js", "suncordDesktopRenderer.css", "main.js", "preload.js" };
-        public const string ExeName = "SuncordDesktop.exe";
-        public const string SetupName = "SuncordDesktopSetup.exe";
-        public const string ReleaseBase = "https://github.com/Suncord/SuncordDesktop/releases/download/";
-        public const string FileBase = "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main/dist/";
+        public static readonly string[] AppFiles = { "sunnycordDesktopMain.js", "sunnycordDesktopPreload.js", "sunnycordDesktopRenderer.js", "sunnycordDesktopRenderer.css", "main.js", "preload.js" };
+        public const string ExeName = "SunnycordDesktop.exe";
+        public const string SetupName = "SunnycordDesktopSetup.exe";
+        public const string ReleaseBase = "https://github.com/Sunnycord/SunnycordDesktop/releases/download/";
+        public const string FileBase = "https://raw.githubusercontent.com/Sunnycord/SunnycordDesktop/main/dist/";
         const string Target = "win32-x64";
-        const string TopFolder = "SuncordDesktop-" + Target;
+        const string TopFolder = "SunnycordDesktop-" + Target;
         /// <summary>The runtime zip a folder was made from, so an update that keeps it only swaps the six files</summary>
         const string RuntimeMarker = "runtime.sha256";
-        const string DefaultUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SuncordDesktop";
+        const string DefaultUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SunnycordDesktop";
         static readonly Regex SignedVersion = new Regex(@"^(\d{1,4}\.\d{1,4}\.\d{1,4})\+electron(\d{1,4}\.\d{1,4}\.\d{1,4})$");
 
         readonly InstallerPaths _paths;
@@ -57,9 +57,9 @@ namespace SuncordInstaller.Core
             _paths = paths;
         }
 
-        public string InstallDir { get { return Path.Combine(_paths.Local, "Programs", "Suncord Desktop"); } }
-        /// <summary>Where the app keeps its sign-in, settings and themes (Electron's userData for "Suncord Desktop")</summary>
-        public string DataDir { get { return Path.Combine(_paths.Roaming, "Suncord Desktop"); } }
+        public string InstallDir { get { return Path.Combine(_paths.Local, "Programs", "Sunnycord Desktop"); } }
+        /// <summary>Where the app keeps its sign-in, settings and themes (Electron's userData for "Sunnycord Desktop")</summary>
+        public string DataDir { get { return Path.Combine(_paths.Roaming, "Sunnycord Desktop"); } }
         public string Exe { get { return Path.Combine(InstallDir, ExeName); } }
         string AppDir { get { return Path.Combine(InstallDir, "resources", "app"); } }
         public bool IsInstalled { get { return File.Exists(Exe); } }
@@ -98,7 +98,7 @@ namespace SuncordInstaller.Core
             if (runtimeUrl == null) throw new DesktopSetupException("desktop.err.unsigned", "unexpected version " + release.Version);
 
             string staging = InstallDir + ".new";
-            string scratch = Path.Combine(Path.GetTempPath(), "SuncordDesktopSetup-" + release.InstallerSha256.Substring(0, 12));
+            string scratch = Path.Combine(Path.GetTempPath(), "SunnycordDesktopSetup-" + release.InstallerSha256.Substring(0, 12));
             bool keepRuntime = IsInstalled && SameText(ReadMarker(), release.InstallerSha256);
             try
             {
@@ -204,7 +204,7 @@ namespace SuncordInstaller.Core
             if (removeData && Directory.Exists(DataDir)) FileOps.DeleteDirectory(DataDir, ct);
             try
             {
-                foreach (var dir in Directory.GetDirectories(Path.GetTempPath(), "SuncordDesktopSetup-*")) FileOps.DeleteDirectory(dir, ct);
+                foreach (var dir in Directory.GetDirectories(Path.GetTempPath(), "SunnycordDesktopSetup-*")) FileOps.DeleteDirectory(dir, ct);
             }
             catch { }
             report(1, "desktop.status.removed");
@@ -259,7 +259,7 @@ namespace SuncordInstaller.Core
             }
         }
 
-        /// <summary>Ends Suncord Desktop processes that run from this install, and only those</summary>
+        /// <summary>Ends Sunnycord Desktop processes that run from this install, and only those</summary>
         public void CloseRunning()
         {
             foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(ExeName)))
@@ -307,13 +307,13 @@ namespace SuncordInstaller.Core
             {
                 if (key == null) return;
                 string setup = Path.Combine(InstallDir, SetupName);
-                key.SetValue("DisplayName", "Suncord Desktop");
+                key.SetValue("DisplayName", "Sunnycord Desktop");
                 key.SetValue("DisplayVersion", version ?? "");
-                key.SetValue("Publisher", "Suncord");
+                key.SetValue("Publisher", "Sunnycord");
                 key.SetValue("DisplayIcon", Exe + ",0");
                 key.SetValue("InstallLocation", InstallDir);
                 key.SetValue("UninstallString", "\"" + setup + "\" --uninstall-desktop");
-                key.SetValue("URLInfoAbout", "https://github.com/wazards123/Suncord");
+                key.SetValue("URLInfoAbout", "https://github.com/wazards123/Sunnycord");
                 key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                 key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                 long kb = 0;
@@ -337,7 +337,7 @@ namespace SuncordInstaller.Core
             // Older Windows defaults to TLS 1.0, which GitHub turns away
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var request = (HttpWebRequest)WebRequest.Create(url);
-            request.UserAgent = "SuncordInstaller";
+            request.UserAgent = "SunnycordInstaller";
             request.Timeout = 30000;
             request.ReadWriteTimeout = 60000;
             // GitHub sends release downloads on to its file host

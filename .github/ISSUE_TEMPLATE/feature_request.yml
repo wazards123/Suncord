@@ -8,8 +8,8 @@ body:
       attributes:
           value: |
             This form is not for any of the following:
-            - Plugin requests — Go to the [Suncord Discord server](https://discord.gg/suncord) for that
-            - Feature requests for plugins — Go to the [Suncord Discord server](https://discord.gg/suncord) for that
+            - Plugin requests — Go to the [Sunnycord Discord server](https://discord.gg/sunnycord) for that
+            - Feature requests for plugins — Go to the [Sunnycord Discord server](https://discord.gg/sunnycord) for that
 
     - type: textarea
       id: feature-description

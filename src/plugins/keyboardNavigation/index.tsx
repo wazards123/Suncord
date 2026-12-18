@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -97,8 +97,8 @@ export default definePlugin({
             registerAction({
                 id: "openDevSettings",
                 label: "Open Dev tab",
-                callback: () => SettingsRouter.openUserSettings("suncord_patch_helper_panel"),
-                registrar: "Suncord"
+                callback: () => SettingsRouter.openUserSettings("sunnycord_patch_helper_panel"),
+                registrar: "Sunnycord"
             });
         }
     },

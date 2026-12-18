@@ -1,16 +1,16 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { IS_SAFE_MODE } from "@api/SafeMode";
 import { Settings, SettingsStore } from "@api/Settings";
-import { ThemeStore } from "@suncord/discord-types";
+import { ThemeStore } from "@sunnycord/discord-types";
 import { createAndAppendStyle } from "@utils/css";
 import { PopoutWindowStore } from "@webpack/common";
 
-import { suncordRootNode,userStyleRootNode } from "./Styles";
+import { sunnycordRootNode,userStyleRootNode } from "./Styles";
 
 let style: HTMLStyleElement | undefined;
 let themesStyle: HTMLStyleElement | undefined;
@@ -20,7 +20,7 @@ let watchingQuickCss = false;
 function applyQuickCss(css: string) {
     if (!style && !css) return;
 
-    style ??= createAndAppendStyle("suncord-custom-css", userStyleRootNode);
+    style ??= createAndAppendStyle("sunnycord-custom-css", userStyleRootNode);
     style.textContent = css;
     // At the time of writing this, changing textContent resets the disabled state
     style.disabled = !Settings.useQuickCss;
@@ -31,8 +31,8 @@ async function toggle(isEnabled: boolean) {
     if (!watchingQuickCss) {
         if (isEnabled) {
             watchingQuickCss = true;
-            SuncordNative.quickCss.addChangeListener(applyQuickCss);
-            applyQuickCss(await SuncordNative.quickCss.get());
+            SunnycordNative.quickCss.addChangeListener(applyQuickCss);
+            applyQuickCss(await SunnycordNative.quickCss.get());
         }
     } else if (style)
         style.disabled = !isEnabled;
@@ -61,20 +61,20 @@ async function initThemes() {
 
     if (IS_WEB) {
         for (const theme of enabledThemes) {
-            const themeData = await SuncordNative.themes.getThemeData(theme);
+            const themeData = await SunnycordNative.themes.getThemeData(theme);
             if (!themeData) continue;
             const blob = new Blob([themeData], { type: "text/css" });
             links.push(URL.createObjectURL(blob));
         }
     } else {
-        const localThemes = enabledThemes.map(theme => `suncord:///themes/${theme}?v=${Date.now()}`);
+        const localThemes = enabledThemes.map(theme => `sunnycord:///themes/${theme}?v=${Date.now()}`);
         links.push(...localThemes);
     }
 
     if (!themesStyle && !links.length) return;
 
     if (!themesStyle) {
-        themesStyle = createAndAppendStyle("suncord-themes", userStyleRootNode);
+        themesStyle = createAndAppendStyle("sunnycord-themes", userStyleRootNode);
         // Custom CSS stays last, so it can still override a theme
         if (style) userStyleRootNode.insertBefore(themesStyle, style);
     }
@@ -89,9 +89,9 @@ function applyToPopout(popoutWindow: Window | undefined, key: string) {
 
     const doc = popoutWindow.document;
 
-    doc.querySelector("suncord-root")?.remove();
+    doc.querySelector("sunnycord-root")?.remove();
 
-    doc.documentElement.appendChild(suncordRootNode.cloneNode(true));
+    doc.documentElement.appendChild(sunnycordRootNode.cloneNode(true));
 }
 
 function updatePopoutWindows() {
@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!IS_WEB) {
-        SuncordNative.quickCss.addThemeChangeListener(initThemes);
+        SunnycordNative.quickCss.addThemeChangeListener(initThemes);
     }
 }, { once: true });
 

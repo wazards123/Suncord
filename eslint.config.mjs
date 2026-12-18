@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,10 +12,10 @@ import simpleImportSort from "eslint-plugin-simple-import-sort";
 import unusedImports from "eslint-plugin-unused-imports";
 import tseslint from "typescript-eslint";
 
-import suncord from "./scripts/eslint/suncordRules.mjs";
+import sunnycord from "./scripts/eslint/sunnycordRules.mjs";
 
 export default tseslint.config(
-    { ignores: ["dist", "packages/suncord-types"] },
+    { ignores: ["dist", "packages/sunnycord-types"] },
     {
         files: ["src/**/*.{tsx,ts,mts,mjs,js,jsx}", "test/**/*.mjs", "scripts/**/*.{ts,mjs}", "browser/*.ts", "desktop/src/*.ts", "eslint.config.mjs"],
         settings: {
@@ -35,7 +35,7 @@ export default tseslint.config(
     {
         files: ["src/**/*.{tsx,ts,mts,mjs,js,jsx}", "test/**/*.mjs", "scripts/**/*.{ts,mjs}", "browser/*.ts", "desktop/src/*.ts", "eslint.config.mjs"],
         plugins: {
-            "suncord": suncord,
+            "sunnycord": sunnycord,
             "simple-header": header,
             "@stylistic": stylistic,
             "@typescript-eslint": tseslint.plugin,
@@ -162,11 +162,11 @@ export default tseslint.config(
             "prefer-template": "error",
             "valid-typeof": "error",
 
-            // Mistakes only this codebase can make, see scripts/eslint/suncordRules.mjs
-            "suncord/layer-boundaries": "error",
-            "suncord/patch-replace-groups": "error",
-            "suncord/sensitive-settings": "error",
-            "suncord/webpack-common-at-load": "error",
+            // Mistakes only this codebase can make, see scripts/eslint/sunnycordRules.mjs
+            "sunnycord/layer-boundaries": "error",
+            "sunnycord/patch-replace-groups": "error",
+            "sunnycord/sensitive-settings": "error",
+            "sunnycord/webpack-common-at-load": "error",
 
             // Security Rules
             "no-eval": "error",
@@ -229,11 +229,11 @@ export default tseslint.config(
         ignores: [
             // These two only exist in source builds, where git and pnpm are whatever the developer has on their PATH
             "src/plugins/userpluginInstaller.dev/native.ts", "src/main/updater/git.ts",
-            // Suncord Desktop's preload side, which runs in the page
+            // Sunnycord Desktop's preload side, which runs in the page
             "desktop/src/preload.ts", "desktop/src/sharePicker.ts"
         ],
         rules: {
-            "suncord/absolute-program": "error",
+            "sunnycord/absolute-program": "error",
             "no-restricted-imports": ["error", {
                 "paths": [{
                     "name": "child_process",
@@ -254,7 +254,7 @@ export default tseslint.config(
         }
     },
     {
-        // Suncord Desktop's main process has no handleIpc: each handler checks the sender itself
+        // Sunnycord Desktop's main process has no handleIpc: each handler checks the sender itself
         files: ["desktop/src/*.ts"],
         ignores: ["desktop/src/preload.ts", "desktop/src/sharePicker.ts"],
         rules: {

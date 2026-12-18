@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -18,7 +18,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingTertiary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
-import { AppsIcon, PowerIcon, SleepIcon, SparkleIcon,SuncordMark } from "@components/SuncordIcons";
+import { AppsIcon, PowerIcon, SleepIcon, SparkleIcon,SunnycordMark } from "@components/SunnycordIcons";
 import { ChangeList } from "@utils/ChangeList";
 import { classNameFactory } from "@utils/css";
 import { isTruthy } from "@utils/guards";
@@ -137,7 +137,7 @@ function PluginStats({ enabled, total, fresh, status, onSelect }: PluginStatsPro
 // Wakes when clicked (plugins/pandaVisits)
 function EmptyPanda() {
     const { SleepyPanda } = Plugins.PandaVisits as { SleepyPanda?: ComponentType<{ size: number; }>; };
-    return SleepyPanda ? <SleepyPanda size={51} /> : <SuncordMark width={51} asleep />;
+    return SleepyPanda ? <SleepyPanda size={51} /> : <SunnycordMark width={51} asleep />;
 }
 
 function ExcludedPluginsList({ search }: { search: string; }) {
@@ -147,12 +147,12 @@ function ExcludedPluginsList({ search }: { search: string; }) {
             .filter(([name]) => name.toLowerCase().includes(search))
         : [];
 
-    const ExcludedReasons: Record<"web" | "discordDesktop" | "suncordDesktop" | "desktop" | "dev", string> = {
-        desktop: t("Discord Desktop app or Suncord Desktop"),
+    const ExcludedReasons: Record<"web" | "discordDesktop" | "sunnycordDesktop" | "desktop" | "dev", string> = {
+        desktop: t("Discord Desktop app or Sunnycord Desktop"),
         discordDesktop: t("Discord Desktop app"),
-        suncordDesktop: t("Suncord Desktop app"),
-        web: t("Suncord Desktop app and the Web version of Discord"),
-        dev: t("Developer version of Suncord")
+        sunnycordDesktop: t("Sunnycord Desktop app"),
+        web: t("Sunnycord Desktop app and the Web version of Discord"),
+        dev: t("Developer version of Sunnycord")
     };
 
     return (
@@ -341,7 +341,7 @@ function PluginSettings() {
 
         if (isRequired) {
             const tooltipText = p.required || !depMap[p.name]
-                ? t("This plugin is required for Suncord to function.")
+                ? t("This plugin is required for Sunnycord to function.")
                 : makeDependencyList(depMap[p.name]?.filter(d => settings.plugins[d].enabled));
 
             requiredPlugins.push(

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@ import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import BadgeAPIPlugin from "@plugins/_api/badges";
 import { Devs } from "@utils/constants";
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { openInviteModal } from "@utils/discord";
 import { t, useI18n } from "@utils/i18n";
 import { LazyComponent } from "@utils/lazyReact";
@@ -41,7 +41,7 @@ import { AccountPicker, Shelf } from "./shelves";
 const settings = definePluginSettings({
     showOthers: {
         type: OptionType.BOOLEAN,
-        description: t("Show the profiles other Suncord users made with CustomProfile"),
+        description: t("Show the profiles other Sunnycord users made with CustomProfile"),
         default: true,
         onChange: () => {
             // Reading the channel starts or stops with it
@@ -94,7 +94,7 @@ function currentSharable() {
 
 const NOT_MEMBER_WARNED = "customProfile_notMemberWarned";
 
-/** Shares the saved profile with other Suncord users, and says so when it couldn't be */
+/** Shares the saved profile with other Sunnycord users, and says so when it couldn't be */
 async function shareMyProfile(myId: string, data: CustomProfileData | null) {
     const result = await publishProfile(myId, data);
     if (result === "not-member" && data) {
@@ -103,7 +103,7 @@ async function shareMyProfile(myId: string, data: CustomProfileData | null) {
         DataStore.set(NOT_MEMBER_WARNED, true).catch(() => { });
         Alerts.show({
             title: t("Only you can see this profile for now"),
-            body: t("Suncord users see each other's profiles through the Suncord Discord server. Join it and save your profile again, and everyone using Suncord sees it too."),
+            body: t("Sunnycord users see each other's profiles through the Sunnycord Discord server. Join it and save your profile again, and everyone using Sunnycord sees it too."),
             confirmText: t("Join the server"),
             cancelText: t("Not now"),
             onConfirm: () => openInviteModal(PROFILES_INVITE, PROFILES_GUILD_ID).catch(() => { })
@@ -113,9 +113,9 @@ async function shareMyProfile(myId: string, data: CustomProfileData | null) {
     } else if (result === "later") {
         // The profiles channel takes one message per person every few minutes; this save goes out when it may
         const minutes = Math.max(1, Math.ceil((sharingRetryAt() - Date.now()) / 60_000));
-        showToast(t("Saved. Other Suncord users see this change in {minutes} min.", { minutes }), Toasts.Type.MESSAGE);
+        showToast(t("Saved. Other Sunnycord users see this change in {minutes} min.", { minutes }), Toasts.Type.MESSAGE);
     } else if (result === "failed") {
-        showToast(t("Couldn't share your profile with other Suncord users. It's saved, and it's shared the next time you save."), Toasts.Type.FAILURE);
+        showToast(t("Couldn't share your profile with other Sunnycord users. It's saved, and it's shared the next time you save."), Toasts.Type.FAILURE);
     }
 }
 
@@ -130,12 +130,12 @@ const DS_ENABLED = "customProfile_enabled";
 
 const DS_PRESETS = "customProfile_presets";
 
-const LS_KEY_DATA = "SuncordCP_data";
-const LS_KEY_ENABLED = "SuncordCP_enabled";
+const LS_KEY_DATA = "SunnycordCP_data";
+const LS_KEY_ENABLED = "SunnycordCP_enabled";
 const DS_ALL_DATA = "customProfile_allData";
 const DS_ALL_ENABLED = "customProfile_allEnabled";
-const LS_ALL_DATA = "SuncordCP_allData";
-const LS_ALL_ENABLED = "SuncordCP_allEnabled";
+const LS_ALL_DATA = "SunnycordCP_allData";
+const LS_ALL_ENABLED = "SunnycordCP_allEnabled";
 
 let storedData: CustomProfileData = {};
 let isEnabled = false;
@@ -184,7 +184,7 @@ let allAccountsEnabled: Record<string, boolean> = {};
 // Saved presets, by account id
 let allPresetsData: Record<string, SavedPreset[]> = {};
 
-const LS_PRESETS = "SuncordCP_presets";
+const LS_PRESETS = "SunnycordCP_presets";
 
 function rememberProfile(userId: string, badges?: any[]) {
     if (!userId) return;
@@ -475,7 +475,7 @@ let _avatarPatchApplied = false;
 function applyAvatarPatchEarly() {
     if (_avatarPatchApplied) return;
     try {
-        const IU = (window as any).Suncord?.Webpack?.findByProps?.("getUserAvatarURL");
+        const IU = (window as any).Sunnycord?.Webpack?.findByProps?.("getUserAvatarURL");
         if (!IU?.getUserAvatarURL) return;
         const orig = IU.getUserAvatarURL;
         IU.getUserAvatarURL = function (user: any, ...args: any[]) {
@@ -1032,7 +1032,7 @@ function forceAccountPanelRerender() {
         try { (UserStore as any)?.emitChange?.(); } catch { }
         try { (UserProfileStore as any)?.emitChange?.(); } catch { }
         try {
-            const MAS = (window as any).Suncord?.Webpack?.findByProps?.("getUsers", "getValidUsers");
+            const MAS = (window as any).Sunnycord?.Webpack?.findByProps?.("getUsers", "getValidUsers");
             MAS?.emitChange?.();
         } catch { }
         if (isEnabled) startDomObserver();
@@ -1047,7 +1047,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     const shop = useShopCollectibles();
     const nameFonts = React.useMemo(() => enumEntries(() => DisplayNameFonts), []);
     const nameEffects = React.useMemo(() => enumEntries(() => DisplayNameEffects), []);
-    // The shop's decorations, then the ones it no longer sells that Suncord still knows
+    // The shop's decorations, then the ones it no longer sells that Sunnycord still knows
     const decorations = React.useMemo(() => {
         const seen = new Set<string>();
         return [...shop.byType[CollectibleType.AVATAR_DECORATION].map(dec => ({ id: dec.skuId, label: dec.name })), ...AVATAR_DECORATIONS]
@@ -1064,13 +1064,13 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     const oldName = data.oldName ?? "";
     const accounts = React.useMemo(() => {
         try {
-            const MAS = (window as any).Suncord?.Webpack?.findByProps?.("getUsers", "getValidUsers");
+            const MAS = (window as any).Sunnycord?.Webpack?.findByProps?.("getUsers", "getValidUsers");
             if (MAS?.getUsers) {
                 const users = MAS.getUsers();
                 if (Array.isArray(users) && users.length > 0) return users;
             }
 
-            const internalStore = (window as any).Suncord?.Webpack?.findStore?.("MultiAccountStore");
+            const internalStore = (window as any).Sunnycord?.Webpack?.findStore?.("MultiAccountStore");
             if (internalStore?.getUsers) {
                 const users = internalStore.getUsers();
                 if (Array.isArray(users) && users.length > 0) return users;
@@ -1238,7 +1238,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     const accentHex = data.accentColor != null ? `#${data.accentColor.toString(16).padStart(6, "0")}` : "";
 
     return (
-        <ModalRoot {...rootProps} className={SUNCORD_THEME} size="medium">
+        <ModalRoot {...rootProps} className={SUNNYCORD_THEME} size="medium">
             <ModalHeader separator={false}>
                 <div className="cp-header">
                     <EditIcon size={16} />
@@ -1255,7 +1255,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             <ModalContent className="cp-content">
                 <div className="ec-modal-marker" hidden />
                 {/* A viewing choice, not part of the profile: applies at once, without Save */}
-                <Toggle label={t("Show the profiles other Suncord users made with CustomProfile")} checked={showOthers} onChange={v => settings.store.showOthers = v} />
+                <Toggle label={t("Show the profiles other Sunnycord users made with CustomProfile")} checked={showOthers} onChange={v => settings.store.showOthers = v} />
                 <div className="cp-divider" />
                 <Field label={t("Username")} value={data.username ?? ""} placeholder="my_username_00" onChange={v => set("username", v)} />
                 <Field label={t("Display name")} value={data.globalName ?? ""} placeholder={t("My Name")} onChange={v => set("globalName", v)} />
@@ -1325,7 +1325,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                 <SectionLabel>{t("Display name style")}</SectionLabel>
                 <DisplayNameStylePicker
                     value={data.displayNameStyles}
-                    previewName={data.globalName || UserStore.getCurrentUser()?.globalName || UserStore.getCurrentUser()?.username || "Suncord"}
+                    previewName={data.globalName || UserStore.getCurrentUser()?.globalName || UserStore.getCurrentUser()?.username || "Sunnycord"}
                     fonts={nameFonts}
                     effects={nameEffects}
                     onChange={setNameStyles}
@@ -1359,7 +1359,7 @@ function CustomProfileButton() {
 export default definePlugin({
     name: "CustomProfile",
     enabledByDefault: true,
-    description: t("Visually customize your Discord profile (username, PFP, banner, badges, bio...). Other Suncord users see it too."),
+    description: t("Visually customize your Discord profile (username, PFP, banner, badges, bio...). Other Sunnycord users see it too."),
     authors: [Devs.rootpoi],
     dependencies: ["HeaderBarAPI", "ContextMenuAPI"],
     settings,
@@ -1707,7 +1707,7 @@ export default definePlugin({
         } catch { }
 
         try {
-            const UU = (Suncord as any).Webpack?.findByProps?.("useName", "getGlobalName");
+            const UU = (Sunnycord as any).Webpack?.findByProps?.("useName", "getGlobalName");
             if (UU && !UU._cp_name_hook) {
                 if (UU.getName) {
                     const orig = UU.getName.bind(UU);
@@ -1801,7 +1801,7 @@ export default definePlugin({
         } catch { }
 
         try {
-            const WP = (Suncord as any).Webpack;
+            const WP = (Sunnycord as any).Webpack;
             const MAS = WP?.findByProps?.("getUsers", "getValidUsers", "getHasLoggedInAccounts");
             if (MAS && !MAS._cp_perfect_hook) {
                 const plugin = this;
@@ -1870,7 +1870,7 @@ export default definePlugin({
         } catch { }
 
         try {
-            const decoMod = (Suncord as any).Webpack?.findByProps?.("getAvatarDecorationURL");
+            const decoMod = (Sunnycord as any).Webpack?.findByProps?.("getAvatarDecorationURL");
             if (decoMod?.getAvatarDecorationURL && !decoMod._cp_deco_hook) {
                 const origDeco = decoMod.getAvatarDecorationURL.bind(decoMod);
                 decoMod.getAvatarDecorationURL = (opts: any) => {

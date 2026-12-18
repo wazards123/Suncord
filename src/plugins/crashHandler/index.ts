@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -72,7 +72,7 @@ export default definePlugin({
         // Discord's log file (renderer_js.log) keeps only the first line of an error, so the stacks go in as text
         try {
             const { error, info } = errorState ?? {};
-            console.error(`[Suncord] Discord crashed: ${error?.stack ?? error}\nComponent stack:${info?.componentStack ?? " none"}`);
+            console.error(`[Sunnycord] Discord crashed: ${error?.stack ?? error}\nComponent stack:${info?.componentStack ?? " none"}`);
         } catch { }
         _this.setState(errorState);
 
@@ -89,7 +89,7 @@ export default definePlugin({
                         showNotification({
                             color: "#eed202",
                             title: t("Whoops, Discord tripped!"),
-                            body: t("Discord tripped twice in a row, so Suncord is letting it rest this time. Press Ctrl+R if anything looks stuck."),
+                            body: t("Discord tripped twice in a row, so Sunnycord is letting it rest this time. Press Ctrl+R if anything looks stuck."),
                             noPersist: true
                         });
                     } catch { }
@@ -105,7 +105,7 @@ export default definePlugin({
             try {
                 if (!hasCrashedOnce) {
                     hasCrashedOnce = true;
-                    maybePromptToUpdate(t("Discord just tripped, but good news: a fresh Suncord update might fix it! Want to update now?"), true);
+                    maybePromptToUpdate(t("Discord just tripped, but good news: a fresh Sunnycord update might fix it! Want to update now?"), true);
                 }
             } catch { }
 
@@ -124,7 +124,7 @@ export default definePlugin({
             showNotification({
                 color: "#eed202",
                 title: t("Whoops, Discord tripped!"),
-                body: t("Hang on, Suncord is helping it back up..."),
+                body: t("Hang on, Sunnycord is helping it back up..."),
                 noPersist: true
             });
         } catch { }

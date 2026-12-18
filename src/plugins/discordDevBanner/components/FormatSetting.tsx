@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@ import { makeDevBanner, settings, settingVariables } from ".";
 
 export function FormatSetting(setValue) {
     const { format } = settings.store;
-    const [state, setState] = useState(format ?? "{buildChannel} {buildNumber} ({buildHash}) | {suncordName} {suncordVersion} ({suncordHash})");
+    const [state, setState] = useState(format ?? "{buildChannel} {buildNumber} ({buildHash}) | {sunnycordName} {sunnycordVersion} ({sunnycordHash})");
     const [error, setError] = useState<string | null>(null);
 
     function handleChange(newValue) {
@@ -40,7 +40,7 @@ export function FormatSetting(setValue) {
                 className="vc-discord-dev-banner-input"
                 value={state}
                 onChange={e => handleChange(e.target.value)}
-                placeholder={t("{buildChannel} {buildNumber} ({buildHash}) | {suncordName} {suncordVersion} ({suncordHash})")}
+                placeholder={t("{buildChannel} {buildNumber} ({buildHash}) | {sunnycordName} {sunnycordVersion} ({sunnycordHash})")}
                 rows={1}
                 ref={el => {
                     if (el) {

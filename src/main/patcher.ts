@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ import { preOpenRenderer } from "./preOpenRenderer";
 import { RendererSettings } from "./settings";
 import { DATA_DIR, IS_VANILLA } from "./utils/constants";
 
-console.info("[Suncord] Starting up...");
+console.info("[Sunnycord] Starting up...");
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 
@@ -162,7 +162,7 @@ if (!IS_VANILLA) {
     app.commandLine.appendSwitch("disable-renderer-backgrounding");
     app.commandLine.appendSwitch("disable-background-timer-throttling");
     // Opt-in: GPU rasterization moves painting into the GPU process. It can be smoother on some GPUs, but costs
-    // 50-80 MB more memory there, so by default Suncord leaves Chromium's own choice alone like Discord does.
+    // 50-80 MB more memory there, so by default Sunnycord leaves Chromium's own choice alone like Discord does.
     // Chromium's GPU blocklist still applies; forcing zero-copy or native GPU memory buffers is never done.
     if (settings.gpuRasterization) {
         app.commandLine.appendSwitch("enable-gpu-rasterization");
@@ -173,7 +173,7 @@ if (!IS_VANILLA) {
     // compiled from scratch every time. Node checks each entry against the file's contents, so an update only
     // recompiles what changed. Window processes don't write one, so this is the main process only.
     // DATA_DIR, not the folder above: Discord only moves userData to DISCORD_USER_DATA_DIR once its bundle runs
-    const cacheDir = process.env.SUNCORD_COMPILE_CACHE = join(DATA_DIR, "compile-cache");
+    const cacheDir = process.env.SUNNYCORD_COMPILE_CACHE = join(DATA_DIR, "compile-cache");
     try {
         // Each Discord update installs to a new app-* folder, so its entries would pile up. Start over on each one
         const stamp = join(cacheDir, "discord-install");
@@ -189,13 +189,13 @@ if (!IS_VANILLA) {
         enableCompileCache(cacheDir);
     } catch { }
 } else {
-    console.info("[Suncord] Running in vanilla mode. Not loading Suncord");
+    console.info("[Sunnycord] Running in vanilla mode. Not loading Sunnycord");
 }
 
-console.info("[Suncord] Loading original Discord app.asar");
+console.info("[Sunnycord] Loading original Discord app.asar");
 require(require.main!.filename);
 
-if (process.env.SUNCORD_COMPILE_CACHE) {
+if (process.env.SUNNYCORD_COMPILE_CACHE) {
     // Discord quits without giving Node the chance to write the cache on exit. Write it once its bundle has loaded,
     // and again after the modules it loads once it's up
     const flush = () => {

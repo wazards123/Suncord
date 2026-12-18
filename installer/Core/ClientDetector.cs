@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     /// <summary>Settings on disk that belong to another client.</summary>
     public sealed class SettingsSource
@@ -57,7 +57,7 @@ namespace SuncordInstaller.Core
     {
         public List<DiscordInstall> Installs { get; set; }
         public List<DetectedClient> Clients { get; set; }
-        public bool SuncordHasSettings { get; set; }
+        public bool SunnycordHasSettings { get; set; }
 
         public DetectionResult()
         {
@@ -65,9 +65,9 @@ namespace SuncordInstaller.Core
             Clients = new List<DetectedClient>();
         }
 
-        public bool SuncordInstalled
+        public bool SunnycordInstalled
         {
-            get { foreach (var i in Installs) if (i.HasSuncord) return true; return false; }
+            get { foreach (var i in Installs) if (i.HasSunnycord) return true; return false; }
         }
 
         public List<DetectedClient> MigrationSources
@@ -150,7 +150,7 @@ namespace SuncordInstaller.Core
             DetectedClient unknown;
             if (byId.TryGetValue(ModCatalog.Unknown.Id, out unknown)) result.Clients.Add(unknown);
 
-            result.SuncordHasSettings = File.Exists(paths.SettingsFile);
+            result.SunnycordHasSettings = File.Exists(paths.SettingsFile);
             return result;
         }
 

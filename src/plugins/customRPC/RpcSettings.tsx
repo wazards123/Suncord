@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,7 +11,7 @@ import { Divider } from "@components/Divider";
 import { Heading } from "@components/Heading";
 import { resolveError } from "@components/settings/tabs/plugins/components/Common";
 import { debounce } from "@shared/debounce";
-import { ActivityType } from "@suncord/discord-types/enums";
+import { ActivityType } from "@sunnycord/discord-types/enums";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { Select, Text, TextInput, useState } from "@webpack/common";

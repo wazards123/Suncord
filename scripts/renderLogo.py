@@ -1,5 +1,5 @@
-"""Renders the Suncord sun logo (same pixel grid as PANDA_ROWS in src/components/settings/SpecialCard.tsx)
-to assets/app_logo.png, assets/app_icon.ico, browser/icon.png and assets/suncord_logo.svg. Stdlib only."""
+"""Renders the Sunnycord sun logo (same pixel grid as PANDA_ROWS in src/components/settings/SpecialCard.tsx)
+to assets/app_logo.png, assets/app_icon.ico, browser/icon.png and assets/sunnycord_logo.svg. Stdlib only."""
 import pathlib, struct, zlib
 
 ROWS = [
@@ -90,7 +90,7 @@ def banner() -> str:
 <g>{rings}</g>
 <g>{dots}</g>
 <g shape-rendering="crispEdges">{sun}</g>
-<text x="482" y="188" {font} font-size="112" font-weight="800" letter-spacing="-3" fill="url(#word)">Suncord</text>
+<text x="482" y="188" {font} font-size="112" font-weight="800" letter-spacing="-3" fill="url(#word)">Sunnycord</text>
 <text x="488" y="236" {font} font-size="28" font-weight="500" fill="#D9C3A8">Your Discord, in the sun.</text>
 {chips}
 </svg>
@@ -102,5 +102,5 @@ root = pathlib.Path(__file__).resolve().parent.parent
 (root / "assets/app_logo.png").write_bytes(png(512))
 (root / "assets/app_icon.ico").write_bytes(ico([16, 32, 48, 64, 128, 256]))
 (root / "browser/icon.png").write_bytes(png(128))
-(root / "assets/suncord_logo.svg").write_text(svg())
+(root / "assets/sunnycord_logo.svg").write_text(svg())
 print("logo written")

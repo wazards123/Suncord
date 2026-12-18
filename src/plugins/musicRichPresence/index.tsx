@@ -1,5 +1,5 @@
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Sofia Lima
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ import { Card } from "@components/Card";
 import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
-import { Activity, ActivityAssets, ActivityButton } from "@suncord/discord-types";
-import { ActivityFlags, ActivityStatusDisplayType, ActivityType } from "@suncord/discord-types/enums";
+import { Activity, ActivityAssets, ActivityButton } from "@sunnycord/discord-types";
+import { ActivityFlags, ActivityStatusDisplayType, ActivityType } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { promptToRestart } from "@utils/promptToRestart";
@@ -247,7 +247,7 @@ function CustomInstanceAboutComponent() {
 
     const [cspAllowed] = useAwaiter(async () => {
         if (!instanceAPIBaseUrl || !instanceBaseURL) return true;
-        return await SuncordNative.csp.isDomainAllowed(instanceAPIBaseUrl, ["connect-src"]) && await SuncordNative.csp.isDomainAllowed(instanceBaseURL, ["connect-src"]);
+        return await SunnycordNative.csp.isDomainAllowed(instanceAPIBaseUrl, ["connect-src"]) && await SunnycordNative.csp.isDomainAllowed(instanceBaseURL, ["connect-src"]);
     }, { fallbackValue: true, deps: [instanceAPIBaseUrl, instanceBaseURL, signal] });
 
     if (!instanceAPIBaseUrl || !instanceBaseURL)
@@ -261,15 +261,15 @@ function CustomInstanceAboutComponent() {
     if (!cspAllowed)
         return (
             <Card variant="warning">
-                <Heading tag="h5">{t("Allow Suncord to connect to ListenBrainz instance")}</Heading>
-                <Paragraph>{t("To use your custom ListenBrainz instance, you must first allow Suncord to connect to it.")}</Paragraph>
+                <Heading tag="h5">{t("Allow Sunnycord to connect to ListenBrainz instance")}</Heading>
+                <Paragraph>{t("To use your custom ListenBrainz instance, you must first allow Sunnycord to connect to it.")}</Paragraph>
                 <Button
                     size="small"
                     className={Margins.top8}
                     variant="secondary"
                     onClick={async () => {
                         for (const host of [instanceAPIBaseUrl, instanceBaseURL]) {
-                            const res = await SuncordNative.csp.requestAddOverride(host, ["connect-src"], "MusicRichPresence");
+                            const res = await SunnycordNative.csp.requestAddOverride(host, ["connect-src"], "MusicRichPresence");
                             if (!res) return;
                         }
                         forceUpdate();

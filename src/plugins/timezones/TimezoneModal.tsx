@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import * as DataStore from "@api/DataStore";
 import { HeadingSecondary } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
 import { SearchableSelect, useEffect, useMemo, useState } from "@webpack/common";
@@ -71,7 +71,7 @@ export function SetTimezoneModal({ userId, modalProps, database }: { userId: str
     }
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={t("Timezones")}
@@ -90,6 +90,6 @@ export function SetTimezoneModal({ userId, modalProps, database }: { userId: str
                     onChange={v => setCurrentValue(v)}
                 />
             </section>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

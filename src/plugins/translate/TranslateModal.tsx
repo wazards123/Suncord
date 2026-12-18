@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
 import { Forms, openModal, SearchableSelect, useMemo } from "@webpack/common";
@@ -65,7 +65,7 @@ function AutoTranslateToggle() {
 
 function TranslateModal({ rootProps }: { rootProps: RenderModalProps; }) {
     return (
-        <SuncordModal
+        <SunnycordModal
             {...rootProps}
             title={t("Translate")}
         >
@@ -80,7 +80,7 @@ function TranslateModal({ rootProps }: { rootProps: RenderModalProps; }) {
             <Divider className={Margins.bottom16} />
 
             <AutoTranslateToggle />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

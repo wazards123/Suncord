@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { ChatBarButton, ChatBarButtonFactory } from "@api/ChatButtons";
 import { addContextMenuPatch, removeContextMenuPatch } from "@api/ContextMenu";
-import type { Message } from "@suncord/discord-types";
+import type { Message } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t as translateText } from "@utils/i18n";
 import definePlugin from "@utils/types";
@@ -215,7 +215,7 @@ function DecryptionAccessory({ message }: { message: Message; }) {
     const [decrypted, setDecrypted] = useState<string>();
 
     useEffect(() => {
-        if ((message as any).suncordEmbeddedBy) return;
+        if ((message as any).sunnycordEmbeddedBy) return;
         DecryptionSetters.set(message.id, setDecrypted);
         return () => void DecryptionSetters.delete(message.id);
     }, []);

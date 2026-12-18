@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { User } from "@suncord/discord-types";
+import { User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { getCurrentChannel } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -114,7 +114,7 @@ export default definePlugin({
         }
 
         const currentChannel = getCurrentChannel();
-        if (currentChannel?.getGuildId() == null || !UserProfile.$$suncordGetWrappedComponent()) {
+        if (currentChannel?.getGuildId() == null || !UserProfile.$$sunnycordGetWrappedComponent()) {
             return originalRenderPopout();
         }
 

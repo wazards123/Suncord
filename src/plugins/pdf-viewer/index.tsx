@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { OpenExternalIcon } from "@components/Icons";
-import { Message, MessageAttachment } from "@suncord/discord-types";
+import { Message, MessageAttachment } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -16,7 +16,7 @@ import { Tooltip, useEffect, useMemo, useRef, useState } from "@webpack/common";
 
 import managedStyle from "./styles.css?managed";
 
-const Native = SuncordNative.pluginHelpers.PdfViewer as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.PdfViewer as PluginNative<typeof import("./native")>;
 const logger = new Logger("PdfViewer");
 
 const PDFJS_VERSION = "3.11.174";
@@ -505,7 +505,7 @@ function Preview({ attachment }: { attachment: MessageAttachment; }) {
                     {open ? <EyeClosed /> : <EyeOpen />}
                 </IconBtn>
 
-                <IconBtn label={t("Open in browser")} onClick={() => SuncordNative.native.openExternal(attachment.url)}>
+                <IconBtn label={t("Open in browser")} onClick={() => SunnycordNative.native.openExternal(attachment.url)}>
                     <OpenExternalIcon height={18} width={18} />
                 </IconBtn>
             </div>

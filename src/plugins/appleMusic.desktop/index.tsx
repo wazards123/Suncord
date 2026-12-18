@@ -1,19 +1,19 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Paragraph } from "@components/Paragraph";
-import { Activity, ActivityAssets, ActivityButton } from "@suncord/discord-types";
-import { ActivityFlags, ActivityStatusDisplayType, ActivityType } from "@suncord/discord-types/enums";
+import { Activity, ActivityAssets, ActivityButton } from "@sunnycord/discord-types";
+import { ActivityFlags, ActivityStatusDisplayType, ActivityType } from "@sunnycord/discord-types/enums";
 import { Devs, IS_MAC } from "@utils/constants";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType, PluginNative, ReporterTestable } from "@utils/types";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 
-const Native = SuncordNative.pluginHelpers.AppleMusicRichPresence as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.AppleMusicRichPresence as PluginNative<typeof import("./native")>;
 
 export interface TrackData {
     name: string;

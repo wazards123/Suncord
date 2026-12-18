@@ -13,7 +13,7 @@
     position: relative;
 }
 
-/* Suncord cards: the installer's night-blue palette, with one accent colour per card */
+/* Sunnycord cards: the installer's night-blue palette, with one accent colour per card */
 .ec-card-root {
     --ec-card-accent: #ffd27a;
 

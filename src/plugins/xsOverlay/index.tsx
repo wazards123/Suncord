@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
-import type { Channel, Embed, GuildMember, MessageAttachment, User } from "@suncord/discord-types";
+import type { Channel, Embed, GuildMember, MessageAttachment, User } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -180,7 +180,7 @@ let socket: WebSocket;
 async function start() {
     if (socket) socket.close();
     const port = settings.store.webSocketPort ?? 42070;
-    socket = new WebSocket(`ws://127.0.0.1:${port}/?client=Suncord`);
+    socket = new WebSocket(`ws://127.0.0.1:${port}/?client=Sunnycord`);
     // Reject with a readable error instead of a bare Event when XSOverlay isn't running
     const notReachable = () => new Error(`Could not connect to XSOverlay on port ${port}. Is XSOverlay running?`);
     return new Promise((resolve, reject) => {
@@ -190,7 +190,7 @@ async function start() {
     });
 }
 
-const Native = SuncordNative.pluginHelpers.XSOverlay as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.XSOverlay as PluginNative<typeof import("./native")>;
 
 export default definePlugin({
     name: "XSOverlay",
@@ -347,7 +347,7 @@ function sendMsgNotif(titleString: string, content: string, message: Message) {
                 content,
                 useBase64Icon: true,
                 icon: result,
-                sourceApp: "Suncord"
+                sourceApp: "Sunnycord"
             };
 
             sendToOverlay(msgData);
@@ -366,7 +366,7 @@ function sendOtherNotif(content: string, titleString: string) {
         content,
         useBase64Icon: false,
         icon: "default",
-        sourceApp: "Suncord"
+        sourceApp: "Sunnycord"
     };
     sendToOverlay(msgData);
 }
@@ -377,7 +377,7 @@ async function sendToOverlay(notif: NotificationObject) {
         return;
     }
     const apiObject: ApiObject = {
-        sender: "Suncord",
+        sender: "Sunnycord",
         target: "xsoverlay",
         command: "SendNotification",
         jsonData: JSON.stringify(notif),

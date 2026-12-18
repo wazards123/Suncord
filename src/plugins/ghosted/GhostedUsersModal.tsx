@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
-import { Channel, RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Channel, RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { findByPropsLazy, findComponentByCodeLazy } from "@webpack";
@@ -83,7 +83,7 @@ export function GhostedUsersModal({ modalProps, ghostedChannels: initialChannels
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="md"
             title={`Ghosted Users (${ghostedChannels.length})`}
@@ -143,6 +143,6 @@ export function GhostedUsersModal({ modalProps, ghostedChannels: initialChannels
                     })
                 )}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

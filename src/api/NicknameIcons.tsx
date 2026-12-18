@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordOnly } from "@api/SuncordVisibility";
+import { SunnycordOnly } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Logger } from "@utils/Logger";
 import { ReactNode } from "react";
@@ -37,5 +37,5 @@ export function removeNicknameIcon(id: string) {
 export function _renderIcons(props: NicknameIconProps) {
     return Array.from(nicknameIcons)
         .sort((a, b) => b[1].priority - a[1].priority)
-        .map(([id, { factory: NicknameIcon }]) => <SuncordOnly key={id}><NicknameIcon {...props} /></SuncordOnly>);
+        .map(([id, { factory: NicknameIcon }]) => <SunnycordOnly key={id}><NicknameIcon {...props} /></SunnycordOnly>);
 }

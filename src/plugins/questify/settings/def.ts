@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { QuestRewardType, QuestTaskType } from "@suncord/discord-types/enums";
+import { QuestRewardType, QuestTaskType } from "@sunnycord/discord-types/enums";
 
 export type QuestButtonDisplayMode = "always" | "unclaimed" | "never";
 export type QuestButtonIndicatorMode = "pill" | "badge" | "both" | "none";

@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import * as DataStore from "@api/DataStore";
 import { Settings } from "@api/Settings";
-import { openNotificationSettingsModal } from "@components/settings/tabs/suncord/NotificationSettings";
-import { RenderModalProps } from "@suncord/discord-types";
+import { openNotificationSettingsModal } from "@components/settings/tabs/sunnycord/NotificationSettings";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";
 import { useAwaiter } from "@utils/react";

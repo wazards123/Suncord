@@ -1,21 +1,21 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { CommandArgument, CommandContext, CommandOption } from "@suncord/discord-types";
+import { CommandArgument, CommandContext, CommandOption } from "@sunnycord/discord-types";
 import { Logger } from "@utils/Logger";
 import { makeCodeblock } from "@utils/text";
 
 import { sendBotMessage } from "./commandHelpers";
-import { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType, SuncordCommand } from "./types";
+import { ApplicationCommandInputType, ApplicationCommandOptionType, ApplicationCommandType, SunnycordCommand } from "./types";
 
 export * from "./commandHelpers";
 export * from "./types";
 
-export let BUILT_IN: SuncordCommand[];
-export const commands = {} as Record<string, SuncordCommand>;
+export let BUILT_IN: SunnycordCommand[];
+export const commands = {} as Record<string, SunnycordCommand>;
 
 // hack for plugins being evaluated before we can grab these from webpack
 const OptPlaceholder = Symbol("OptionalMessageOption") as any as CommandOption;
@@ -38,7 +38,7 @@ export let RequiredMessageOption: CommandOption = ReqPlaceholder;
 // Add this offset to every added command to keep them unique
 let commandIdOffset: number;
 
-export const _init = function (cmds: SuncordCommand[]) {
+export const _init = function (cmds: SunnycordCommand[]) {
     try {
         BUILT_IN = cmds;
         OptionalMessageOption = cmds.find(c => (c.untranslatedName || c.displayName) === "shrug")!.options![0];
@@ -51,12 +51,12 @@ export const _init = function (cmds: SuncordCommand[]) {
 } as never;
 
 /** Discord's short list of commands, with every plugin command added */
-export const _withSuncord = function (short: SuncordCommand[], all: SuncordCommand[]) {
-    return short.concat(all.filter(c => c.isSuncordCommand));
+export const _withSunnycord = function (short: SunnycordCommand[], all: SunnycordCommand[]) {
+    return short.concat(all.filter(c => c.isSunnycordCommand));
 } as never;
 
-export const _handleCommand = function (cmd: SuncordCommand, args: CommandArgument[], ctx: CommandContext) {
-    if (!cmd.isSuncordCommand)
+export const _handleCommand = function (cmd: SunnycordCommand, args: CommandArgument[], ctx: CommandContext) {
+    if (!cmd.isSunnycordCommand)
         return cmd.execute(args, ctx);
 
     const handleError = (err: any) => {
@@ -68,7 +68,7 @@ export const _handleCommand = function (cmd: SuncordCommand, args: CommandArgume
         sendBotMessage(ctx.channel.id, {
             content: `${msg}:\n${makeCodeblock(reason)}`,
             author: {
-                username: "Suncord"
+                username: "Sunnycord"
             }
         });
     };
@@ -86,7 +86,7 @@ export const _handleCommand = function (cmd: SuncordCommand, args: CommandArgume
  * Prepare a Command Option for Discord by filling missing fields
  * @param opt
  */
-export function prepareOption<O extends CommandOption | SuncordCommand>(opt: O): O {
+export function prepareOption<O extends CommandOption | SunnycordCommand>(opt: O): O {
     opt.displayName ||= opt.name;
     opt.displayDescription ||= opt.description;
     opt.options?.forEach((opt, i, opts) => {
@@ -103,7 +103,7 @@ export function prepareOption<O extends CommandOption | SuncordCommand>(opt: O):
 // Yes, Discord registers individual commands for each subcommand
 // TODO: This probably doesn't support nested subcommands. If that is ever needed,
 // investigate
-function registerSubCommands(cmd: SuncordCommand, plugin: string) {
+function registerSubCommands(cmd: SunnycordCommand, plugin: string) {
     cmd.options?.forEach(o => {
         if (o.type !== ApplicationCommandOptionType.SUB_COMMAND)
             throw new Error("When specifying sub-command options, all options must be sub-commands.");
@@ -126,7 +126,7 @@ function registerSubCommands(cmd: SuncordCommand, plugin: string) {
     });
 }
 
-export function registerCommand<C extends SuncordCommand>(command: C, plugin: string) {
+export function registerCommand<C extends SunnycordCommand>(command: C, plugin: string) {
     if (!BUILT_IN) {
         console.warn(
             "[CommandsAPI]",
@@ -139,7 +139,7 @@ export function registerCommand<C extends SuncordCommand>(command: C, plugin: st
     if (BUILT_IN.some(c => c.name === command.name))
         throw new Error(`Command '${command.name}' already exists.`);
 
-    command.isSuncordCommand = true;
+    command.isSunnycordCommand = true;
     command.untranslatedName ??= command.name;
     command.untranslatedDescription ??= command.description;
     command.id ??= `-${BUILT_IN.length + commandIdOffset + 1}`;
@@ -165,7 +165,7 @@ export function unregisterCommand(name: string) {
     // because they already existed
     let removed = false;
     for (let i = BUILT_IN.length - 1; i >= 0; i--) {
-        const cmd = BUILT_IN[i] as SuncordCommand & { rootCommand?: SuncordCommand; };
+        const cmd = BUILT_IN[i] as SunnycordCommand & { rootCommand?: SunnycordCommand; };
         if (cmd.name !== name && cmd.rootCommand?.name !== name) continue;
 
         BUILT_IN.splice(i, 1);

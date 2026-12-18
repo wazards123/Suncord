@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,12 +7,12 @@
 import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { settings } from "@plugins/voiceMessageTranscriber.desktop/settings";
 import { decodeAudio, fetchVoiceMessage } from "@plugins/voiceMessageTranscriber.desktop/utils/audio";
 import { cl, formatTranscript } from "@plugins/voiceMessageTranscriber.desktop/utils/misc";
 import { TranscriptionJob, TranscriptionResult } from "@plugins/voiceMessageTranscriber.desktop/utils/worker";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { copyToClipboard } from "@utils/clipboard";
 import { t } from "@utils/i18n";
 import { useEffect, useRef, useState } from "@webpack/common";
@@ -96,7 +96,7 @@ export function TranscriptionModal(props: { modalProps: RenderModalProps, src: s
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="md"
             title={options.task === "translate" ? "Voice Message Translation" : "Voice Message Transcription"}
@@ -143,6 +143,6 @@ export function TranscriptionModal(props: { modalProps: RenderModalProps, src: s
                     </Flex>
                 )}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

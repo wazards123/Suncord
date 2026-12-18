@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingTertiary } from "@components/Heading";
 import { cl, getGuildPermissionSpecMap, getSortedRolesForMember, sortUserRoles } from "@plugins/permissionsViewer/utils";
-import type { Guild, GuildMember, RoleOrUserPermission } from "@suncord/discord-types";
-import { PermissionOverwriteType } from "@suncord/discord-types/enums";
+import type { Guild, GuildMember, RoleOrUserPermission } from "@sunnycord/discord-types";
+import { PermissionOverwriteType } from "@sunnycord/discord-types/enums";
 import { getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

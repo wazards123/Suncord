@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Button as NewButton } from "@components/Button";
 import { Flex } from "@components/Flex";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Decoration, getPresets, Preset } from "@plugins/decor/lib/api";
 import { GUILD_ID, INVITE_KEY } from "@plugins/decor/lib/constants";
 import { useAuthorizationStore } from "@plugins/decor/lib/stores/AuthorizationStore";
@@ -19,7 +19,7 @@ import DecorationGridCreate from "@plugins/decor/ui/components/DecorationGridCre
 import DecorationGridNone from "@plugins/decor/ui/components/DecorationGridNone";
 import DecorDecorationGridDecoration from "@plugins/decor/ui/components/DecorDecorationGridDecoration";
 import SectionedGridList from "@plugins/decor/ui/components/SectionedGridList";
-import { RenderModalProps, User } from "@suncord/discord-types";
+import { RenderModalProps, User } from "@sunnycord/discord-types";
 import { copyWithToast, openInviteModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
@@ -136,7 +136,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
         }))
     ] as Section[];
 
-    return <SuncordModal
+    return <SunnycordModal
         {...props}
         title={t("Change Decoration")}
         size="lg"
@@ -263,7 +263,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
             </div>
 
         </div>
-    </SuncordModal>;
+    </SunnycordModal>;
 }
 
 export const openChangeDecorationModal = () =>

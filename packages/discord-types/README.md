@@ -2,20 +2,20 @@
 
 This package provides TypeScript types for the Webpack modules of Discord's web app.
 
-While it was primarily created for Suncord, other client mods could also benefit from this, so it is published as a standalone package!
+While it was primarily created for Sunnycord, other client mods could also benefit from this, so it is published as a standalone package!
 
 ## Installation
 
 ```bash
-npm install -D @suncord/discord-types
-yarn add -D @suncord/discord-types
-pnpm add -D @suncord/discord-types
+npm install -D @sunnycord/discord-types
+yarn add -D @sunnycord/discord-types
+pnpm add -D @sunnycord/discord-types
 ```
 
 ## Example Usage
 
 ```ts
-import type { UserStore } from "@suncord/discord-types";
+import type { UserStore } from "@sunnycord/discord-types";
 
 const userStore: UserStore = findStore("UserStore"); // findStore is up to you to implement, this library only provides types and no runtime code
 ```
@@ -24,7 +24,7 @@ const userStore: UserStore = findStore("UserStore"); // findStore is up to you t
 
 This library also exports some const enums that you can use from Typescript code:
 ```ts
-import { ApplicationCommandType } from "@suncord/discord-types/enums";
+import { ApplicationCommandType } from "@sunnycord/discord-types/enums";
 
 console.log(ApplicationCommandType.CHAT_INPUT); // 1
 ```

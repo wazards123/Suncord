@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest } from "@suncord/discord-types";
-import { QuestRewardType, QuestTaskType } from "@suncord/discord-types/enums";
+import type { Quest } from "@sunnycord/discord-types";
+import { QuestRewardType, QuestTaskType } from "@sunnycord/discord-types/enums";
 
 export type QuestIncludedTypes = Record<QuestTaskType | QuestRewardType, boolean>;
 

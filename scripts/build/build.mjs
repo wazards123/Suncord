@@ -1,6 +1,6 @@
 #!/usr/bin/node
 /*
- * Suncord, a modification for Discord's desktop app
+ * Sunnycord, a modification for Discord's desktop app
  * Copyright (c) 2022 Vendicated and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -61,16 +61,16 @@ const nodeCommonOpts = {
 
 // Startup timing marks around the renderer bundle, readable via performance.getEntriesByName
 // "use strict" must stay the first statement so the bundle keeps running in strict mode
-const rendererBanner = { js: `${banner.js}\n"use strict";performance.mark("suncord:renderer:start");` };
-const rendererFooter = s => `performance.mark("suncord:renderer:end");\n//# sourceURL=file:///${s}\n`;
+const rendererBanner = { js: `${banner.js}\n"use strict";performance.mark("sunnycord:renderer:start");` };
+const rendererFooter = s => `performance.mark("sunnycord:renderer:end");\n//# sourceURL=file:///${s}\n`;
 
-const sourceMapFooter = s => watch ? "" : `//# sourceMappingURL=suncord://${s}.js.map`;
+const sourceMapFooter = s => watch ? "" : `//# sourceMappingURL=sunnycord://${s}.js.map`;
 const sourcemap = watch ? "inline" : "external";
 
 /**
  * The native.ts of every plugin this kind of build includes. Plugins left out of it (a .dev plugin in a release, a
  * .web one on desktop) don't bring their native code either
- * @type {(kind: "discordDesktop" | "suncordDesktop") => import("esbuild").Plugin}
+ * @type {(kind: "discordDesktop" | "sunnycordDesktop") => import("esbuild").Plugin}
  */
 const globNativesPlugin = kind => ({
     name: "glob-natives-plugin",
@@ -132,7 +132,7 @@ const globNativesPlugin = kind => ({
  * The methods each plugin's native.ts exports, for the preload: the main process registers one IPC channel per method
  * under a fixed name (src/main/ipcPlugins.ts), so the preload can build its callers from this list instead of asking
  * the main process for it with a synchronous call while Discord is starting
- * @type {(kind: "discordDesktop" | "suncordDesktop") => import("esbuild").Plugin}
+ * @type {(kind: "discordDesktop" | "sunnycordDesktop") => import("esbuild").Plugin}
  */
 const nativeMethodsPlugin = kind => ({
     name: "native-methods",
@@ -195,10 +195,10 @@ const discordRendererPlugins = chunks => [
     ...commonRendererPlugins
 ];
 
-/** Suncord Desktop keeps its plugin code and translations the same way (see desktop/) */
+/** Sunnycord Desktop keeps its plugin code and translations the same way (see desktop/) */
 /** @param {import("./common.mjs").PluginChunkState} [chunks] */
 const desktopRendererPlugins = chunks => [
-    globPlugins("suncordDesktop", chunks),
+    globPlugins("sunnycordDesktop", chunks),
     externalLocalesPlugin,
     ...commonRendererPlugins
 ];
@@ -210,7 +210,7 @@ const buildConfigs = ([
         ...nodeCommonOpts,
         entryPoints: ["src/main/index.ts"],
         outfile: "dist/patcher.js",
-        footer: { js: `//# sourceURL=file:///SuncordPatcher\n${sourceMapFooter("patcher")}` },
+        footer: { js: `//# sourceURL=file:///SunnycordPatcher\n${sourceMapFooter("patcher")}` },
         sourcemap,
         plugins: [
             // @ts-ignore this is never undefined
@@ -220,31 +220,31 @@ const buildConfigs = ([
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "true",
-            IS_SUNCORD_DESKTOP: "false"
+            IS_SUNNYCORD_DESKTOP: "false"
         }
     },
     {
         ...commonOpts,
-        entryPoints: ["src/Suncord.ts"],
+        entryPoints: ["src/Sunnycord.ts"],
         outfile: "dist/renderer.js",
         format: "iife",
         target: ["esnext"],
         banner: rendererBanner,
-        footer: { js: rendererFooter("SuncordRenderer") + sourceMapFooter("renderer") },
-        globalName: "Suncord",
+        footer: { js: rendererFooter("SunnycordRenderer") + sourceMapFooter("renderer") },
+        globalName: "Sunnycord",
         sourcemap,
         plugins: discordRendererPlugins(),
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "true",
-            IS_SUNCORD_DESKTOP: "false"
+            IS_SUNNYCORD_DESKTOP: "false"
         }
     },
     {
         ...nodeCommonOpts,
         entryPoints: ["src/preload.ts"],
         outfile: "dist/preload.js",
-        footer: { js: `//# sourceURL=file:///SuncordPreload\n${sourceMapFooter("preload")}` },
+        footer: { js: `//# sourceURL=file:///SunnycordPreload\n${sourceMapFooter("preload")}` },
         sourcemap,
         plugins: [
             // @ts-ignore this is never undefined
@@ -254,68 +254,68 @@ const buildConfigs = ([
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "true",
-            IS_SUNCORD_DESKTOP: "false"
+            IS_SUNNYCORD_DESKTOP: "false"
         }
     },
 
-    // Suncord Desktop main & renderer & preload
+    // Sunnycord Desktop main & renderer & preload
     {
         ...nodeCommonOpts,
         entryPoints: ["src/main/index.ts"],
-        outfile: "dist/suncordDesktopMain.js",
-        footer: { js: `//# sourceURL=file:///SuncordDesktopMain\n${sourceMapFooter("suncordDesktopMain")}` },
+        outfile: "dist/sunnycordDesktopMain.js",
+        footer: { js: `//# sourceURL=file:///SunnycordDesktopMain\n${sourceMapFooter("sunnycordDesktopMain")}` },
         sourcemap,
         plugins: [
             ...nodeCommonOpts.plugins,
-            globNativesPlugin("suncordDesktop")
+            globNativesPlugin("sunnycordDesktop")
         ],
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "false",
-            IS_SUNCORD_DESKTOP: "true"
+            IS_SUNNYCORD_DESKTOP: "true"
         }
     },
     {
         ...commonOpts,
-        entryPoints: ["src/Suncord.ts"],
-        outfile: "dist/suncordDesktopRenderer.js",
+        entryPoints: ["src/Sunnycord.ts"],
+        outfile: "dist/sunnycordDesktopRenderer.js",
         format: "iife",
         target: ["esnext"],
         banner: rendererBanner,
-        footer: { js: rendererFooter("SuncordDesktopRenderer") + sourceMapFooter("suncordDesktopRenderer") },
-        globalName: "Suncord",
+        footer: { js: rendererFooter("SunnycordDesktopRenderer") + sourceMapFooter("sunnycordDesktopRenderer") },
+        globalName: "Sunnycord",
         sourcemap,
         plugins: desktopRendererPlugins(),
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "false",
-            IS_SUNCORD_DESKTOP: "true"
+            IS_SUNNYCORD_DESKTOP: "true"
         }
     },
     {
         ...nodeCommonOpts,
         entryPoints: ["src/preload.ts"],
-        outfile: "dist/suncordDesktopPreload.js",
-        footer: { js: `//# sourceURL=file:///SuncordPreload\n${sourceMapFooter("suncordDesktopPreload")}` },
+        outfile: "dist/sunnycordDesktopPreload.js",
+        footer: { js: `//# sourceURL=file:///SunnycordPreload\n${sourceMapFooter("sunnycordDesktopPreload")}` },
         sourcemap,
         plugins: [
             // @ts-ignore this is never undefined
             ...nodeCommonOpts.plugins,
-            nativeMethodsPlugin("suncordDesktop")
+            nativeMethodsPlugin("sunnycordDesktop")
         ],
         define: {
             ...defines,
             IS_DISCORD_DESKTOP: "false",
-            IS_SUNCORD_DESKTOP: "true"
+            IS_SUNNYCORD_DESKTOP: "true"
         }
     }
 ]);
 
 // Both desktop renderers keep the code of lazy plugins outside their script (see ./pluginChunks.mjs).
 // Watch and reporter builds keep everything in the script
-const CHUNKED_RENDERER = !watch && !IS_REPORTER && !process.env.SUNCORD_NO_PLUGIN_CHUNKS;
+const CHUNKED_RENDERER = !watch && !IS_REPORTER && !process.env.SUNNYCORD_NO_PLUGIN_CHUNKS;
 /** @type {[string, (chunks?: import("./common.mjs").PluginChunkState) => import("esbuild").Plugin[]][]} */
-const chunkedRenderers = [["dist/renderer.js", discordRendererPlugins], ["dist/suncordDesktopRenderer.js", desktopRendererPlugins]];
+const chunkedRenderers = [["dist/renderer.js", discordRendererPlugins], ["dist/sunnycordDesktopRenderer.js", desktopRendererPlugins]];
 const chunkedConfigs = CHUNKED_RENDERER ? chunkedRenderers.map(([outfile, plugins]) => /** @type {const} */ ([buildConfigs.find(c => c.outfile === outfile), plugins])) : [];
 
 await Promise.all([
@@ -331,7 +331,7 @@ await Promise.all([
 // which doubles the renderer's source memory. esbuild escapes strings but not regex literals, so write
 // such characters as \uXXXX there. The translation tables after the renderer's code never run, so they may hold any.
 if (!watch && !IS_REPORTER) {
-    for (const file of ["dist/renderer.js", "dist/patcher.js", "dist/preload.js", "dist/suncordDesktopRenderer.js", "dist/suncordDesktopMain.js", "dist/suncordDesktopPreload.js"]) {
+    for (const file of ["dist/renderer.js", "dist/patcher.js", "dist/preload.js", "dist/sunnycordDesktopRenderer.js", "dist/sunnycordDesktopMain.js", "dist/sunnycordDesktopPreload.js"]) {
         if (!await exists(file)) continue;
         const text = stripLocales(await readFile(file, "utf8"));
         const at = text.search(/[^\0-\xFF]/u);

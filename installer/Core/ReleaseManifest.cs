@@ -5,19 +5,19 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace SuncordInstaller.Core
+namespace SunnycordInstaller.Core
 {
     /// <summary>
-    /// The signed release manifest every Suncord updates from (version.json in the Suncord repository). The installer
-    /// reads it for one thing: to tell whether an Suncord it finds already installed is a release of Suncord's own
+    /// The signed release manifest every Sunnycord updates from (version.json in the Sunnycord repository). The installer
+    /// reads it for one thing: to tell whether an Sunnycord it finds already installed is a release of Sunnycord's own
     /// before leaving it in place. The payload and the key are those of src/main/updater/http.ts; nothing unsigned
     /// is trusted, and without a manifest the installer's own files are installed.
     /// </summary>
     public static class ReleaseManifest
     {
-        public const string Url = "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json";
-        /// <summary>Suncord Desktop's manifest, signed with the same key (scripts/uploadRelease.mjs)</summary>
-        public const string DesktopUrl = "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main/version.json";
+        public const string Url = "https://raw.githubusercontent.com/wazards123/Sunnycord/main/version.json";
+        /// <summary>Sunnycord Desktop's manifest, signed with the same key (scripts/uploadRelease.mjs)</summary>
+        public const string DesktopUrl = "https://raw.githubusercontent.com/Sunnycord/SunnycordDesktop/main/version.json";
         // The release signing key's public half (src/main/updater/updateKey.pem), as its DER SubjectPublicKeyInfo
         const string PublicKeyBase64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2LXmrfN492sY3eglnGfvbBbFlQGq+sF20WDPfQomETFf48BJVMj/W6Xz1EfBI2bZ3SkRzB7c4UQedG8b5RISgQ==";
         const int FetchTimeoutMs = 6000;
@@ -25,7 +25,7 @@ namespace SuncordInstaller.Core
 
         /// <summary>Where the manifest text comes from: GitHub, or in the self-tests a string of their own. Null means there is none</summary>
         public static Func<string> Fetch = () => FetchText(Url);
-        /// <summary>The same for Suncord Desktop's manifest</summary>
+        /// <summary>The same for Sunnycord Desktop's manifest</summary>
         public static Func<string> FetchDesktop = () => FetchText(DesktopUrl);
         /// <summary>The key a manifest must be signed with: the P-256 point's X then Y, 64 bytes</summary>
         public static byte[] PublicKey = PointOf(Convert.FromBase64String(PublicKeyBase64));
@@ -34,7 +34,7 @@ namespace SuncordInstaller.Core
         {
             public string Version;
             public string Hash;
-            /// <summary>Lower-case SHA-256 of the release's download: the Windows installer, or Suncord Desktop's runtime zip</summary>
+            /// <summary>Lower-case SHA-256 of the release's download: the Windows installer, or Sunnycord Desktop's runtime zip</summary>
             public string InstallerSha256;
             /// <summary>Lower-case SHA-256 of each released file, by name</summary>
             public readonly Dictionary<string, string> Assets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -74,7 +74,7 @@ namespace SuncordInstaller.Core
                 var assets = m["assets"] as List<object>;
                 if (version == null || hash == null || installerSha256 == null || signature == null || updatedAt == null || assets == null) return null;
                 // The signed text is these fields joined by line breaks, so each must keep to its own line, and the release
-                // is Suncord's files and nothing else. Kept in step with isSignedManifest in src/main/updater/http.ts
+                // is Sunnycord's files and nothing else. Kept in step with isSignedManifest in src/main/updater/http.ts
                 if (!IsToken(version) || !IsToken(hash) || !IsHash(installerSha256)) return null;
                 if (assets.Count != files.Length) return null;
 
@@ -158,7 +158,7 @@ namespace SuncordInstaller.Core
             var request = (HttpWebRequest)WebRequest.Create(url + "?t=" + DateTime.UtcNow.Ticks);
             request.Timeout = FetchTimeoutMs;
             request.ReadWriteTimeout = FetchTimeoutMs;
-            request.UserAgent = "SuncordInstaller";
+            request.UserAgent = "SunnycordInstaller";
             request.AllowAutoRedirect = false;
             using (var response = (HttpWebResponse)request.GetResponse())
             {

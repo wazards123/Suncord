@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,8 +8,8 @@ import { addStarterPacks, ApplyResult, deleteProfile, isProfileActive, previewPl
 import { getChosenPlugins } from "@api/SafeMode";
 import { PluginProfile, useSettings } from "@api/Settings";
 import { StarterPackPicker, useStarterPacks } from "@components/settings/StarterPacks";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t, useI18n } from "@utils/i18n";
 import { relaunch } from "@utils/native";
 import { openModal, showToast, TextInput, Toasts, useState } from "@webpack/common";
@@ -29,7 +29,7 @@ function NameProfileModal({ profile, onClose, transitionState }: RenderModalProp
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="sm"
@@ -43,7 +43,7 @@ function NameProfileModal({ profile, onClose, transitionState }: RenderModalProp
             <form onSubmit={e => { e.preventDefault(); save(); }}>
                 <TextInput value={name} onChange={setName} placeholder={t("Gaming, Work, Streaming...")} maxLength={40} autoFocus />
             </form>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -69,7 +69,7 @@ function SwitchProfileModal({ profile, onRestartNeeded, onClose, transitionState
     const [busy, setBusy] = useState(false);
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="sm"
@@ -92,7 +92,7 @@ function SwitchProfileModal({ profile, onRestartNeeded, onClose, transitionState
         >
             <ChangeList title={t("Turns on ({count})", { count: on.length })} names={on} />
             <ChangeList title={t("Turns off ({count})", { count: off.length })} names={off} />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -102,7 +102,7 @@ function EditProfileModal({ profile, onClose, transitionState }: RenderModalProp
     const differs = on.length + off.length > 0;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="sm"
@@ -140,7 +140,7 @@ function EditProfileModal({ profile, onClose, transitionState }: RenderModalProp
             {differs
                 ? <p className={cl("change-names")}>{t("Switching to it would turn on {on} plugins and turn off {off}.", { on: on.length, off: off.length })}</p>
                 : <p className={cl("change-names")}>{t("This is what's on right now.")}</p>}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -152,7 +152,7 @@ function StarterPacksModal({ onRestartNeeded, onClose, transitionState }: Render
     const adding = previewPluginSet([...getChosenPlugins(), ...chosen.flatMap(pack => pack.plugins)]).on;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="lg"
@@ -181,14 +181,14 @@ function StarterPacksModal({ onRestartNeeded, onClose, transitionState }: Render
                     return next;
                 })}
             />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
 /** For changes made away from the Plugins tab, which has its own restart card */
 export function promptRestart() {
     openModal(props => (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Restart to finish")}

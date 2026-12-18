@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 OpenAsar
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -28,7 +28,7 @@ async function lookupApp(applicationId: string): Promise<string> {
 let ws: WebSocket;
 export default definePlugin({
     name: "WebRichPresence (arRPC)",
-    description: "Shows the games and apps arRPC sees as your status, in the browser and in Suncord Desktop. Needs arRPC running on this computer (experimental)",
+    description: "Shows the games and apps arRPC sees as your status, in the browser and in Sunnycord Desktop. Needs arRPC running on this computer (experimental)",
     tags: ["Activity", "Utility"],
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
     reporterTestable: ReporterTestable.None,

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@ const edited = new Set<string>();
 
 function onMessageUpdate({ message }: any) {
     if (!message?.id || !message?.edited_timestamp) return;
-    const me = (Suncord as any).Webpack?.findByStoreName?.("UserStore")?.getCurrentUser?.();
+    const me = (Sunnycord as any).Webpack?.findByStoreName?.("UserStore")?.getCurrentUser?.();
     if (me && message.author?.id === me.id) {
         edited.add(message.id);
         if (edited.size > 500) {

@@ -7,4 +7,4 @@ Each record explains one decision that isn't obvious from the code: what forced 
 3. [An update must prove itself or be undone](0003-update-rollback.md)
 4. [Core code doesn't depend on plugins](0004-layers.md)
 5. [A status shown to people comes from a check that ran](0005-status-comes-from-a-check.md)
-6. [Suncord's own screens wear Suncord's colors](0006-suncord-screens-wear-suncord-colors.md)
+6. [Sunnycord's own screens wear Sunnycord's colors](0006-sunnycord-screens-wear-sunnycord-colors.md)

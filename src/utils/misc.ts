@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { User } from "@suncord/discord-types";
+import type { User } from "@sunnycord/discord-types";
 import { GuildMemberStore, IconUtils } from "@webpack/common";
 
 import { Devs, DevsById } from "./constants";
@@ -69,9 +69,9 @@ export const checkIntersecting = (el: Element) => {
 
 export const isPluginDev = (id: string) => Object.hasOwn(DevsById, id);
 
-/** Suncord's developers, a subset of the contributors */
-export const SuncordDeveloperIds: readonly string[] = [String(Devs.rootpoi.id), String(Devs.ewlle.id)];
-export const isSuncordDeveloper = (id: string) => SuncordDeveloperIds.includes(id);
+/** Sunnycord's developers, a subset of the contributors */
+export const SunnycordDeveloperIds: readonly string[] = [String(Devs.rootpoi.id), String(Devs.ewlle.id)];
+export const isSunnycordDeveloper = (id: string) => SunnycordDeveloperIds.includes(id);
 
 export function identity<T>(value: T): T {
     return value;

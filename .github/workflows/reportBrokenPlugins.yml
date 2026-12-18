@@ -24,7 +24,7 @@ permissions:
 
 jobs:
     TestPlugins:
-        if: github.repository == 'wazards123/Suncord'
+        if: github.repository == 'wazards123/Sunnycord'
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -45,7 +45,7 @@ jobs:
               run: |
                   pnpm install --frozen-lockfile
 
-            - name: Build Suncord Reporter Version
+            - name: Build Sunnycord Reporter Version
               run: pnpm buildReporter
 
             - name: Run Reporter

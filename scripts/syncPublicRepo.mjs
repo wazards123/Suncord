@@ -1,19 +1,19 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // @ts-check
 
-// Makes a release's source commit: copies this tree's committed files into the local clone of wazards123/Suncord.
+// Makes a release's source commit: copies this tree's committed files into the local clone of wazards123/Sunnycord.
 //
 //   node scripts/syncPublicRepo.mjs [--commit]
 //
-// Left out (NOT_PUBLISHED): Suncord Desktop's app, which is published from Suncord/SuncordDesktop. Kept as they are
+// Left out (NOT_PUBLISHED): Sunnycord Desktop's app, which is published from Sunnycord/SunnycordDesktop. Kept as they are
 // (PUBLIC_ONLY): what only the public repository has, the release's update files and manifest, the bundled Node, the
 // badge images and its own two workflows. A file deleted here is deleted there. --commit commits the result as
-// "Suncord <version> source"; uploadRelease.mjs then adds the release commit on top, and pushes both with --push
+// "Sunnycord <version> source"; uploadRelease.mjs then adds the release commit on top, and pushes both with --push
 
 import { execFileSync } from "child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "fs";
@@ -22,7 +22,7 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PUBLIC_REPO = process.env.SUNCORD_PUBLIC_REPO ?? join(ROOT, "..", "suncord");
+const PUBLIC_REPO = process.env.SUNNYCORD_PUBLIC_REPO ?? join(ROOT, "..", "sunnycord");
 
 const NOT_PUBLISHED = [
     "desktop/",
@@ -57,8 +57,8 @@ const commit = process.argv.includes("--commit");
 // The source commit has to match a commit here, so nothing uncommitted may be left out of it or slip into it
 if (git(ROOT, "status", "--porcelain")) fail("commit everything here first, new files included (git status isn't clean)");
 
-if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNCORD_PUBLIC_REPO`);
-if (!/\bSuncord\/Suncord(\.git)?$/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Suncord`);
+if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNNYCORD_PUBLIC_REPO`);
+if (!/\bSunnycord\/Sunnycord(\.git)?$/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Sunnycord`);
 if (git(PUBLIC_REPO, "rev-parse", "--abbrev-ref", "HEAD") !== "main") fail(`${PUBLIC_REPO} is not on the main branch`);
 if (git(PUBLIC_REPO, "status", "--porcelain", "--untracked-files=no")) fail(`${PUBLIC_REPO} has uncommitted changes`);
 // Up to date with GitHub first, so the source commit and the release commit after it push without a merge. A change
@@ -70,7 +70,7 @@ const wanted = new Set(published);
 const stale = files(PUBLIC_REPO, "ls-files").filter(path => !wanted.has(path) && !isPublicOnly(path));
 
 // The files as committed, not as the working tree has them (line endings, mostly)
-const tree = mkdtempSync(join(tmpdir(), "suncord-public-"));
+const tree = mkdtempSync(join(tmpdir(), "sunnycord-public-"));
 try {
     const archive = join(tree, "HEAD.tar");
     execFileSync("git", ["archive", "--format=tar", "-o", archive, "HEAD"], { cwd: ROOT });
@@ -94,6 +94,6 @@ console.log(`${published.length} files published, ${stale.length} removed there;
 
 if (commit && changes) {
     const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-    git(PUBLIC_REPO, "commit", "-q", "-m", `Suncord ${version} source`);
+    git(PUBLIC_REPO, "commit", "-q", "-m", `Sunnycord ${version} source`);
     console.log(git(PUBLIC_REPO, "log", "--oneline", "-1"));
 }

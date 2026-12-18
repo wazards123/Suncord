@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -16,7 +16,7 @@
  */
 
 // Must match CHUNKS_MARKER in scripts/build/pluginChunks.mjs
-export const CHUNKS_MARKER = "\n/*suncord-chunks ";
+export const CHUNKS_MARKER = "\n/*sunnycord-chunks ";
 
 export interface ChunkIndex {
     /** Byte offset (from the start of the chunk data) and byte length of each chunk */
@@ -34,7 +34,7 @@ export const CHUNK_REQUIRED = 2;
  * The last line of a renderer.js with chunks: the byte offsets where the chunk section, its data, and the translation
  * tables (or -1) start. Lets a reader take just the parts it needs
  */
-export const LAYOUT_TRAILER = /\/\*suncord-layout (\d+) (\d+) (-?\d+)\*\/\n?$/;
+export const LAYOUT_TRAILER = /\/\*sunnycord-layout (\d+) (\d+) (-?\d+)\*\/\n?$/;
 
 export interface RendererLayout {
     chunksAt: number;
@@ -44,10 +44,10 @@ export interface RendererLayout {
 }
 
 /**
- * The renderer file next to the preload: renderer.js in Discord's app, suncordDesktopRenderer.js in Suncord Desktop.
+ * The renderer file next to the preload: renderer.js in Discord's app, sunnycordDesktopRenderer.js in Sunnycord Desktop.
  * Both builds keep their chunks and translation tables the same way
  */
-export const RENDERER_FILE = IS_DISCORD_DESKTOP ? "renderer.js" : "suncordDesktopRenderer.js";
+export const RENDERER_FILE = IS_DISCORD_DESKTOP ? "renderer.js" : "sunnycordDesktopRenderer.js";
 
 /**
  * The startup file next to a renderer file (renderer.startup.cache for renderer.js): the parts of it a start needs,
@@ -56,7 +56,7 @@ export const RENDERER_FILE = IS_DISCORD_DESKTOP ? "renderer.js" : "suncordDeskto
  * don't keep replacing each other's
  */
 export const startupFileOf = (rendererPath: string) => `${rendererPath.replace(/\.js$/, "")}.startup.cache`;
-export const STARTUP_HEADER = /^\/\*suncord-startup (\d+) (\d+) (\d+) (\d+) (\S+)\*\/\n/;
+export const STARTUP_HEADER = /^\/\*sunnycord-startup (\d+) (\d+) (\d+) (\d+) (\S+)\*\/\n/;
 
 /** Identifies a renderer.js by what stat gives, so checking it doesn't open the file, which is what Defender scans */
 export const startupKey = ({ size, mtimeMs, ino }: { size: number; mtimeMs: number; ino: number; }) => `${size}:${mtimeMs}:${ino}`;

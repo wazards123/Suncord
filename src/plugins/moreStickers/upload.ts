@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { getMimeFromExtension } from "@plugins/fileUpload/utils/getMediaUrl";
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
+import { CloudUploadPlatform } from "@sunnycord/discord-types/enums";
 import { insertTextIntoChatInputBox, MessageOptions } from "@utils/discord";
 import { ChannelStore, CloudUploader, Constants, DraftStore, FluxDispatcher, MessageActions, PendingReplyStore, RestAPI, showToast, SnowflakeUtils, Toasts, UploadHandler } from "@webpack/common";
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,9 +7,9 @@
 import { Flex } from "@components/Flex";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { characters } from "@plugins/sekaiStickers/characters";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { ChannelStore, openModal, React, SelectedChannelStore, Slider, TextArea, UploadHandler } from "@webpack/common";
 
@@ -98,7 +98,7 @@ export default function SekaiStickersModal({ modalProps, settings }: { modalProp
         }
     };
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="lg"
             title={t("Sekai Stickers")}
@@ -143,6 +143,6 @@ export default function SekaiStickersModal({ modalProps, settings }: { modalProp
                     <FormSwitch title={t("Enable curve")} value={curve} onChange={val => setCurve(val)} />
                 </div>
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

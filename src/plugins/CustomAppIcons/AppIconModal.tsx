@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SUNCORD_THEME } from "@utils/css";
+import { SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import { ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalProps, ModalRoot, ModalSize } from "@utils/modal";
@@ -61,7 +61,7 @@ function AppIconModal(props: ModalProps) {
         localStorage.setItem("vc_app_icons", JSON.stringify(appIcons));
     }
 
-    return <ModalRoot {...props} className={SUNCORD_THEME} size={ModalSize.MEDIUM}>
+    return <ModalRoot {...props} className={SUNNYCORD_THEME} size={ModalSize.MEDIUM}>
         <ModalHeader>
             <Text color="header-primary" variant="heading-lg/semibold" tag="h1" style={{ flexGrow: 1 }}>{t("Add a custom app icon:")}</Text>
             <ModalCloseButton onClick={props.onClose}></ModalCloseButton>

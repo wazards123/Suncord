@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,9 +13,9 @@ import { BaseText } from "@components/BaseText";
 import { Card } from "@components/Card";
 import { PlaceholderIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Switch } from "@components/Switch";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";
 import { Margins } from "@utils/margins";
@@ -99,7 +99,7 @@ function UIElementsModal(props: RenderModalProps) {
     const { uiElements } = useSettings(["uiElements.*"]);
 
     return (
-        <SuncordModal {...props} size="md" title={t("Manage plugin UI elements")}>
+        <SunnycordModal {...props} size="md" title={t("Manage plugin UI elements")}>
             <div className={cl("modal-content")}>
                 <Section
                     title={t("Chatbar Buttons")}
@@ -114,6 +114,6 @@ function UIElementsModal(props: RenderModalProps) {
                     settings={uiElements.messagePopoverButtons}
                 />
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

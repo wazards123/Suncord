@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "WebScreenShareFixes",
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
-    description: "Removes the 2500kbps bitrate cap in Chromium browsers and Suncord Desktop.",
+    description: "Removes the 2500kbps bitrate cap in Chromium browsers and Sunnycord Desktop.",
     tags: ["Voice"],
     enabledByDefault: true,
 

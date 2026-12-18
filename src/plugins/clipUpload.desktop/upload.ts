@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { User } from "@suncord/discord-types";
+import type { User } from "@sunnycord/discord-types";
 import { Logger } from "@utils/Logger";
 import { isObject } from "@utils/misc";
 import type { PluginNative } from "@utils/types";
@@ -13,7 +13,7 @@ import { Constants, MediaEngineStore, RestAPI, showToast, SnowflakeUtils, Toasts
 import { convertClipToMp4 } from "./ffmpeg";
 const logger = new Logger("ClipUpload");
 
-const Native = SuncordNative.pluginHelpers.ClipUpload as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.ClipUpload as PluginNative<typeof import("./native")>;
 
 const defaultFileName = "clip.mp4";
 const compatibleExtensions = [".mp4", ".m4v"];

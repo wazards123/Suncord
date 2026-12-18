@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 nin0
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -22,18 +22,18 @@ import UserpluginInstallButton from "./components/UserpluginInstallButton";
 import { VariableWithCallbacks } from "./VariableWithCallbacks";
 
 // @ts-ignore
-export const Native = SuncordNative.pluginHelpers.UserpluginInstaller as PluginNative<typeof import("./native")>;
+export const Native = SunnycordNative.pluginHelpers.UserpluginInstaller as PluginNative<typeof import("./native")>;
 export const OpenSettingsModule = findByPropsLazy("openUserSettings");
 const AppsIcon = findComponentByCodeLazy("2.95H20a2 2 0");
 
 export const settings = definePluginSettings({
     allowlistedChannels: {
         type: OptionType.STRING,
-        description: "Comma separated list of channels where the Install Plugin button should be displayed. It is always displayed in the Suncord userplugin channels"
+        description: "Comma separated list of channels where the Install Plugin button should be displayed. It is always displayed in the Sunnycord userplugin channels"
     },
     notifyIfUpdate: {
         type: OptionType.BOOLEAN,
-        description: "Show an Suncord notification if UserPlugins need to be updated",
+        description: "Show an Sunnycord notification if UserPlugins need to be updated",
         default: true
     },
     neverNotifyForPlugins: {
@@ -57,7 +57,7 @@ export default definePlugin({
     tags: ["Developers"],
     settingsAboutComponent: () => (
         <Notice.Warning>
-            Suncord does not moderate userplugins and takes no responsibility for anything that may result from installing them.
+            Sunnycord does not moderate userplugins and takes no responsibility for anything that may result from installing them.
             Only install userplugins from developers you trust. Doing so is entirely at your own risk.
         </Notice.Warning>
     ),
@@ -79,14 +79,14 @@ export default definePlugin({
         });
     },
     section: {
-        key: "suncord_userplugins",
+        key: "sunnycord_userplugins",
         title: "UserPlugins",
         panelTitle: "UserPlugins",
         Component: SettingsTab,
         Icon: AppsIcon
     },
     async start() {
-        if (!SuncordNative.pluginHelpers.UserpluginInstaller) return void Alerts.show({
+        if (!SunnycordNative.pluginHelpers.UserpluginInstaller) return void Alerts.show({
             title: "UserpluginInstaller not fully loaded",
             body: "You need to restart to allow the native to be loaded :)",
             confirmText: "Restart now",
@@ -112,7 +112,7 @@ export default definePlugin({
                     noPersist: true,
                     permanent: true,
                     onClick() {
-                        OpenSettingsModule.openUserSettings("suncord_userplugins_panel");
+                        OpenSettingsModule.openUserSettings("sunnycord_userplugins_panel");
                     },
                 });
         });

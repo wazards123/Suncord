@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,8 +9,8 @@ import { autoCompleteQuestTaskTypes, isDesktopCompatible } from "@plugins/questi
 import { resetQuestsToResume } from "@plugins/questify/settings/fetching";
 import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
 import { rerenderQuests } from "@plugins/questify/settings/rerender";
-import type { Quest, User } from "@suncord/discord-types";
-import { QuestTargetedContent, QuestTaskType } from "@suncord/discord-types/enums";
+import type { Quest, User } from "@sunnycord/discord-types";
+import { QuestTargetedContent, QuestTaskType } from "@sunnycord/discord-types/enums";
 import type { PluginNative } from "@utils/types";
 import { filters, findByCodeLazy, findLazy } from "@webpack";
 import { AuthorizedAppsStore, FluxDispatcher, QuestStore, RestAPI, showToast, UserStore } from "@webpack/common";
@@ -143,7 +143,7 @@ export function makeEnrollmentData(args: QuestButtonAnalyticsArgs): QuestEnrollm
     };
 }
 
-const QuestifyNative = SuncordNative?.pluginHelpers?.Questify as PluginNative<typeof import("../native")> | undefined;
+const QuestifyNative = SunnycordNative?.pluginHelpers?.Questify as PluginNative<typeof import("../native")> | undefined;
 
 const videoQuestLeeway = 24;
 const resumeExpiryMs = 60 * 60 * 1000;

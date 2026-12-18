@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BaseText } from "@components/BaseText";
 import { Button } from "@components/Button";
-import { Embed, ListRow, Message, MessageAttachment, ScrollerBaseRef } from "@suncord/discord-types";
-import { ChannelType } from "@suncord/discord-types/enums";
+import { Embed, ListRow, Message, MessageAttachment, ScrollerBaseRef } from "@sunnycord/discord-types";
+import { ChannelType } from "@sunnycord/discord-types/enums";
 import { t } from "@utils/i18n";
 import { LazyComponentWrapper } from "@utils/lazyReact";
 import { findByCodeLazy, findComponentByCode, findComponentByCodeLazy, findCssClassesLazy, proxyLazyWebpack } from "@webpack";

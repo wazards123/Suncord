@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,14 +11,14 @@ import { discordCommands } from "./discordActions";
 import { navigationCommands } from "./navigation";
 import { pluginCommands } from "./pluginManagement";
 import { sendDmCommand } from "./sendDm";
-import { suncordCommands } from "./suncord";
+import { sunnycordCommands } from "./sunnycord";
 
 export async function registerBuiltinCommands() {
     registerCommands("CommandPalette.builtin", [
         ...navigationCommands,
         ...discordCommands,
         ...pluginCommands,
-        ...suncordCommands,
+        ...sunnycordCommands,
         sendDmCommand
     ]);
 

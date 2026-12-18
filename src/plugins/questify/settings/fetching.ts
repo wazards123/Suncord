@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { fetchAndAlertQuests } from "@plugins/questify/utils/fetching";
 import { QL } from "@plugins/questify/utils/logging";
-import type { Quest } from "@suncord/discord-types";
+import type { Quest } from "@sunnycord/discord-types";
 
 import { getCurrentUserId, getQuestifySettings } from "./access";
 

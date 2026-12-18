@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { SpotifyStore, Track } from "@plugins/musicControls/spotify/SpotifyStore";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { openImageModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { React } from "@webpack/common";
@@ -55,7 +55,7 @@ export function LyricsModal({ props }: { props: RenderModalProps; }) {
     const currentLyrics = lyricsInfo?.lyricsVersions[lyricsInfo.useLyric];
 
     return (
-        <SuncordModal {...props} size="md" title={getTitleNode(track)}>
+        <SunnycordModal {...props} size="md" title={getTitleNode(track)}>
             <div className={`${cl("lyrics-modal-container")} ${scrollClasses.auto}`}>
                 {currentLyrics ? (
                     currentLyrics.map((line, i) => (
@@ -76,6 +76,6 @@ export function LyricsModal({ props }: { props: RenderModalProps; }) {
                         {t("No lyrics available :(")}</BaseText>
                 )}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

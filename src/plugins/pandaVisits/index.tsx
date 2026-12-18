@@ -1,22 +1,22 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Now and then the panda somersaults along the bottom of Discord, and clicking it catches it. A hidden plugin that is
 // on by default, so its code sits with the plugins' instead of in the script every start runs. Settings.pandaVisits
-// (the Suncord tab) turns the visits off; "panda roll" or "panda party" typed outside a text field, or tumble() in the
+// (the Sunnycord tab) turns the visits off; "panda roll" or "panda party" typed outside a text field, or tumble() in the
 // console, calls it. Its styles are with the other easter eggs, in @components/delight
 
 import * as DataStore from "@api/DataStore";
 import { Settings } from "@api/Settings";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import { bambooRain, floatHearts, peek } from "@components/delight";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { SuncordMark } from "@components/SuncordIcons";
+import { SunnycordMark } from "@components/SunnycordIcons";
 import { Devs } from "@utils/constants";
-import { classNameFactory, SUNCORD_THEME } from "@utils/css";
+import { classNameFactory, SUNNYCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import definePlugin from "@utils/types";
@@ -396,7 +396,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
     const figure = (pixel: number) => <Figure pixel={pixel} pose={pose} asleep={!awake} curled={curled} golden={golden} />;
 
     return (
-        <div ref={container} className={classes(cl("rollers", { curled }), SUNCORD_THEME)}>
+        <div ref={container} className={classes(cl("rollers", { curled }), SUNNYCORD_THEME)}>
             {Array.from({ length: babies }, (_, index) => (
                 <div key={index} className={cl("roller")}>
                     <span className={cl("roller-body")}>{figure(BABY_PIXEL)}</span>
@@ -415,7 +415,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
 let visiting = false;
 
 function roll({ party = false } = {}) {
-    if (visiting || getIsSuncordHidden()) return;
+    if (visiting || getIsSunnycordHidden()) return;
     if (prefersLessMotion()) {
         peek(t("consider it rolled 🌀"));
         return;
@@ -445,7 +445,7 @@ function scheduleVisit([min, max]: [number, number]) {
 }
 
 function visit() {
-    if (!Settings.pandaVisits || getIsSuncordHidden() || prefersLessMotion()) return scheduleVisit(NEXT_VISIT);
+    if (!Settings.pandaVisits || getIsSunnycordHidden() || prefersLessMotion()) return scheduleVisit(NEXT_VISIT);
 
     const busy = Date.now() - lastKeyAt < QUIET_TIME
         || document.visibilityState !== "visible"
@@ -491,7 +491,7 @@ function SleepyPanda({ size }: { size: number; }) {
 
     return (
         <button className={cl("sleepy")} aria-label={t("Boop the panda")} onClick={wake}>
-            <SuncordMark width={size} asleep={!awake} />
+            <SunnycordMark width={size} asleep={!awake} />
         </button>
     );
 }

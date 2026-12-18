@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -29,11 +29,11 @@ export const DISCORD_SETTINGS_ROUTES: SettingsRoute[] = [
     { route: "authorized_apps", label: "Authorized Apps", keywords: ["oauth", "apps"] },
     { route: "family_center", label: "Family Center", keywords: ["family", "safety"] },
     { route: "advanced", label: "Advanced", keywords: ["developer"] },
-    { route: "suncord_main", label: "Suncord", keywords: ["suncord"] },
-    { route: "suncord_plugins", label: "Suncord Plugins", keywords: ["plugins"] },
-    { route: "suncord_themes", label: "Suncord Themes", keywords: ["themes", "css"] },
-    { route: "suncord_updater", label: "Suncord Updater", keywords: ["update"] },
-    { route: "suncord_backup_restore", label: "Suncord Backup & Restore", keywords: ["backup", "restore"] }
+    { route: "sunnycord_main", label: "Sunnycord", keywords: ["sunnycord"] },
+    { route: "sunnycord_plugins", label: "Sunnycord Plugins", keywords: ["plugins"] },
+    { route: "sunnycord_themes", label: "Sunnycord Themes", keywords: ["themes", "css"] },
+    { route: "sunnycord_updater", label: "Sunnycord Updater", keywords: ["update"] },
+    { route: "sunnycord_backup_restore", label: "Sunnycord Backup & Restore", keywords: ["backup", "restore"] }
 ];
 
 const ROUTE_ALIASES = new Map<string, string[]>([
@@ -52,11 +52,11 @@ const ROUTE_ALIASES = new Map<string, string[]>([
     ["chat", ["chat_panel"]],
     ["authorized_apps", ["authorized_apps_panel"]],
     ["family_center", ["family_center_panel"]],
-    ["suncord_main", ["suncord_main_panel"]],
-    ["suncord_plugins", ["suncord_plugins_panel"]],
-    ["suncord_themes", ["suncord_themes_panel"]],
-    ["suncord_updater", ["suncord_updater_panel"]],
-    ["suncord_backup_restore", ["suncord_backup_restore_panel"]]
+    ["sunnycord_main", ["sunnycord_main_panel"]],
+    ["sunnycord_plugins", ["sunnycord_plugins_panel"]],
+    ["sunnycord_themes", ["sunnycord_themes_panel"]],
+    ["sunnycord_updater", ["sunnycord_updater_panel"]],
+    ["sunnycord_backup_restore", ["sunnycord_backup_restore_panel"]]
 ]);
 
 const ROUTE_LOOKUP = (() => {

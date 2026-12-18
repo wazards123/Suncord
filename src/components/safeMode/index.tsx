@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,8 +10,8 @@ import { showNotice } from "@api/Notices";
 import { bootState, getPluginsChangedSinceGoodStart } from "@api/SafeMode";
 import { Settings } from "@api/Settings";
 import { PluginPickList } from "@components/settings/PluginPickList";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t, useI18n } from "@utils/i18n";
 import { relaunch } from "@utils/native";
@@ -37,14 +37,14 @@ function SafeModeModal({ onClose, transitionState }: RenderModalProps) {
     const offCount = candidates.length - keepOn.size;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             transitionState={transitionState}
             onClose={onClose}
             size="md"
-            title={t("Suncord started in safe mode")}
+            title={t("Sunnycord started in safe mode")}
             subtitle={bootState.reason === "manual"
-                ? t("As you asked, Suncord started with its plugins, themes and Custom CSS off. Nothing was changed: everything comes back when you restart.")
-                : t("Discord didn't finish starting {count} times in a row, so this time Suncord started with its plugins, themes and Custom CSS off. Nothing was changed.", { count: bootState.failedStarts })}
+                ? t("As you asked, Sunnycord started with its plugins, themes and Custom CSS off. Nothing was changed: everything comes back when you restart.")
+                : t("Discord didn't finish starting {count} times in a row, so this time Sunnycord started with its plugins, themes and Custom CSS off. Nothing was changed.", { count: bootState.failedStarts })}
             actions={bootState.reason === "manual" || !candidates.length
                 ? [
                     { text: t("Stay in safe mode"), variant: "secondary", onClick: onClose },
@@ -75,20 +75,20 @@ function SafeModeModal({ onClose, transitionState }: RenderModalProps) {
                 )
                 : (
                     <p className={cl("hint")}>
-                        {t("Suncord couldn't tell which plugin it was. Turn off the ones you added most recently in the Plugins tab, then restart.")}
+                        {t("Sunnycord couldn't tell which plugin it was. Turn off the ones you added most recently in the Plugins tab, then restart.")}
                     </p>
                 )
             )}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
 // Leaving safe mode on purpose isn't a failed start: clear the count first, or a restart within the first seconds
 // lands in safe mode again
-const restartNormally = () => (SuncordNative.boot?.confirm([]) ?? Promise.resolve()).finally(relaunch);
+const restartNormally = () => (SunnycordNative.boot?.confirm([]) ?? Promise.resolve()).finally(relaunch);
 
 /** Safe mode notice with the way back out. Shown once Discord's UI is up */
 export function showSafeModeScreen() {
-    showNotice(t("Safe mode: Suncord's plugins, themes and Custom CSS are off until you restart."), t("Restart normally"), restartNormally);
+    showNotice(t("Safe mode: Sunnycord's plugins, themes and Custom CSS are off until you restart."), t("Restart normally"), restartNormally);
     openModal(props => <SafeModeModal {...props} />);
 }

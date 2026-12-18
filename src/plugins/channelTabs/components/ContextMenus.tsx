@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,11 +8,11 @@ import { BaseText } from "@components/BaseText";
 import { Heading } from "@components/Heading";
 import { BookCheckIcon, OpenExternalIcon, PencilIcon, StarFilled, StarOutlined, TrashIcon, UnsendIcon, WindowTopOutlineIcon, XLargeBoldIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { loadAllIcons } from "@plugins/_core/concatenatedModules";
 import { bookmarkFolderColors, bookmarkPlaceholderName, closeOtherTabs, closeTab, closeTabsToTheLeft, closeTabsToTheRight, createTab, getDiscordFolderIcon, getDiscordFolderIconNames, hasClosedTabs, isBookmarkFolder, openedTabs, reopenClosedTab, settings, toggleCompactTab } from "@plugins/channelTabs/util";
 import { Bookmark, BookmarkFolder, Bookmarks, ChannelTabsProps, UseBookmarkMethods } from "@plugins/channelTabs/util/types";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";
@@ -144,7 +144,7 @@ function FolderIconPickerModal({ modalProps, modalKey, name, color, iconName, on
     }, [iconNames, search]);
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={<BaseText size="lg" weight="semibold">{t("Choose Folder Icon")}</BaseText>}
@@ -209,7 +209,7 @@ function FolderIconPickerModal({ modalProps, modalKey, name, color, iconName, on
                     </button>
                 ))}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -284,7 +284,7 @@ export function EditModal({ modalProps, modalKey, bookmark, onSave }: {
     const placeholder = bookmarkPlaceholderName(bookmark);
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={<BaseText size="lg" weight="semibold">{t("Edit Bookmark")}</BaseText>}
@@ -319,7 +319,7 @@ export function EditModal({ modalProps, modalKey, bookmark, onSave }: {
                         onChange={setName}
                     />
                 </>}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -335,7 +335,7 @@ function AddToFolderModal({ modalProps, modalKey, bookmarks, onSave }: {
     const [iconName, setIconName] = useState<string | undefined>();
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={<BaseText size="lg" weight="semibold">{t("Add Bookmark to Folder")}</BaseText>}
@@ -377,7 +377,7 @@ function AddToFolderModal({ modalProps, modalKey, bookmarks, onSave }: {
                 iconName={iconName}
                 setIconName={setIconName}
             />}
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -387,7 +387,7 @@ function DeleteFolderConfirmationModal({ modalProps, modalKey, onConfirm }: {
     onConfirm: () => void;
 }) {
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="sm"
             title={<BaseText size="lg" weight="semibold">{t("Are you sure?")}</BaseText>}
@@ -406,7 +406,7 @@ function DeleteFolderConfirmationModal({ modalProps, modalKey, onConfirm }: {
         >
             <Paragraph className={Margins.top16}>
                 {t("Deleting a bookmark folder will also delete all bookmarks within it.")}</Paragraph>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

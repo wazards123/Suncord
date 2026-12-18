@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import * as DataStore from "@api/DataStore";
-import { Message } from "@suncord/discord-types";
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
+import { Message } from "@sunnycord/discord-types";
+import { CloudUploadPlatform } from "@sunnycord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { ChannelStore, CloudUploader, Constants, FluxDispatcher, GuildStore, IconUtils, MessageActions, MessageStore, RestAPI, showToast, SnowflakeUtils, Toasts, UserStore } from "@webpack/common";
 

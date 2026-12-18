@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import { fetchBuffer, fetchJson } from "@main/utils/http";
 import { handleIpc } from "@main/utils/ipc";
 import { SIGNED_OUT_PAGE } from "@shared/bootGuard";
 import { IpcEvents } from "@shared/IpcEvents";
-import { SUNCORD_USER_AGENT } from "@shared/suncordUserAgent";
+import { SUNNYCORD_USER_AGENT } from "@shared/sunnycordUserAgent";
 import { isDiscordOrigin } from "@shared/trustedOrigins";
 import { createHash, verify } from "crypto";
 import { app, BrowserWindow, Notification } from "electron";
@@ -20,10 +20,10 @@ import { join } from "path";
 
 import gitHash from "~git-hash";
 
-import { MANIFEST_URL, serializeErrors, SUNCORD_FILES, UpdateTrust } from "./common";
+import { MANIFEST_URL, serializeErrors, SUNNYCORD_FILES, UpdateTrust } from "./common";
 import { confirmUpdate, finishSwap, getRollbackStatus, initUpdateRollback, isRejectedUpdate, keepPreviousVersion, takeRollbackNotice } from "./rollback";
 
-const API_BASE = "https://api.github.com/repos/wazards123/Suncord";
+const API_BASE = "https://api.github.com/repos/wazards123/Sunnycord";
 const ASSET_HOSTS = ["raw.githubusercontent.com"];
 
 interface PendingAsset {
@@ -41,7 +41,7 @@ async function githubGet<T = any>(endpoint: string) {
             Accept: "application/vnd.github+json",
             // "All API requests MUST include a valid User-Agent header.
             // Requests with no User-Agent header will be rejected."
-            "User-Agent": SUNCORD_USER_AGENT
+            "User-Agent": SUNNYCORD_USER_AGENT
         }
     });
 }
@@ -87,8 +87,8 @@ function isSignedManifest({ version, hash, updatedAt, installerSha256, assets, s
     // inside the installer hash and the signature would still match a release with that file left out
     if (!/^[\w.+-]{1,64}$/.test(version) || !/^[\w.-]{1,64}$/.test(hash) || !SHA256.test(installerSha256)) return false;
     // This build's own files, all of them, once each: another product's release or half of one isn't what was signed
-    if (!Array.isArray(assets) || assets.length !== SUNCORD_FILES.length) return false;
-    if (!SUNCORD_FILES.every(name => assets.some(a => a?.name === name && SHA256.test(a.sha256 ?? "")))) return false;
+    if (!Array.isArray(assets) || assets.length !== SUNNYCORD_FILES.length) return false;
+    if (!SUNNYCORD_FILES.every(name => assets.some(a => a?.name === name && SHA256.test(a.sha256 ?? "")))) return false;
 
     const payload = [version, hash, updatedAt, installerSha256, ...assets.map(a => `${a.name} ${a.sha256.toLowerCase()}`).sort()].join("\n");
     try {
@@ -99,16 +99,16 @@ function isSignedManifest({ version, hash, updatedAt, installerSha256, assets, s
 }
 
 const NEW_APP_WORDS: Record<string, [title: string, body: string]> = {
-    en: ["A new Suncord Desktop is out", "This one needs a fresh download. Click to get it."],
-    tr: ["Yeni bir Suncord Desktop çıktı", "Bu sürüm yeniden indirilmeli. Almak için tıkla."],
-    es: ["Hay un nuevo Suncord Desktop", "Esta versión hay que descargarla de nuevo. Haz clic para obtenerla."],
-    fr: ["Un nouvel Suncord Desktop est sorti", "Cette version doit être téléchargée à nouveau. Cliquez pour l'obtenir."],
-    ru: ["Вышел новый Suncord Desktop", "Эту версию нужно скачать заново. Нажмите, чтобы получить её."],
+    en: ["A new Sunnycord Desktop is out", "This one needs a fresh download. Click to get it."],
+    tr: ["Yeni bir Sunnycord Desktop çıktı", "Bu sürüm yeniden indirilmeli. Almak için tıkla."],
+    es: ["Hay un nuevo Sunnycord Desktop", "Esta versión hay que descargarla de nuevo. Haz clic para obtenerla."],
+    fr: ["Un nouvel Sunnycord Desktop est sorti", "Cette version doit être téléchargée à nouveau. Cliquez pour l'obtenir."],
+    ru: ["Вышел новый Sunnycord Desktop", "Эту версию нужно скачать заново. Нажмите, чтобы получить её."],
 };
 let announcedApp = "";
 
 /**
- * Suncord Desktop's releases name the Electron they were built on in their signed version ("1.2.0+electron45.1.0").
+ * Sunnycord Desktop's releases name the Electron they were built on in their signed version ("1.2.0+electron45.1.0").
  * Files built on another Electron may not run on this one, so such a release is a new download, announced once
  */
 function needsNewApp(version: string, hash: string) {
@@ -118,7 +118,7 @@ function needsNewApp(version: string, hash: string) {
         announcedApp = hash;
         const [title, body] = NEW_APP_WORDS[app.getLocale().slice(0, 2)] ?? NEW_APP_WORDS.en;
         const notice = new Notification({ title, body });
-        notice.on("click", () => openExternally("https://github.com/wazards123/Suncord/releases/latest"));
+        notice.on("click", () => openExternally("https://github.com/wazards123/Sunnycord/releases/latest"));
         notice.show();
     }
     return true;
@@ -159,12 +159,12 @@ async function fetchUpdates() {
 
             // Only consider it an update if the remote release timestamp is strictly greater than our build timestamp!
             if (remoteTs > localTs && apiData.hash !== gitHash) {
-                // Only the four Suncord files, each with a checksum; anything else means the manifest is bad.
+                // Only the four Sunnycord files, each with a checksum; anything else means the manifest is bad.
                 const assets = (apiData.assets as any[]).filter(a =>
-                    SUNCORD_FILES.includes(a?.name) && isAllowedAssetUrl(a.url) && /^[a-f0-9]{64}$/i.test(a.sha256 ?? ""));
+                    SUNNYCORD_FILES.includes(a?.name) && isAllowedAssetUrl(a.url) && /^[a-f0-9]{64}$/i.test(a.sha256 ?? ""));
                 if (assets.length !== apiData.assets.length) return false;
                 if (!isSignedManifest(apiData)) {
-                    console.error("[Suncord] Ignoring update: bad signature");
+                    console.error("[Sunnycord] Ignoring update: bad signature");
                     return false;
                 }
                 // Already tried this release and it never came up on this machine
@@ -220,7 +220,7 @@ async function swapInUpdates() {
         return { target: join(__dirname, name), contents };
     }));
 
-    // Stage next to the real files, then swap them in, so a failed write never leaves a half-written Suncord.
+    // Stage next to the real files, then swap them in, so a failed write never leaves a half-written Sunnycord.
     // The process id keeps Stable's and Canary's staged files apart
     const staged = (f: typeof files[number]) => `${f.target}.${process.pid}.update`;
     try {
@@ -238,7 +238,7 @@ async function swapInUpdates() {
     return true;
 }
 
-handleIpc(IpcEvents.GET_REPO, serializeErrors(() => "https://github.com/wazards123/Suncord"));
+handleIpc(IpcEvents.GET_REPO, serializeErrors(() => "https://github.com/wazards123/Sunnycord"));
 handleIpc(IpcEvents.GET_UPDATES, serializeErrors(calculateGitChanges));
 handleIpc(IpcEvents.UPDATE, serializeErrors(fetchUpdates));
 handleIpc(IpcEvents.BUILD, serializeErrors(applyUpdates));
@@ -261,18 +261,18 @@ initUpdateRollback();
 const STUCK_AFTER = 3 * 60_000;
 
 const HEALED_WORDS: Record<string, [title: string, body: string]> = {
-    en: ["Suncord fixed itself", "Discord didn't finish starting, so Suncord installed its newest version and is loading it."],
-    tr: ["Suncord kendini onardı", "Discord açılışı tamamlanmadı, bu yüzden Suncord en yeni sürümünü kurdu ve yüklüyor."],
-    es: ["Suncord se ha reparado", "Discord no terminó de iniciarse, así que Suncord instaló su versión más reciente y la está cargando."],
-    fr: ["Suncord s'est réparé", "Discord n'a pas fini de démarrer, Suncord a donc installé sa dernière version et la charge."],
-    ru: ["Suncord исправил себя", "Discord не запустился до конца, поэтому Suncord установил последнюю версию и загружает её."]
+    en: ["Sunnycord fixed itself", "Discord didn't finish starting, so Sunnycord installed its newest version and is loading it."],
+    tr: ["Sunnycord kendini onardı", "Discord açılışı tamamlanmadı, bu yüzden Sunnycord en yeni sürümünü kurdu ve yüklüyor."],
+    es: ["Sunnycord se ha reparado", "Discord no terminó de iniciarse, así que Sunnycord instaló su versión más reciente y la está cargando."],
+    fr: ["Sunnycord s'est réparé", "Discord n'a pas fini de démarrer, Sunnycord a donc installé sa dernière version et la charge."],
+    ru: ["Sunnycord исправил себя", "Discord не запустился до конца, поэтому Sunnycord установил последнюю версию и загружает её."]
 };
 const UPDATE_OFF_WORDS: Record<string, [title: string, body: string]> = {
-    en: ["Discord didn't finish starting", "A newer Suncord is out and may fix it, but automatic updates are off. Click to download it."],
-    tr: ["Discord açılışı tamamlanmadı", "Daha yeni bir Suncord var ve bunu düzeltebilir, ama otomatik güncelleme kapalı. İndirmek için tıkla."],
-    es: ["Discord no terminó de iniciarse", "Hay un Suncord más reciente que puede arreglarlo, pero las actualizaciones automáticas están desactivadas. Haz clic para descargarlo."],
-    fr: ["Discord n'a pas fini de démarrer", "Un Suncord plus récent peut corriger ça, mais les mises à jour automatiques sont désactivées. Cliquez pour le télécharger."],
-    ru: ["Discord не запустился до конца", "Вышел новый Suncord, который может это исправить, но автообновление выключено. Нажмите, чтобы скачать."]
+    en: ["Discord didn't finish starting", "A newer Sunnycord is out and may fix it, but automatic updates are off. Click to download it."],
+    tr: ["Discord açılışı tamamlanmadı", "Daha yeni bir Sunnycord var ve bunu düzeltebilir, ama otomatik güncelleme kapalı. İndirmek için tıkla."],
+    es: ["Discord no terminó de iniciarse", "Hay un Sunnycord más reciente que puede arreglarlo, pero las actualizaciones automáticas están desactivadas. Haz clic para descargarlo."],
+    fr: ["Discord n'a pas fini de démarrer", "Un Sunnycord plus récent peut corriger ça, mais les mises à jour automatiques sont désactivées. Cliquez pour le télécharger."],
+    ru: ["Discord не запустился до конца", "Вышел новый Sunnycord, который может это исправить, но автообновление выключено. Нажмите, чтобы скачать."]
 };
 
 let cameUp = false;
@@ -303,7 +303,7 @@ async function healStuckStart(win: BrowserWindow) {
         const words = (table: typeof HEALED_WORDS) => table[app.getLocale().slice(0, 2)] ?? table.en;
         if (RendererSettings.store.autoUpdate === false) {
             healed = true;
-            notify(words(UPDATE_OFF_WORDS), () => openExternally("https://github.com/wazards123/Suncord/releases/latest"));
+            notify(words(UPDATE_OFF_WORDS), () => openExternally("https://github.com/wazards123/Sunnycord/releases/latest"));
             return;
         }
 
@@ -312,7 +312,7 @@ async function healStuckStart(win: BrowserWindow) {
         notify(words(HEALED_WORDS));
         if (!win.isDestroyed()) win.webContents.reload();
     } catch (err) {
-        console.error("[Suncord] Couldn't update a Discord that didn't start", err);
+        console.error("[Sunnycord] Couldn't update a Discord that didn't start", err);
     } finally {
         healing = false;
     }

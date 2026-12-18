@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api
 import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import { getUserSettingLazy } from "@api/UserSettings";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -281,10 +281,10 @@ function HeaderButton() {
 
 export function openFocusPanel() {
     openModal(props => (
-        <SuncordModal {...props} title={t("Focus Mode")} subtitle={t("Quiet Discord down with one switch, and get everything back the way it was.")} size="md"
+        <SunnycordModal {...props} title={t("Focus Mode")} subtitle={t("Quiet Discord down with one switch, and get everything back the way it was.")} size="md"
             actions={[{ text: t("Done"), variant: "primary", onClick: props.onClose }]}>
             <FocusPanel />
-        </SuncordModal>
+        </SunnycordModal>
     ));
 }
 

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,7 +14,7 @@ import definePlugin, { OptionType, type PluginNative } from "@utils/types";
 import { MediaEngineStore, UserStore, VoiceStateStore } from "@webpack/common";
 
 const logger = new Logger("CallRecorder");
-const Native = SuncordNative.pluginHelpers.RecordUrMic as PluginNative<typeof import("./native")>;
+const Native = SunnycordNative.pluginHelpers.RecordUrMic as PluginNative<typeof import("./native")>;
 
 const settings = definePluginSettings({
     autoStart: {

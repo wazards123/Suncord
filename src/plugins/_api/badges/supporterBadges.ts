@@ -1,17 +1,17 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 rootpoi and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Supporter badges. People who support Suncord on Ko-fi get a role in the Suncord server, post the badge they want in
-// a channel only that role sees, and once the team approves it, a bot in the Suncord/badges repository writes it to
+// Supporter badges. People who support Sunnycord on Ko-fi get a role in the Sunnycord server, post the badge they want in
+// a channel only that role sees, and once the team approves it, a bot in the Sunnycord/badges repository writes it to
 // the list there (see that repository's README). The app only reads that list: a badge posted anywhere else, #profiles
 // included, is never taken, so copying someone's badge gets nobody anything
 
 import { Logger } from "@utils/Logger";
 
-const REPO = "https://raw.githubusercontent.com/Suncord/badges/main/";
+const REPO = "https://raw.githubusercontent.com/Sunnycord/badges/main/";
 export const SUPPORTERS_URL = `${REPO}supporters.json`;
 /** Pictures only come from that repository's icons folder, named by the bot */
 export const ICON_BASE = `${REPO}icons/`;

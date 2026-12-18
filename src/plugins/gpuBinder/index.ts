@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -20,7 +20,7 @@ const settings = definePluginSettings({
             { label: "System Default (Let Windows decide)", value: 0 },
         ],
         onChange: async newValue => {
-            const Native = (window as any).SuncordNative?.pluginHelpers?.GpuBinder;
+            const Native = (window as any).SunnycordNative?.pluginHelpers?.GpuBinder;
             if (!Native) return;
 
             try {
@@ -50,7 +50,7 @@ export default definePlugin({
         // Only run on Windows
         if (!IS_WINDOWS) return;
 
-        const Native = (window as any).SuncordNative?.pluginHelpers?.GpuBinder;
+        const Native = (window as any).SunnycordNative?.pluginHelpers?.GpuBinder;
         if (!Native) {
             console.warn("[GpuBinder] Native helper not found. Registry sync skipped.");
             return;

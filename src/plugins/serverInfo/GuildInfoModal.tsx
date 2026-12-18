@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import "./styles.css";
 
-import { SuncordModal } from "@components/SuncordModal";
-import { Guild, RenderModalProps, User } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { Guild, RenderModalProps, User } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { getGuildAcronym, openImageModal } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -76,7 +76,7 @@ function GuildInfoModal({ guild, modalProps }: GuildProps & { modalProps: Render
     });
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="lg"
             title={
@@ -152,7 +152,7 @@ function GuildInfoModal({ guild, modalProps }: GuildProps & { modalProps: Render
                 {currentTab === Tabs.BlockedUsers && <BlockedUsersTab guild={guild} setCount={setBlockedCount} />}
                 {currentTab === Tabs.IgnoredUsers && <IgnoredUserTab guild={guild} setCount={setIgnoredCount} />}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

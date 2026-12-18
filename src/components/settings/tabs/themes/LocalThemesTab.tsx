@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,7 +12,7 @@ import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
-import { CodeIcon, FolderPixelIcon, RestartPixelIcon } from "@components/SuncordIcons";
+import { CodeIcon, FolderPixelIcon, RestartPixelIcon } from "@components/SunnycordIcons";
 import type { UserThemeHeader } from "@main/themes";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";
@@ -58,7 +58,7 @@ async function onFileUpload(e: SyntheticEvent<HTMLInputElement>) {
         return new Promise<void>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => {
-                SuncordNative.themes.uploadTheme(name, reader.result as string)
+                SunnycordNative.themes.uploadTheme(name, reader.result as string)
                     .then(resolve)
                     .catch(reject);
             };
@@ -82,7 +82,7 @@ export function LocalThemesTab() {
     }, []);
 
     async function refreshLocalThemes() {
-        const themes = await SuncordNative.themes.getThemesList();
+        const themes = await SunnycordNative.themes.getThemesList();
         setUserThemes(themes);
     }
 
@@ -113,7 +113,7 @@ export function LocalThemesTab() {
                             ) : (
                                 <QuickAction
                                     text={t("Open Themes Folder")}
-                                    action={() => SuncordNative.themes.openFolder()}
+                                    action={() => SunnycordNative.themes.openFolder()}
                                     Icon={FolderPixelIcon}
                                 />
                             )}
@@ -124,7 +124,7 @@ export function LocalThemesTab() {
                         />
                         <QuickAction
                             text={t("Edit QuickCSS")}
-                            action={() => SuncordNative.quickCss.openEditor()}
+                            action={() => SunnycordNative.quickCss.openEditor()}
                             Icon={CodeIcon}
                         />
 
@@ -150,7 +150,7 @@ export function LocalThemesTab() {
                             onChange={enabled => onLocalThemeChange(theme.fileName, enabled)}
                             onDelete={async () => {
                                 onLocalThemeChange(theme.fileName, false);
-                                await SuncordNative.themes.deleteTheme(theme.fileName);
+                                await SunnycordNative.themes.deleteTheme(theme.fileName);
                                 refreshLocalThemes();
                             }}
                             theme={theme}

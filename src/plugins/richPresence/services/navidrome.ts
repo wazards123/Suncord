@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { settings } from "@plugins/richPresence/settings";
-import { Activity } from "@suncord/discord-types";
-import { ActivityFlags, ActivityStatusDisplayType } from "@suncord/discord-types/enums";
+import { Activity } from "@sunnycord/discord-types";
+import { ActivityFlags, ActivityStatusDisplayType } from "@sunnycord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { parseUrl } from "@utils/misc";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
@@ -89,7 +89,7 @@ async function fetchNowPlaying(signal?: AbortSignal): Promise<NdTrack | null> {
         const token = md5Hex((nd_password ?? "") + salt);
 
         const baseUrl = parsedUrl.href.replace(/\/$/, "");
-        const queryParams = `u=${encodeURIComponent(nd_username)}&t=${token}&s=${salt}&v=1.12.0&c=suncord-rpc&f=json`;
+        const queryParams = `u=${encodeURIComponent(nd_username)}&t=${token}&s=${salt}&v=1.12.0&c=sunnycord-rpc&f=json`;
 
         const res = await fetch(`${baseUrl}/rest/getNowPlaying?${queryParams}`, { signal });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);

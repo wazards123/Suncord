@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { DEFAULT_COLOR, SWATCHES } from "@plugins/pinDms/constants";
 import { categoryLen, createCategory, getCategory } from "@plugins/pinDms/data";
-import { RenderModalProps } from "@suncord/discord-types";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { extractAndLoadChunksLazy, findComponentByCodeLazy } from "@webpack";
@@ -73,7 +73,7 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             title={`${categoryId ? "Edit" : "New"} Category`}
             actions={[{
@@ -118,7 +118,7 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
                     />
                 </section>
             </form>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

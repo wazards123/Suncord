@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { React } from "@webpack/common";
 
@@ -39,7 +39,7 @@ async function closeModal(closeFunc: () => void, save?: boolean) {
 
 export default function RemixModal({ modalProps, close, url }: Props) {
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="lg"
             title={t("Remix")}
@@ -60,6 +60,6 @@ export default function RemixModal({ modalProps, close, url }: Props) {
             ]}
         >
             <Editor url={url} />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }

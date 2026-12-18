@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -28,7 +28,7 @@ import { ensureSafePath } from "./utils/ensureSafePath";
 import { makeLinksOpenExternally } from "./utils/externalLinks";
 import { handleIpc } from "./utils/ipc";
 
-const RENDERER_CSS_PATH = join(__dirname, IS_SUNCORD_DESKTOP ? "suncordDesktopRenderer.css" : "renderer.css");
+const RENDERER_CSS_PATH = join(__dirname, IS_SUNNYCORD_DESKTOP ? "sunnycordDesktopRenderer.css" : "renderer.css");
 
 mkdirSync(THEMES_DIR, { recursive: true });
 
@@ -135,7 +135,7 @@ ipcMain.on(IpcEvents.GET_MONACO_THEME, e => {
 });
 
 handleIpc(IpcEvents.OPEN_MONACO_EDITOR, async () => {
-    const title = "Suncord QuickCSS Editor";
+    const title = "Sunnycord QuickCSS Editor";
     const existingWindow = BrowserWindow.getAllWindows().find(w => w.title === title);
     if (existingWindow && !existingWindow.isDestroyed()) {
         existingWindow.focus();
@@ -148,7 +148,7 @@ handleIpc(IpcEvents.OPEN_MONACO_EDITOR, async () => {
         darkTheme: true,
         backgroundColor: nativeTheme.shouldUseDarkColors ? "#1e1e1e" : "white",
         webPreferences: {
-            preload: join(__dirname, IS_DISCORD_DESKTOP ? "preload.js" : "suncordDesktopPreload.js"),
+            preload: join(__dirname, IS_DISCORD_DESKTOP ? "preload.js" : "sunnycordDesktopPreload.js"),
             contextIsolation: true,
             nodeIntegration: false,
             sandbox: false

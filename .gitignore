@@ -3,7 +3,7 @@ node_modules
 worker/
 
 *.exe
-suncord_installer
+sunnycord_installer
 
 .idea
 .cursor/

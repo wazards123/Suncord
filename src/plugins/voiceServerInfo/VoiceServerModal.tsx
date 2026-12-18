@@ -1,12 +1,12 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
-import type { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import type { RenderModalProps } from "@sunnycord/discord-types";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
@@ -100,7 +100,7 @@ export function VoiceServerModal({ rootProps, loadInfo }: VoiceServerModalProps)
         : "Unknown";
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...rootProps}
             size="md"
             title={t("Voice Server Info")}
@@ -156,7 +156,7 @@ export function VoiceServerModal({ rootProps, loadInfo }: VoiceServerModalProps)
                         {t("Copy IP")}</Button>
                 </div>
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

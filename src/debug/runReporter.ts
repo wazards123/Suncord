@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -72,12 +72,12 @@ async function runReporter() {
             find: '"Could not find app-mount"',
             replacement: {
                 match: /"Could not find app-mount"/,
-                replace: "(Suncord.Webpack._initReporter(),$&)"
+                replace: "(Sunnycord.Webpack._initReporter(),$&)"
             }
-        }, "Suncord Reporter");
+        }, "Sunnycord Reporter");
 
         // @ts-expect-error
-        Suncord.Webpack._initReporter = function () {
+        Sunnycord.Webpack._initReporter = function () {
             // initReporter is called in the patched entry point of Discord
             // setImmediate to only start searching for lazy chunks after Discord initialized the app
             setTimeout(() => loadLazyChunks().then(loadLazyChunksResolve), 0);
@@ -92,7 +92,7 @@ async function runReporter() {
             } catch { }
         }
 
-        if (IS_REPORTER && IS_WEB && !IS_SUNCORD_DESKTOP) {
+        if (IS_REPORTER && IS_WEB && !IS_SUNNYCORD_DESKTOP) {
             console.debug("[REPORTER_META]", {
                 buildNumber: getBuildNumber(),
                 buildHash: window.GLOBAL_ENV.SENTRY_TAGS.buildId
@@ -145,12 +145,12 @@ async function runReporter() {
                     result = Webpack[method](...args);
                 }
 
-                if (result == null || (result.$$suncordGetWrappedComponent != null && result.$$suncordGetWrappedComponent() == null)) throw new Error("Webpack Find Fail");
+                if (result == null || (result.$$sunnycordGetWrappedComponent != null && result.$$sunnycordGetWrappedComponent() == null)) throw new Error("Webpack Find Fail");
             } catch (e) {
                 let logMessage = searchType;
                 if (method === "find" || method === "proxyLazyWebpack" || method === "LazyComponentWebpack") {
-                    if (args[0].$$suncordProps != null) {
-                        logMessage += `(${args[0].$$suncordProps.map(arg => `"${arg}"`).join(", ")})`;
+                    if (args[0].$$sunnycordProps != null) {
+                        logMessage += `(${args[0].$$sunnycordProps.map(arg => `"${arg}"`).join(", ")})`;
                     } else {
                         logMessage += `(${args[0].toString().slice(0, 147)}...)`;
                     }
@@ -174,6 +174,6 @@ async function runReporter() {
     }
 }
 
-// Run after the Suncord object has been created.
-// We need to add extra properties to it, and it is only created after all of Suncord code has ran
+// Run after the Sunnycord object has been created.
+// We need to add extra properties to it, and it is only created after all of Sunnycord code has ran
 setTimeout(runReporter, 0);

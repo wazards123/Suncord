@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { iconsModule, loadAllIcons } from "@plugins/_core/concatenatedModules";
-import { Icon } from "@suncord/discord-types";
+import { Icon } from "@sunnycord/discord-types";
 
 export function getDiscordFolderIcon(name?: string): Icon | undefined {
     if (!name) return;

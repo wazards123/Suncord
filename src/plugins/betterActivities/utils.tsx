@@ -1,10 +1,10 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Activity, Application } from "@suncord/discord-types";
+import { Activity, Application } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { findByPropsLazy, findComponentByCodeLazy } from "@webpack";
 import { ApplicationStore } from "@webpack/common";

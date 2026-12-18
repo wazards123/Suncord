@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,8 +13,8 @@ import { Link } from "@components/Link";
 import { Notice } from "@components/Notice";
 import { PluginDependencyList } from "@components/settings/tabs/plugins";
 import { PluginCard } from "@components/settings/tabs/plugins/PluginCard";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
 import { ChangeList } from "@utils/ChangeList";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
@@ -80,7 +80,7 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
 
         if (isRequired) {
             const tooltipText = p.required
-                ? t("This plugin is required for Suncord to work.")
+                ? t("This plugin is required for Sunnycord to work.")
                 : <PluginDependencyList deps={depMap[p.name]?.filter(d => settings.plugins[d].enabled)} />;
 
             requiredPluginCards.push(
@@ -122,7 +122,7 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
     };
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...modalProps}
             size="md"
             title={
@@ -139,7 +139,7 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
                     </BaseText>
                     <br />
                     <Notice.Info className={cl("notice")}>
-                        {t("Suncord is free and open source.")} <Link href="https://github.com/wazards123/Suncord" target="_blank" rel="noopener noreferrer">{t("Support Suncord on GitHub")}</Link>
+                        {t("Sunnycord is free and open source.")} <Link href="https://github.com/wazards123/Sunnycord" target="_blank" rel="noopener noreferrer">{t("Support Sunnycord on GitHub")}</Link>
                     </Notice.Info>
                 </>
             }
@@ -162,12 +162,12 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
                 {pluginCards}
                 {requiredPluginCards}
             </div>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
 export async function openNewPluginsModal() {
-    // Someone setting Suncord up gets the welcome screen, which shows them the plugins; this list of what's new since
+    // Someone setting Sunnycord up gets the welcome screen, which shows them the plugins; this list of what's new since
     // their last visit would only open on top of it. What there is now becomes what they know
     if (Settings.welcomePending) return writeKnownSettings();
     const newPlugins = await getNewPlugins();

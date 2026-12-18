@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Throws hostile input at every validator and checks the promise each one makes, instead of checking examples.
-// A failure prints its seed: SUNCORD_FUZZ_SEED=<seed> pnpm testFuzz replays exactly that run.
+// A failure prints its seed: SUNNYCORD_FUZZ_SEED=<seed> pnpm testFuzz replays exactly that run.
 import { mkdtempSync, rmSync } from "fs";
 import { createRequire } from "module";
 import { tmpdir } from "os";
@@ -15,10 +15,10 @@ const ROOT = join(import.meta.dirname, "..");
 const require = createRequire(join(ROOT, "package.json"));
 const esbuild = require("esbuild");
 
-const SEED = Number(process.env.SUNCORD_FUZZ_SEED) || Date.now() % 2 ** 31;
-const ROUNDS = Number(process.env.SUNCORD_FUZZ_ROUNDS) || 150_000;
+const SEED = Number(process.env.SUNNYCORD_FUZZ_SEED) || Date.now() % 2 ** 31;
+const ROUNDS = Number(process.env.SUNNYCORD_FUZZ_ROUNDS) || 150_000;
 
-const OUT = mkdtempSync(join(tmpdir(), "suncord-fuzz-"));
+const OUT = mkdtempSync(join(tmpdir(), "sunnycord-fuzz-"));
 await esbuild.build({
     stdin: {
         contents: `

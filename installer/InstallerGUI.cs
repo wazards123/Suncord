@@ -3,27 +3,27 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using SuncordInstaller.Core;
-using SuncordInstaller.Tests;
-using SuncordInstaller.UI;
+using SunnycordInstaller.Core;
+using SunnycordInstaller.Tests;
+using SunnycordInstaller.UI;
 
-[assembly: AssemblyTitle("Suncord Installer")]
-[assembly: AssemblyDescription("Official Suncord desktop installer & migration suite. Installs, updates, repairs, migrates settings, or removes the open-source Suncord Discord client modification.")]
+[assembly: AssemblyTitle("Sunnycord Installer")]
+[assembly: AssemblyDescription("Official Sunnycord desktop installer & migration suite. Installs, updates, repairs, migrates settings, or removes the open-source Sunnycord Discord client modification.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Suncord")]
-[assembly: AssemblyProduct("Suncord")]
-[assembly: AssemblyCopyright("Copyright © 2026 Suncord. Licensed under GPL-3.0-or-later.")]
+[assembly: AssemblyCompany("Sunnycord")]
+[assembly: AssemblyProduct("Sunnycord")]
+[assembly: AssemblyCopyright("Copyright © 2026 Sunnycord. Licensed under GPL-3.0-or-later.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
-[assembly: AssemblyVersion("1.0.4.0")]
-[assembly: AssemblyFileVersion("1.0.4.0")]
-[assembly: AssemblyInformationalVersion("1.0.4")]
+[assembly: AssemblyVersion("1.0.5.0")]
+[assembly: AssemblyFileVersion("1.0.5.0")]
+[assembly: AssemblyInformationalVersion("1.0.5")]
 [assembly: ComVisible(false)]
 [assembly: Guid("e8760626-8dd3-498f-abb9-eeac29266e0b")]
 [assembly: System.Resources.NeutralResourcesLanguage("en-US")]
 
 
-namespace SuncordInstaller
+namespace SunnycordInstaller
 {
     static class Program
     {
@@ -54,13 +54,13 @@ namespace SuncordInstaller
                 return 0;
             }
 
-            // The same exe is Suncord Desktop's setup when it's named for it (the site's SuncordDesktopSetup.exe)
+            // The same exe is Sunnycord Desktop's setup when it's named for it (the site's SunnycordDesktopSetup.exe)
             string self = Assembly.GetExecutingAssembly().Location;
             bool removeDesktop = HasArg(args, "--uninstall-desktop");
             if (removeDesktop || HasArg(args, "--desktop") || Path.GetFileName(self).IndexOf("Desktop", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 if (removeDesktop && RelaunchOutsideInstall(self)) return 0;
-                using (var single = TakeSingleInstance("Local\\SuncordDesktopSetup"))
+                using (var single = TakeSingleInstance("Local\\SunnycordDesktopSetup"))
                 {
                     if (single == null)
                     {
@@ -74,7 +74,7 @@ namespace SuncordInstaller
                 return 0;
             }
 
-            using (var single = TakeSingleInstance("Local\\SuncordInstaller"))
+            using (var single = TakeSingleInstance("Local\\SunnycordInstaller"))
             {
                 if (single == null) return 0;
                 var app = new System.Windows.Application { ShutdownMode = System.Windows.ShutdownMode.OnMainWindowClose };
@@ -130,7 +130,7 @@ namespace SuncordInstaller
             {
                 string installDir = new DesktopEngine(InstallerPaths.FromEnvironment()).InstallDir;
                 if (!FileOps.IsStrictlyInside(self, installDir)) return false;
-                string copy = Path.Combine(Path.GetTempPath(), "SuncordDesktopUninstall-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".exe");
+                string copy = Path.Combine(Path.GetTempPath(), "SunnycordDesktopUninstall-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".exe");
                 File.Copy(self, copy, true);
                 Process.Start(new ProcessStartInfo(copy, "--uninstall-desktop --from-temp") { UseShellExecute = false });
                 return true;

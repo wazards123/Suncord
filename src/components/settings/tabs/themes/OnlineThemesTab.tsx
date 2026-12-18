@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -61,7 +61,7 @@ export function OnlineThemesTab() {
                 <Card defaultPadding>
                     <HeadingSecondary>{t("Theme Library")}</HeadingSecondary>
                     <Paragraph>{t("Browse themes made by the community and apply one with a click.")}</Paragraph>
-                    <Button className={cl("browse")} onClick={() => SettingsRouter.openUserSettings("suncord_theme_library_panel")}>
+                    <Button className={cl("browse")} onClick={() => SettingsRouter.openUserSettings("sunnycord_theme_library_panel")}>
                         {t("Open Theme Library")}
                     </Button>
                 </Card>

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -39,7 +39,7 @@ export const settings = definePluginSettings({
 });
 
 let pausedAnimations: Animation[] = [];
-// Discord's web app sees no games, so Suncord Desktop reports them itself (desktop/src/games.ts)
+// Discord's web app sees no games, so Sunnycord Desktop reports them itself (desktop/src/games.ts)
 let desktopGames: string[] = [];
 let trimTimer: ReturnType<typeof setTimeout> | undefined;
 let trimmedThisGame = false;
@@ -72,7 +72,7 @@ function update() {
     if (isActive && !trimmedThisGame) {
         trimTimer = setTimeout(() => {
             trimmedThisGame = true;
-            SuncordNative.native.trimMemory();
+            SunnycordNative.native.trimMemory();
         }, TRIM_DELAY);
     }
 }
@@ -91,7 +91,7 @@ export default definePlugin({
     start() {
         window.addEventListener("focus", update);
         window.addEventListener("blur", update);
-        if (IS_SUNCORD_DESKTOP) SuncordDesktopNative.games?.watch((games: string[]) => {
+        if (IS_SUNNYCORD_DESKTOP) SunnycordDesktopNative.games?.watch((games: string[]) => {
             desktopGames = games;
             update();
         });
@@ -102,7 +102,7 @@ export default definePlugin({
         window.removeEventListener("focus", update);
         window.removeEventListener("blur", update);
         clearTimeout(trimTimer);
-        if (IS_SUNCORD_DESKTOP) SuncordDesktopNative.games?.unwatch();
+        if (IS_SUNNYCORD_DESKTOP) SunnycordDesktopNative.games?.unwatch();
         desktopGames = [];
 
         document.documentElement.removeAttribute(ACTIVE_ATTRIBUTE);

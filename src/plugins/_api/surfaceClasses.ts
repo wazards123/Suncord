@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,19 +21,19 @@ export default definePlugin({
                 {
                     // Inserted after data-fullscreen, not before: BetterFolders matches `className:…,"data-fullscreen"`
                     match: /"data-fullscreen":\i(?=.{0,150},\{isSidebarOpen:)/,
-                    replace: '$&,...Suncord.Api.SurfaceClasses._useSurfaceProps("base")'
+                    replace: '$&,...Sunnycord.Api.SurfaceClasses._useSurfaceProps("base")'
                 },
                 {
                     match: /"data-collapsed":\i,.{0,130}themeOverride/,
-                    replace: '...Suncord.Api.SurfaceClasses._useSurfaceProps("sidebar"),$&'
+                    replace: '...Sunnycord.Api.SurfaceClasses._useSurfaceProps("sidebar"),$&'
                 },
                 {
                     match: /\.CHANNEL_SIDEBAR_RESIZED,\{.{0,100}\i=\{/,
-                    replace: '$&...Suncord.Api.SurfaceClasses._useSurfaceProps("channelList"),'
+                    replace: '$&...Sunnycord.Api.SurfaceClasses._useSurfaceProps("channelList"),'
                 },
                 {
                     match: /ref:\i.{0,70}#{intl::vTl6Lk::raw}\),/,
-                    replace: "...Suncord.Api.SurfaceClasses._useSurfaceProps('userArea'),$&"
+                    replace: "...Sunnycord.Api.SurfaceClasses._useSurfaceProps('userArea'),$&"
                 }
             ]
         },
@@ -42,7 +42,7 @@ export default definePlugin({
             replacement: [
                 {
                     match: /"aria-label":.{0,50}#{intl::GUILDS_BAR_A11Y_LABEL}\),children:/,
-                    replace: '...Suncord.Api.SurfaceClasses._useSurfaceProps("guildBar"),$&'
+                    replace: '...Sunnycord.Api.SurfaceClasses._useSurfaceProps("guildBar"),$&'
                 },
             ]
         },
@@ -50,21 +50,21 @@ export default definePlugin({
             find: "#{intl::MEMBERS_LIST_LANDMARK_LABEL}",
             replacement: {
                 match: /"aria-labelledby":.{0,130}#{intl::MEMBERS_LIST_LANDMARK_LABEL}/,
-                replace: '...(Suncord.Api.SurfaceClasses._trackSurfaceInstance("membersList",this),Suncord.Api.SurfaceClasses._getSurfaceProps("membersList")),$&'
+                replace: '...(Sunnycord.Api.SurfaceClasses._trackSurfaceInstance("membersList",this),Sunnycord.Api.SurfaceClasses._getSurfaceProps("membersList")),$&'
             }
         },
         {
             find: '?"refresh-title-bar-small":',
             replacement: {
                 match: /"data-window-chrome":"true"/,
-                replace: '...Suncord.Api.SurfaceClasses._useSurfaceProps("headerBar"),$&'
+                replace: '...Sunnycord.Api.SurfaceClasses._useSurfaceProps("headerBar"),$&'
             }
         },
         {
             find: ".Masks.HEADER_BAR_BADGE_TOP:",
             replacement: {
                 match: /"aria-label":\i.{0,25}role:\i,ref:\i/,
-                replace: '...Suncord.Api.SurfaceClasses._useSurfaceProps("titleBar"),$&'
+                replace: '...Sunnycord.Api.SurfaceClasses._useSurfaceProps("titleBar"),$&'
             }
         }
     ]

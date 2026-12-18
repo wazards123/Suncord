@@ -10,7 +10,7 @@ Automated tests run by `pnpm test`.
 | [`rules.mjs`](rules.mjs) | Checks each custom lint rule still catches its mistake. |
 | [`security.mjs`](security.mjs) | Attacks the main-process code from outside to test its defenses. |
 | [`sharing.mjs`](sharing.mjs) | Tests what shared custom profiles may contain. |
-| [`ui.mjs`](ui.mjs) | Tests the logic behind Suncord's settings screens. |
+| [`ui.mjs`](ui.mjs) | Tests the logic behind Sunnycord's settings screens. |
 | [`webpack.mjs`](webpack.mjs) | Tests the module export capture against real Discord patterns. |
 | [`wrapMethod.mjs`](wrapMethod.mjs) | Tests that plugins wrapping the same method don't break each other. |
 

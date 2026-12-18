@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,12 +8,12 @@ import "./styles.css?screen";
 
 import * as DataStore from "@api/DataStore";
 import { Settings } from "@api/Settings";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { SuncordMark } from "@components/SuncordIcons";
-import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
-import { classNameFactory, SUNCORD_THEME } from "@utils/css";
+import { SunnycordMark } from "@components/SunnycordIcons";
+import { SunnycordModal } from "@components/SunnycordModal";
+import { RenderModalProps } from "@sunnycord/discord-types";
+import { classNameFactory, SUNNYCORD_THEME } from "@utils/css";
 import { useI18n } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { compareVersions, pickUnseenRelease } from "@utils/releaseNotes";
@@ -30,10 +30,10 @@ function ReleaseModal({ release, ...props }: RenderModalProps & { release: Relea
     const { t } = useI18n();
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
-            title={t("What's new in Suncord {version}", { version: release.version })}
+            title={t("What's new in Sunnycord {version}", { version: release.version })}
             subtitle={t(release.summary)}
             actions={[{ text: t("Got it"), variant: "primary", onClick: props.onClose }]}
         >
@@ -48,7 +48,7 @@ function ReleaseModal({ release, ...props }: RenderModalProps & { release: Relea
                     </li>
                 ))}
             </ul>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 
@@ -78,7 +78,7 @@ function WhatsNewPill({ release, onClosed }: { release: Release; onClosed(): voi
 
     return (
         <div
-            className={classes(cl("pill", { leaving }), SUNCORD_THEME)}
+            className={classes(cl("pill", { leaving }), SUNNYCORD_THEME)}
             role="status"
             onMouseEnter={stopTimer}
             onMouseLeave={startTimer}
@@ -91,8 +91,8 @@ function WhatsNewPill({ release, onClosed }: { release: Release; onClosed(): voi
                     setLeaving(true);
                 }}
             >
-                <span className="ec-mark-tile"><SuncordMark /></span>
-                <span>{t("Suncord updated to {version}", { version: release.version })}</span>
+                <span className="ec-mark-tile"><SunnycordMark /></span>
+                <span>{t("Sunnycord updated to {version}", { version: release.version })}</span>
                 <span className={cl("pill-link")}>{t("See what's new")}</span>
             </button>
             <button className={cl("pill-close")} aria-label={t("Close")} onClick={() => setLeaving(true)}>×</button>
@@ -121,7 +121,7 @@ export async function maybeShowWhatsNew(justUpdated: boolean) {
     const lastSeen = await DataStore.get<string>(LAST_SEEN_KEY);
     if (lastSeen !== VERSION) await DataStore.set(LAST_SEEN_KEY, VERSION);
 
-    if (!Settings.autoUpdateNotification || getIsSuncordHidden()) return;
+    if (!Settings.autoUpdateNotification || getIsSunnycordHidden()) return;
 
     const release = pickUnseenRelease(RELEASES, VERSION, lastSeen, justUpdated);
     if (release) showPill(release);

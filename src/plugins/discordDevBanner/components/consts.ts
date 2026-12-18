@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,7 +13,7 @@ export const settings = definePluginSettings({
     format: {
         component: ({ setValue }) => FormatSetting(setValue),
         type: OptionType.COMPONENT,
-        default: "{suncordIcon} Suncord {suncordVersion} ({suncordHash})",
+        default: "{sunnycordIcon} Sunnycord {sunnycordVersion} ({sunnycordHash})",
         restartNeeded: true
     }
 });
@@ -33,16 +33,16 @@ export const settingVariables = [
     "{buildNumber} - Discord build number (e.g. 123456)",
     "{buildHash} - Discord build hash (e.g. 123456789)",
     "",
-    "Suncord Variables:",
-    "{suncordIcon} - Suncord icon",
-    "{suncordName} - Suncord",
-    "{suncordVersion} - Version of Suncord (e.g. 1.0.0)",
-    "{suncordHash} - Suncord build hash (e.g. 123456789)",
-    "{suncordPlatform} - Platform Suncord is running on (e.g. Dev Build)",
+    "Sunnycord Variables:",
+    "{sunnycordIcon} - Sunnycord icon",
+    "{sunnycordName} - Sunnycord",
+    "{sunnycordVersion} - Version of Sunnycord (e.g. 1.0.0)",
+    "{sunnycordHash} - Sunnycord build hash (e.g. 123456789)",
+    "{sunnycordPlatform} - Platform Sunnycord is running on (e.g. Dev Build)",
     "",
-    "Suncord Desktop Variables:",
-    "{desktopHash} - Suncord Desktop build hash (e.g. 123456789)",
-    "{desktopPlatform} - Platform Suncord Desktop is running on (e.g. Dev Build)",
+    "Sunnycord Desktop Variables:",
+    "{desktopHash} - Sunnycord Desktop build hash (e.g. 123456789)",
+    "{desktopPlatform} - Platform Sunnycord Desktop is running on (e.g. Dev Build)",
     "",
     "Client Variables:",
     "{clientIcon} - Desktop icon",

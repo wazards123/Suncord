@@ -1,8 +1,8 @@
 
 // Appended to the generated ~plugins module of the desktop build, where the code of lazy plugins is kept outside the
 // script (see scripts/build/pluginChunks.mjs). Each piece of that code is a chunk: a function the preload defines on
-// window.SuncordChunks, taking (require, module, exports). The preload defines the chunks of the plugins that are on
-// before this script runs, and SuncordNative.pluginChunks.load defines any other one when something needs it.
+// window.SunnycordChunks, taking (require, module, exports). The preload defines the chunks of the plugins that are on
+// before this script runs, and SunnycordNative.pluginChunks.load defines any other one when something needs it.
 // Chunk ids are "c<n>"; "k<n>" is the n-th core module a chunk imports, from $coreModules.
 
 // esbuild's CommonJS module helpers, which every chunk would otherwise declare itself. Passed to each chunk after
@@ -34,7 +34,7 @@ const $helpers = [
     mod => $copyProps($defProp({}, "__esModule", { value: true }), mod)
 ];
 
-const $chunkFactories = window.SuncordChunks ??= {};
+const $chunkFactories = window.SunnycordChunks ??= {};
 const $chunkModules = {};
 const $coreExports = [];
 const $entryChunkOf = {};
@@ -71,7 +71,7 @@ function $fetchChunks(ids) {
     // Listing every plugin (the plugins tab, search) reads them one after another; after several in a row, get the
     // rest in the same round trip instead of one each
     if ($burst++ === 0) setTimeout(() => $burst = 0);
-    SuncordNative.pluginChunks.load($burst >= 8 ? ids.concat(Object.values($entryChunkOf)) : ids);
+    SunnycordNative.pluginChunks.load($burst >= 8 ? ids.concat(Object.values($entryChunkOf)) : ids);
 }
 
 function $chunkRequire(id) {
@@ -133,5 +133,5 @@ export function preloadPluginCode(names) {
         const id = $entryChunkOf[name];
         if (id && !$chunkModules[id] && !$chunkFactories[id]) ids.push(id);
     }
-    if (ids.length) SuncordNative.pluginChunks.load(ids);
+    if (ids.length) SunnycordNative.pluginChunks.load(ids);
 }

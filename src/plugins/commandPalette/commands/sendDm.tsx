@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,7 +7,7 @@
 import type { FormFieldOption, FormSubmitExtras, PaletteCommand } from "@plugins/commandPalette/api/types";
 import { fuzzyScore } from "@plugins/commandPalette/search/ranker";
 import { SendIcon } from "@plugins/commandPalette/ui/icons";
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
+import { CloudUploadPlatform } from "@sunnycord/discord-types/enums";
 import { openPrivateChannel, sendMessage } from "@utils/discord";
 import { sleep } from "@utils/misc";
 import { ChannelStore, CloudUploader, IconUtils, RelationshipStore, showToast, Toasts, UserStore } from "@webpack/common";

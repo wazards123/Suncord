@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,7 @@ import { deleteSnapshot, listSnapshots, restoreSnapshot, SnapshotInfo, takeSnaps
 import { Button } from "@components/Button";
 import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { classNameFactory } from "@utils/css";
 import { t, useI18n } from "@utils/i18n";
 import { Margins } from "@utils/margins";
@@ -34,7 +34,7 @@ const formatDate = (at: number) => new Date(at).toLocaleString(undefined, { date
 
 function confirmRestore(snapshot: SnapshotInfo) {
     openModal(props => (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="sm"
             title={t("Go back to {date}?", { date: formatDate(snapshot.at) })}
@@ -83,7 +83,7 @@ export function SnapshotsSection() {
                 </Button>
             </div>
             <Paragraph className={Margins.bottom8}>
-                {t("Suncord keeps a copy of your settings once a day while Discord runs fine, and before anything that changes many plugins at once. They stay on this device.")}
+                {t("Sunnycord keeps a copy of your settings once a day while Discord runs fine, and before anything that changes many plugins at once. They stay on this device.")}
             </Paragraph>
 
             {snapshots?.length

@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and Megumin
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import { PlaceholderIcon } from "@components/Icons";
-import { BackupAndRestoreTab, DiagnosticsTab, PatchHelperTab, PluginsTab, SuncordTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
-import { BackupTabIcon, DiagnosticsTabIcon, PatchHelperTabIcon, PluginsTabIcon, SuncordLogoIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SuncordIcons";
+import { BackupAndRestoreTab, DiagnosticsTab, PatchHelperTab, PluginsTab, SunnycordTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
+import { BackupTabIcon, DiagnosticsTabIcon, PatchHelperTabIcon, PluginsTabIcon, SunnycordLogoIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SunnycordIcons";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import { t } from "@utils/i18n";
@@ -66,7 +66,7 @@ interface EntryOptions {
 const GLIDE_SHOWN = "ec-side-lit";
 
 /**
- * One hover highlight shared by Suncord's sidebar entries, sliding to whichever is under the pointer (like the
+ * One hover highlight shared by Sunnycord's sidebar entries, sliding to whichever is under the pointer (like the
  * Control Center rows). Discord's own entries keep their hover. The highlight is a child of Discord's list, added
  * once; React leaves nodes it didn't create alone
  */
@@ -96,7 +96,7 @@ function glide(list: HTMLElement) {
     list.onpointerleave = () => light.classList.remove(GLIDE_SHOWN);
 }
 
-/** Tags an entry as Suncord's (going by the icon it renders) for the highlight */
+/** Tags an entry as Sunnycord's (going by the icon it renders) for the highlight */
 function markEntry(icon: HTMLElement | null) {
     const item = icon?.closest<HTMLElement>("[data-settings-sidebar-item]");
     if (!item?.parentElement) return;
@@ -114,7 +114,7 @@ interface SettingsLayoutBuilder {
 const settings = definePluginSettings({
     settingsLocation: {
         type: OptionType.SELECT,
-        get description() { return t("Where to put the Suncord settings section"); },
+        get description() { return t("Where to put the Sunnycord settings section"); },
         get options() {
             return [
                 { label: t("At the very top"), value: "top" },
@@ -128,7 +128,7 @@ const settings = definePluginSettings({
     },
     includeSuncordInfoWhenCopying: {
         type: OptionType.BOOLEAN,
-        get description() { return t("Also copy Suncord info (Suncord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page"); },
+        get description() { return t("Also copy Sunnycord info (Sunnycord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page"); },
         default: true
     }
 });
@@ -199,53 +199,53 @@ export default definePlugin({
         if (originalLayoutBuilder.key !== "$Root") return layout;
         if (!Array.isArray(layout)) return layout;
 
-        if (layout.some(s => s?.key === "suncord_section")) return layout;
-        if (getIsSuncordHidden()) return layout;
+        if (layout.some(s => s?.key === "sunnycord_section")) return layout;
+        if (getIsSunnycordHidden()) return layout;
 
         const { buildEntry } = this;
 
-        const suncordEntries: SettingsLayoutNode[] = [
+        const sunnycordEntries: SettingsLayoutNode[] = [
             buildEntry({
-                key: "suncord_main",
-                title: "Suncord",
-                panelTitle: "Suncord Settings",
-                Component: SuncordTab,
-                Icon: SuncordLogoIcon
+                key: "sunnycord_main",
+                title: "Sunnycord",
+                panelTitle: "Sunnycord Settings",
+                Component: SunnycordTab,
+                Icon: SunnycordLogoIcon
             }),
             buildEntry({
-                key: "suncord_plugins",
+                key: "sunnycord_plugins",
                 title: "Plugins",
                 Component: PluginsTab,
                 Icon: PluginsTabIcon
             }),
             buildEntry({
-                key: "suncord_themes",
+                key: "sunnycord_themes",
                 title: "Themes",
                 Component: ThemesTab,
                 Icon: ThemesTabIcon
             }),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
-                key: "suncord_updater",
+                key: "sunnycord_updater",
                 title: "Updater",
-                panelTitle: "Suncord Updater",
+                panelTitle: "Sunnycord Updater",
                 Component: UpdaterTab,
                 Icon: UpdaterTabIcon
             }),
 
             buildEntry({
-                key: "suncord_backup_restore",
+                key: "sunnycord_backup_restore",
                 title: "Backup & Restore",
                 Component: BackupAndRestoreTab,
                 Icon: BackupTabIcon
             }),
             buildEntry({
-                key: "suncord_diagnostics",
+                key: "sunnycord_diagnostics",
                 title: "Diagnostics",
                 Component: DiagnosticsTab,
                 Icon: DiagnosticsTabIcon
             }),
             !IS_STANDALONE && PatchHelperTab && buildEntry({
-                key: "suncord_patch_helper",
+                key: "sunnycord_patch_helper",
                 title: "Patch Helper",
                 Component: PatchHelperTab,
                 Icon: PatchHelperTabIcon
@@ -257,7 +257,7 @@ export default definePlugin({
                 if (Object.values(FallbackSectionTypes).includes(section)) return null;
 
                 return buildEntry({
-                    key: `suncord_deprecated_custom_${section}`,
+                    key: `sunnycord_deprecated_custom_${section}`,
                     title: label,
                     Component: element,
                     Icon: PlaceholderIcon
@@ -265,11 +265,11 @@ export default definePlugin({
             })
         ].filter(isTruthy);
 
-        const suncordSection: SettingsLayoutNode = {
-            key: "suncord_section",
+        const sunnycordSection: SettingsLayoutNode = {
+            key: "sunnycord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => t("Suncord Settings"),
-            buildLayout: () => suncordEntries
+            useTitle: () => t("Sunnycord Settings"),
+            buildLayout: () => sunnycordEntries
         };
 
         const { settingsLocation } = settings.store;
@@ -292,7 +292,7 @@ export default definePlugin({
             idx += 1;
         }
 
-        layout.splice(idx, 0, suncordSection);
+        layout.splice(idx, 0, sunnycordSection);
 
         return layout;
     },
@@ -302,12 +302,12 @@ export default definePlugin({
     customEntries: [] as EntryOptions[],
 
     get electronVersion() {
-        return SuncordNative.native.getVersions().electron || null;
+        return SunnycordNative.native.getVersions().electron || null;
     },
 
     get chromiumVersion() {
         try {
-            return SuncordNative.native.getVersions().chrome
+            return SunnycordNative.native.getVersions().chrome
                 // @ts-expect-error Typescript will add userAgentData IMMEDIATELY
                 || navigator.userAgentData?.brands?.find(b => b.brand === "Chromium" || b.brand === "Google Chrome")?.version
                 || null;
@@ -319,7 +319,7 @@ export default definePlugin({
     get additionalInfo() {
         if (IS_DEV) return " (Dev)";
         if (IS_WEB) return " (Web)";
-        if (IS_SUNCORD_DESKTOP) return ` (Suncord Desktop v${SuncordDesktopNative.app.getVersion()})`;
+        if (IS_SUNNYCORD_DESKTOP) return ` (Sunnycord Desktop v${SunnycordDesktopNative.app.getVersion()})`;
         if (IS_STANDALONE) return " (Standalone)";
         return "";
     },
@@ -327,7 +327,7 @@ export default definePlugin({
     getInfoRows() {
         const { electronVersion, chromiumVersion, additionalInfo } = this;
 
-        const rows = [`Suncord ${gitHash}${additionalInfo}`];
+        const rows = [`Sunnycord ${gitHash}${additionalInfo}`];
 
         if (electronVersion) rows.push(`Electron ${electronVersion}`);
         if (chromiumVersion) rows.push(`Chromium ${chromiumVersion}`);

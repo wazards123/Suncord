@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,13 +8,13 @@ import { Flex } from "@components/Flex";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { getErrorMessage } from "@plugins/serverBackup/api";
 import { parseBackup, readBackupFile } from "@plugins/serverBackup/backup";
 import { restoreBackup } from "@plugins/serverBackup/restore";
 import { settings } from "@plugins/serverBackup/settings";
 import { ChannelTypes, GuildBackup, RestoreProgress, RestoreReport } from "@plugins/serverBackup/types";
-import type { Guild, RenderModalProps } from "@suncord/discord-types";
+import type { Guild, RenderModalProps } from "@sunnycord/discord-types";
 import { readClipboard } from "@utils/clipboard";
 import { t } from "@utils/i18n";
 import { Button, openModal, showToast, TextArea, useMemo, useState } from "@webpack/common";
@@ -111,7 +111,7 @@ function RestoreModal({ props, guild }: { props: RenderModalProps; guild: Guild;
         : 0;
 
     return (
-        <SuncordModal
+        <SunnycordModal
             {...props}
             size="md"
             title={t("Restore Server Backup")}
@@ -199,7 +199,7 @@ function RestoreModal({ props, guild }: { props: RenderModalProps; guild: Guild;
 
                 {report ? <RestoreResult report={report} /> : null}
             </Flex>
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

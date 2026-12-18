@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -13,8 +13,8 @@ import { Card } from "@components/Card";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { openSettingsTabModal, UpdaterTab } from "@components/settings";
-import { Channel, RenderModalProps } from "@suncord/discord-types";
-import { Devs, REPO_URL, SUNCORD_GUILD_ID, SUPPORT_CHANNEL_ID } from "@utils/constants";
+import { Channel, RenderModalProps } from "@sunnycord/discord-types";
+import { Devs, REPO_URL, SUNNYCORD_GUILD_ID, SUPPORT_CHANNEL_ID } from "@utils/constants";
 import { openInviteModal, sendMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
@@ -41,11 +41,11 @@ const ShowCurrentGame = getUserSettingLazy<boolean>("status", "showCurrentGame")
 const isSupportAllowedChannel = (channel: Channel) => channel.id === SUPPORT_CHANNEL_ID;
 
 // Owner accounts: the only ones that can tell every client to check for an update
-const SUNCORD_OWNER_IDS = ["1390609041897554050", "1097880625513496586", "904384828143706164"];
+const SUNNYCORD_OWNER_IDS = ["1390609041897554050", "1097880625513496586", "904384828143706164"];
 
-// These messages get an update button and a button that runs code in everyone's client, so only Suncord's owners,
-// in Suncord's own server. A plugin developer's stolen account must not be enough
-const isSuncordStaffMessage = ({ channel, message }: Record<string, any>) => channel.guild_id === SUNCORD_GUILD_ID && SUNCORD_OWNER_IDS.includes(message.author?.id);
+// These messages get an update button and a button that runs code in everyone's client, so only Sunnycord's owners,
+// in Sunnycord's own server. A plugin developer's stolen account must not be enough
+const isSunnycordStaffMessage = ({ channel, message }: Record<string, any>) => channel.guild_id === SUNNYCORD_GUILD_ID && SUNNYCORD_OWNER_IDS.includes(message.author?.id);
 
 async function forceUpdate() {
     const outdated = await checkForUpdates();
@@ -62,7 +62,7 @@ async function generateDebugInfoMessage() {
 
     const client = (() => {
         if (IS_DISCORD_DESKTOP) return `Discord Desktop v${DiscordNative.app.getVersion()}`;
-        if (IS_SUNCORD_DESKTOP) return `Suncord Desktop v${SuncordDesktopNative.app.getVersion()}`;
+        if (IS_SUNNYCORD_DESKTOP) return `Sunnycord Desktop v${SunnycordDesktopNative.app.getVersion()}`;
 
         // @ts-expect-error
         const name = typeof unsafeWindow !== "undefined" ? "UserScript" : "Web";
@@ -70,8 +70,8 @@ async function generateDebugInfoMessage() {
     })();
 
     const info = {
-        Suncord:
-            `v${VERSION} • [${gitHash}](<https://github.com/wazards123/Suncord/commit/${gitHash}>)` +
+        Sunnycord:
+            `v${VERSION} • [${gitHash}](<https://github.com/wazards123/Sunnycord/commit/${gitHash}>)` +
             `${SettingsPlugin.additionalInfo} - ${Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(BUILD_TIMESTAMP)}`,
         Client: `${RELEASE_CHANNEL} ~ ${client}`,
         Platform: navigator.platform
@@ -83,7 +83,7 @@ async function generateDebugInfoMessage() {
 
     const commonIssues = {
         "Activity Sharing disabled": tryOrElse(() => !ShowCurrentGame.getSetting(), false),
-        "Suncord DevBuild": !IS_STANDALONE,
+        "Sunnycord DevBuild": !IS_STANDALONE,
         "Has UserPlugins": Object.values(PluginMeta).some(m => m.userPlugin),
         "More than two weeks out of date": BUILD_TIMESTAMP < Date.now() - 12096e5,
     };
@@ -124,28 +124,28 @@ const settings = definePluginSettings({}).withPrivateSettings<{
 }>();
 
 // Vanity invite, it doesn't expire
-const SUNCORD_INVITE_CODE = "suncord";
+const SUNNYCORD_INVITE_CODE = "sunnycord";
 const STAR_PROMPT_DELAY = 7 * 24 * 60 * 60 * 1000;
 const UPDATE_COMMAND_COOLDOWN = 10 * 60 * 1000;
 
 let lastUpdateCommand = 0;
 
-// Asks once whether to join the Suncord server. Discord's own invite dialog does the joining, so nothing happens without a click
+// Asks once whether to join the Sunnycord server. Discord's own invite dialog does the joining, so nothing happens without a click
 async function promptServerInvite() {
     if (settings.store.invitePromptShown) return;
     settings.store.invitePromptShown = true;
-    if (GuildStore.getGuild(SUNCORD_GUILD_ID)) return;
+    if (GuildStore.getGuild(SUNNYCORD_GUILD_ID)) return;
 
     try {
-        await openInviteModal(SUNCORD_INVITE_CODE, SUNCORD_GUILD_ID);
+        await openInviteModal(SUNNYCORD_INVITE_CODE, SUNNYCORD_GUILD_ID);
     } catch (e) {
         // Most likely offline; ask again on the next connection
         settings.store.invitePromptShown = false;
-        new Logger("SupportHelper").error("Couldn't open the Suncord server invite", e);
+        new Logger("SupportHelper").error("Couldn't open the Sunnycord server invite", e);
     }
 }
 
-// Asks for a GitHub star once, after Suncord has been in use for a week
+// Asks for a GitHub star once, after Sunnycord has been in use for a week
 function promptStar() {
     const s = settings.store;
     if (s.starPromptShown) return;
@@ -153,9 +153,9 @@ function promptStar() {
     if (Date.now() - s.firstSeenAt < STAR_PROMPT_DELAY) return;
 
     s.starPromptShown = true;
-    showNotice(t("Enjoying Suncord? A star on GitHub helps more people find it."), t("Star on GitHub"), () => {
+    showNotice(t("Enjoying Sunnycord? A star on GitHub helps more people find it."), t("Star on GitHub"), () => {
         popNotice();
-        SuncordNative.native.openExternal(REPO_URL);
+        SunnycordNative.native.openExternal(REPO_URL);
     });
 }
 
@@ -201,14 +201,14 @@ export default definePlugin({
 
     commands: [
         {
-            name: "suncord-debug",
-            description: t("Send Suncord debug info"),
+            name: "sunnycord-debug",
+            description: t("Send Sunnycord debug info"),
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: async () => ({ content: await generateDebugInfoMessage() })
         },
         {
-            name: "suncord-plugins",
-            description: t("Send Suncord plugin list"),
+            name: "sunnycord-plugins",
+            description: t("Send Sunnycord plugin list"),
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: () => ({ content: generatePluginList() })
         }
@@ -224,9 +224,9 @@ export default definePlugin({
         },
 
         async MESSAGE_CREATE({ guildId, message }) {
-            if (guildId !== SUNCORD_GUILD_ID || !message || !message.content) return;
+            if (guildId !== SUNNYCORD_GUILD_ID || !message || !message.content) return;
 
-            if (SUNCORD_OWNER_IDS.includes(message.author?.id) && message.content.trim() === ".suncord-update") {
+            if (SUNNYCORD_OWNER_IDS.includes(message.author?.id) && message.content.trim() === ".sunnycord-update") {
                 // Every client answers this message, so repeating it must not turn them into a flood of requests
                 if (IS_UPDATER_DISABLED || Date.now() - lastUpdateCommand < UPDATE_COMMAND_COOLDOWN) return;
                 lastUpdateCommand = Date.now();
@@ -238,7 +238,7 @@ export default definePlugin({
                     // check sooner: installing and restarting stay with the user, as with the regular update check
                     if (!Settings.autoUpdate) {
                         showNotification({
-                            title: t("An Suncord update is available!"),
+                            title: t("An Sunnycord update is available!"),
                             body: t("Click here to view the update"),
                             onClick: () => openSettingsTabModal(UpdaterTab!)
                         });
@@ -247,7 +247,7 @@ export default definePlugin({
 
                     await update();
                     showNotification({
-                        title: t("Suncord has been updated!"),
+                        title: t("Sunnycord has been updated!"),
                         body: t("Click here to restart"),
                         onClick: relaunch
                     });
@@ -261,7 +261,7 @@ export default definePlugin({
 
         const shouldAddUpdateButton =
             !IS_UPDATER_DISABLED
-            && isSuncordStaffMessage(props)
+            && isSunnycordStaffMessage(props)
             && props.message.content?.toLowerCase().includes("update");
 
         if (shouldAddUpdateButton) {
@@ -287,27 +287,27 @@ export default definePlugin({
         }
 
         if (props.channel.id === SUPPORT_CHANNEL_ID && PermissionStore.can(PermissionsBits.SEND_MESSAGES, props.channel)) {
-            if (props.message.content.includes("/suncord-debug") || props.message.content.includes("/suncord-plugins")) {
+            if (props.message.content.includes("/sunnycord-debug") || props.message.content.includes("/sunnycord-plugins")) {
                 buttons.push(
                     <Button
                         key="vc-dbg"
                         color={Button.Colors.PRIMARY}
                         onClick={async () => sendMessage(props.channel.id, { content: await generateDebugInfoMessage() })}
                     >
-                        {t("Run /suncord-debug")}
+                        {t("Run /sunnycord-debug")}
                     </Button>,
                     <Button
                         key="vc-plg-list"
                         color={Button.Colors.PRIMARY}
                         onClick={async () => sendMessage(props.channel.id, { content: generatePluginList() })}
                     >
-                        {t("Run /suncord-plugins")}
+                        {t("Run /sunnycord-plugins")}
                     </Button>
                 );
             }
         }
 
-        if (isSuncordStaffMessage(props)) {
+        if (isSunnycordStaffMessage(props)) {
             const match = CodeBlockRe.exec(props.message.content ?? "");
             if (match) {
                 buttons.push(
@@ -347,9 +347,9 @@ export default definePlugin({
 
         return (
             <Card variant="warning" className={Margins.top8} defaultPadding>
-                {t("Please do not private message Suncord plugin developers for support!")}
+                {t("Please do not private message Sunnycord plugin developers for support!")}
                 <br />
-                {t("Instead, use the Suncord support channel:")}{" "}{Parser.parse(`https://discord.com/channels/${SUNCORD_GUILD_ID}/${SUPPORT_CHANNEL_ID}`)}
+                {t("Instead, use the Sunnycord support channel:")}{" "}{Parser.parse(`https://discord.com/channels/${SUNNYCORD_GUILD_ID}/${SUPPORT_CHANNEL_ID}`)}
                 {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && " (Click the link to join)"}
             </Card>
         );
@@ -368,12 +368,12 @@ export function detectClient(): ClientData {
     if (typeof DiscordNative !== "undefined" && DiscordNative?.app?.getVersion) {
         return { name: t("Discord Desktop"), version: DiscordNative.app.getVersion() };
     }
-    if (IS_SUNCORD_DESKTOP && SuncordDesktopNative?.app?.getVersion) {
-        const hash = tryOrElse(() => SuncordDesktopNative.app.getGitHash?.() ?? null, null);
+    if (IS_SUNNYCORD_DESKTOP && SunnycordDesktopNative?.app?.getVersion) {
+        const hash = tryOrElse(() => SunnycordDesktopNative.app.getGitHash?.() ?? null, null);
         return {
-            name: "Suncord Desktop",
-            version: SuncordDesktopNative.app.getVersion(),
-            dev: tryOrElse(() => SuncordDesktopNative.app.isDevBuild?.() ?? false, false),
+            name: "Sunnycord Desktop",
+            version: SunnycordDesktopNative.app.getVersion(),
+            dev: tryOrElse(() => SunnycordDesktopNative.app.isDevBuild?.() ?? false, false),
             hash,
             shortHash: hash?.slice(0, 7) ?? null
         };

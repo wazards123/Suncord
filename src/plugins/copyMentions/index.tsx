@@ -1,13 +1,13 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Nays
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import type { Channel, Message, User } from "@suncord/discord-types";
-import { ApplicationCommandInputType, ApplicationCommandType } from "@suncord/discord-types/enums";
+import type { Channel, Message, User } from "@sunnycord/discord-types";
+import { ApplicationCommandInputType, ApplicationCommandType } from "@sunnycord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import { copyWithToast, getCurrentGuild } from "@utils/discord";
 import definePlugin, { OptionType } from "@utils/types";

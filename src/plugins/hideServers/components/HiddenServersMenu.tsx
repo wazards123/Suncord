@@ -1,14 +1,14 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2024 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { BaseText } from "@components/BaseText";
 import { Heading } from "@components/Heading";
-import { SuncordModal } from "@components/SuncordModal";
+import { SunnycordModal } from "@components/SunnycordModal";
 import { HiddenServersStore } from "@plugins/hideServers/HiddenServersStore";
-import { Guild, RenderModalProps } from "@suncord/discord-types";
+import { Guild, RenderModalProps } from "@sunnycord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { getGuildAcronym } from "@utils/discord";
 import { t } from "@utils/i18n";
@@ -22,9 +22,9 @@ const IconClasses = findCssClassesLazy("icon", "acronym", "childWrapper");
 function HiddenServersModal({ modalProps, close }: { modalProps: RenderModalProps; close(): void; }) {
     const guilds = useStateFromStores([HiddenServersStore], () => HiddenServersStore.hiddenGuildsDetail());
     return (
-        <SuncordModal {...modalProps} size="lg" title={t("Hidden Servers")}>
+        <SunnycordModal {...modalProps} size="lg" title={t("Hidden Servers")}>
             <HiddenServersMenu guilds={guilds} />
-        </SuncordModal>
+        </SunnycordModal>
     );
 }
 

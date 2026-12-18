@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2022 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -39,7 +39,7 @@ const logger = new Logger("PluginManager", "#a6d189");
 /** Plain CSS imported inside a plugin folder, registered at build time and only injected while that plugin runs */
 function getFolderStyles(name: string): string[] {
     const folder = PluginMeta[name]?.folderName;
-    return (folder && window.SuncordPluginStyles?.[folder]) || [];
+    return (folder && window.SunnycordPluginStyles?.[folder]) || [];
 }
 
 export const PMLogger = logger;
@@ -57,7 +57,7 @@ export function isPluginEnabled(p: string) {
     return (
         getPluginFlag(p, "required") ||
         (isPluginLoaded(p) && Plugins[p]?.isDependency) ||
-        // In safe mode only what Suncord itself needs runs. The choices stay saved for the next normal start
+        // In safe mode only what Sunnycord itself needs runs. The choices stay saved for the next normal start
         (!IS_SAFE_MODE && Settings.plugins[p]?.enabled)
     ) ?? false;
 }
@@ -82,7 +82,7 @@ export function hasAnyVisibleSettings({ settings }: Plugin) {
     return !!settings && Object.values(settings.def).some(s => !isSettingHidden(settings, s));
 }
 
-export function addPatch(newPatch: Omit<Patch, "plugin">, pluginName: string, pluginPath = `Suncord.Plugins.plugins[${JSON.stringify(pluginName)}]`) {
+export function addPatch(newPatch: Omit<Patch, "plugin">, pluginName: string, pluginPath = `Sunnycord.Plugins.plugins[${JSON.stringify(pluginName)}]`) {
     const patch = newPatch as Patch;
     patch.plugin = pluginName;
 

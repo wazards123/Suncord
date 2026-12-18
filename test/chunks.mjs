@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -21,16 +21,16 @@ function check(name, ok, detail = "") {
 }
 
 // Must match the build and src/shared/pluginChunks.ts
-const CHUNKS_MARKER = "\n/*suncord-chunks ";
-const LOCALES_MARKER = "\n/*suncord-locales\n";
+const CHUNKS_MARKER = "\n/*sunnycord-chunks ";
+const LOCALES_MARKER = "\n/*sunnycord-locales\n";
 const unescapeChunk = text => text.replace(/\x7f(\x7f?)/g, "$1");
 
-// Both desktop builds keep their plugin code and translations this way: Discord's app (renderer.js) and Suncord
-// Desktop (suncordDesktopRenderer.js). Returns what the loader tests below need
+// Both desktop builds keep their plugin code and translations this way: Discord's app (renderer.js) and Sunnycord
+// Desktop (sunnycordDesktopRenderer.js). Returns what the loader tests below need
 function checkRendererFile(name) {
     const file = readFileSync(join(ROOT, "dist", name));
     console.log(`\n${name}`);
-    const layout = /\/\*suncord-layout (\d+) (\d+) (-?\d+)\*\/\n?$/.exec(file.toString("latin1", file.length - 96));
+    const layout = /\/\*sunnycord-layout (\d+) (\d+) (-?\d+)\*\/\n?$/.exec(file.toString("latin1", file.length - 96));
     check(`${name} ends with where its parts start`, !!layout);
     if (!layout) process.exit(1);
     const [chunksAt, dataAt, tablesAt] = layout.slice(1).map(Number);
@@ -48,7 +48,7 @@ function checkRendererFile(name) {
     check("the chunk section is one comment", section.indexOf("*/") === section.length - 3, section.indexOf("*/"));
 
     const script = file.toString("utf-8", 0, chunksAt);
-    check("the script itself never mentions the chunk data", !script.includes("SuncordChunks.c0=function"));
+    check("the script itself never mentions the chunk data", !script.includes("SunnycordChunks.c0=function"));
     check("the script is plain Latin-1, so V8 keeps it at one byte a character", !/[^\0-\xff]/.test(script));
 
     // Plain CSS that only plugin chunks import (src/components) is moved into the stylesheet by the build
@@ -57,7 +57,7 @@ function checkRendererFile(name) {
     check(`${name.replace(/\.js$/, ".css")} has the styles that only plugin chunks import`, !missingStyles.length, missingStyles);
 
     // Each chunk parses, defines itself under its own id, and only imports chunks that exist
-    const context = { SuncordChunks: {} };
+    const context = { SunnycordChunks: {} };
     const broken = [];
     const badDeps = [];
     let bytes = 0;
@@ -67,7 +67,7 @@ function checkRendererFile(name) {
         const code = unescapeChunk(file.toString("utf-8", dataAt + offset, dataAt + offset + length));
         try {
             new Script(code, { filename: `chunk-${n}` }).runInNewContext(context);
-            if (typeof context.SuncordChunks[`c${n}`] !== "function") broken.push(`c${n} defines nothing`);
+            if (typeof context.SunnycordChunks[`c${n}`] !== "function") broken.push(`c${n} defines nothing`);
         } catch (e) {
             broken.push(`c${n}: ${e.message}`);
         }
@@ -88,7 +88,7 @@ function checkRendererFile(name) {
     const lastExports = n => {
         const module = { exports: {} };
         try {
-            context.SuncordChunks[`c${n}`](null, module);
+            context.SunnycordChunks[`c${n}`](null, module);
         } catch { }
         return module.exports;
     };
@@ -112,12 +112,12 @@ function checkRendererFile(name) {
     console.log(`\n${names.length} lazy plugins in ${ranges.length} chunks, ${Math.round(bytes / 1024)} KB. Script ${Math.round(chunksAt / 1024)} KB; a fresh install also runs ${needed.size} chunks, ${Math.round(startupBytes / 1024)} KB`);
     return { file, chunksAt };
 }
-checkRendererFile("suncordDesktopRenderer.js");
+checkRendererFile("sunnycordDesktopRenderer.js");
 const { file, chunksAt } = checkRendererFile("renderer.js");
 
 // The first asynchronous file call in a window process starts Node's thread pool there, and Windows commits the 8 MB
 // stack of each of its four threads up front: 32 MB for the whole session. The preload sticks to synchronous calls
-for (const name of ["preload.js", "suncordDesktopPreload.js"]) {
+for (const name of ["preload.js", "sunnycordDesktopPreload.js"]) {
     const preload = readFileSync(join(ROOT, "dist", name), "utf-8");
     const asyncFs = preload.match(/fs\/promises|\.promises\b|\.(readFile|writeFile|appendFile|rename|rm|unlink|mkdir|readdir|copyFile|access|lstat)\)?\(/g);
     check(`${name} makes no asynchronous file calls`, !asyncFs, asyncFs?.slice(0, 5));
@@ -131,13 +131,13 @@ mkdirSync(OUT, { recursive: true });
 await esbuild.build({
     entryPoints: [join(ROOT, "src", "pluginChunkLoader.ts")],
     bundle: true, platform: "node", format: "cjs", outfile: join(OUT, "loader.cjs"), logLevel: "error", tsconfig: join(ROOT, "tsconfig.json"),
-    define: { IS_DISCORD_DESKTOP: "true", IS_SUNCORD_DESKTOP: "false" },
+    define: { IS_DISCORD_DESKTOP: "true", IS_SUNNYCORD_DESKTOP: "false" },
     plugins: [{
         name: "stub-electron",
         setup(b) {
             b.onResolve({ filter: /^electron\/renderer$/ }, () => ({ path: "electron", namespace: "stub" }));
             // The loader asks the page which chunks it never ran; __unused answers that
-            b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const webFrame = { executeJavaScript: code => code.startsWith(\"Object.keys(window.SuncordChunks\") ? Promise.resolve(globalThis.__unused ?? []) : (globalThis.__ran.push(code), Promise.resolve()) };", loader: "js" }));
+            b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const webFrame = { executeJavaScript: code => code.startsWith(\"Object.keys(window.SunnycordChunks\") ? Promise.resolve(globalThis.__unused ?? []) : (globalThis.__ran.push(code), Promise.resolve()) };", loader: "js" }));
         }
     }]
 });
@@ -161,7 +161,7 @@ const someOn = { plugins: { Translate: { enabled: true } } };
 let L = loader();
 const firstScript = L.loadRenderer(rendererPath, someOn);
 check("a start runs the script and nothing after it", firstScript === file.toString("utf-8", 0, chunksAt + 1));
-check("the code of plugins that are on is defined before it", ran().length === 1 && ran()[0].includes("SuncordChunks.c"));
+check("the code of plugins that are on is defined before it", ran().length === 1 && ran()[0].includes("SunnycordChunks.c"));
 const turkish = L.readLocaleTable(rendererPath, "tr", "dict");
 check("a translation table is read from the file", !!turkish && turkish.length > 1000);
 await settle();
@@ -169,12 +169,12 @@ check("the start writes the startup file", existsSync(startupPath));
 
 L = loader();
 check("the next start gets the same script from the startup file", L.loadRenderer(rendererPath, someOn) === firstScript);
-check("and the same plugin code", ran().length === 1 && ran()[0].includes("SuncordChunks.c"));
+check("and the same plugin code", ran().length === 1 && ran()[0].includes("SunnycordChunks.c"));
 check("and the translation it read", L.readLocaleTable(rendererPath, "tr", "dict") === turkish);
 
 const startupChunkIds = () => {
     const text = readFileSync(startupPath, "latin1");
-    const header = /^\/\*suncord-startup (\d+)/.exec(text);
+    const header = /^\/\*sunnycord-startup (\d+)/.exec(text);
     const meta = JSON.parse(readFileSync(startupPath).toString("utf-8", text.indexOf("\n") + 1, text.indexOf("\n") + 1 + Number(header[1])));
     return meta.chunks.map(([n]) => n);
 };
@@ -196,7 +196,7 @@ check("a chunk the start didn't run is left out of the startup file", !after.inc
 L = loader();
 check("a plugin turned on since goes back to renderer.js", L.loadRenderer(rendererPath, { plugins: { Translate: { enabled: true }, FakeNitro: { enabled: true } } }) === firstScript && ran().length === 1);
 
-writeFileSync(startupPath, "/*suncord-startup 1 1 1 1 not-a-key*/\ngarbage");
+writeFileSync(startupPath, "/*sunnycord-startup 1 1 1 1 not-a-key*/\ngarbage");
 L = loader();
 check("a damaged startup file is ignored", L.loadRenderer(rendererPath, someOn) === firstScript);
 
@@ -236,7 +236,7 @@ Date.now = realNow;
 check("a moment later they're looked at again", ran().length === 4);
 rmSync(join(OUT, "previous"), { recursive: true, force: true });
 
-writeFileSync(rendererPath, "// old\nrun();\n/*suncord-locales\ntr.dict {\"a\":\"b\"}\n*/\n");
+writeFileSync(rendererPath, "// old\nrun();\n/*sunnycord-locales\ntr.dict {\"a\":\"b\"}\n*/\n");
 rmSync(startupPath, { force: true });
 L = loader();
 check("a renderer.js from before chunks still runs", L.loadRenderer(rendererPath, someOn) === "// old\nrun();\n");

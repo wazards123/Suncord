@@ -1,11 +1,11 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { Message } from "@suncord/discord-types";
+import { Message } from "@sunnycord/discord-types";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { RelationshipStore, SelectedChannelStore } from "@webpack/common";
@@ -65,7 +65,7 @@ export default definePlugin({
             if (Date.now() - lastOpened < COOLDOWN_MS) return;
 
             lastOpened = Date.now();
-            SuncordNative.native.openExternal(settings.store.url);
+            SunnycordNative.native.openExternal(settings.store.url);
         }
     }
 });

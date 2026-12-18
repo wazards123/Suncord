@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2023 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -43,7 +43,7 @@ export function SpecialCard({ title, subtitle, description, art, accent = "ice",
 }
 
 /**
- * Crisp pixel art drawn from rows of characters, matching the pixel style of the Suncord logo.
+ * Crisp pixel art drawn from rows of characters, matching the pixel style of the Sunnycord logo.
  * Every character maps to a colour in `palette`; "." is transparent.
  */
 export function PixelArt({ rows, palette, pixel = 5, className, style }: { rows: string[]; palette: Record<string, string>; pixel?: number; className?: string; style?: CSSProperties; }) {
@@ -70,7 +70,7 @@ export function PixelArt({ rows, palette, pixel = 5, className, style }: { rows:
     );
 }
 
-// The smiling sun from the Suncord logo (names kept as PANDA_* so existing imports keep working)
+// The smiling sun from the Sunnycord logo (names kept as PANDA_* so existing imports keep working)
 export const PANDA_ROWS = [
     "........k........",
     "..k.....k.....k..",

@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2025 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -17,7 +17,7 @@ export default definePlugin({
             find: '"UserProfilePopout");',
             replacement: {
                 match: /user:\i,widgets:.{0,100}?\}\),/,
-                replace: "$&Suncord.Api.ProfileCollections.renderProfileCollections(arguments[0]),",
+                replace: "$&Sunnycord.Api.ProfileCollections.renderProfileCollections(arguments[0]),",
             }
         },
         // user panel popout
@@ -25,7 +25,7 @@ export default definePlugin({
             find: '"UserProfileAccountPopout"',
             replacement: {
                 match: /user:\i,widgets:.{0,100}}\),/,
-                replace: "$&Suncord.Api.ProfileCollections.renderProfileCollections(arguments[0]),",
+                replace: "$&Sunnycord.Api.ProfileCollections.renderProfileCollections(arguments[0]),",
             },
         },
         // dm sidebar
@@ -34,7 +34,7 @@ export default definePlugin({
             replacement: {
                 // The sidebar no longer gets isRedesignEnabled; its only layout is the redesigned cards column
                 match: /user:\i,widgets:.{0,100}?\}\),(?=.{0,100}user:\i,currentUser:\i)/,
-                replace: "$&Suncord.Api.ProfileCollections.renderProfileCollections({...arguments[0],isSideBar:true,isRedesignEnabled:true}),"
+                replace: "$&Sunnycord.Api.ProfileCollections.renderProfileCollections({...arguments[0],isSideBar:true,isRedesignEnabled:true}),"
             }
         }
     ]

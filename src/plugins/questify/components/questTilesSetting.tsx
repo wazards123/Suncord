@@ -1,5 +1,5 @@
 /*
- * Suncord, a Discord client mod
+ * Sunnycord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import { defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSettin
 import { rerenderQuests } from "@plugins/questify/settings/rerender";
 import { getQuestTileClasses, getQuestTileStyle } from "@plugins/questify/utils/questTiles";
 import { q } from "@plugins/questify/utils/ui";
-import type { Quest } from "@suncord/discord-types";
+import type { Quest } from "@sunnycord/discord-types";
 import { t } from "@utils/i18n";
 import { findComponentByCodeLazy } from "@webpack";
 import { QuestStore, useMemo, useState, useStateFromStores } from "@webpack/common";
