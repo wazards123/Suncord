@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { AppsIcon, SuncordMark, PulseIcon, ShieldCheckIcon, SlidersIcon, SparkleIcon } from "@components/SuncordIcons";
+import { AppsIcon, PulseIcon, ShieldCheckIcon, SlidersIcon, SparkleIcon,SuncordMark } from "@components/SuncordIcons";
 import type { IconProps } from "@utils/types";
 import type { ComponentType } from "react";
 

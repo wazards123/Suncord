@@ -7,8 +7,8 @@
 import { BaseText } from "@components/BaseText";
 import { Button, TextButton } from "@components/Button";
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { images } from "@plugins/loginWithQR/images";
+import { RenderModalProps } from "@suncord/discord-types";
 import { getIntlMessage } from "@utils/discord";
 import { t as translateText } from "@utils/i18n";
 import { findByPropsLazy } from "@webpack";

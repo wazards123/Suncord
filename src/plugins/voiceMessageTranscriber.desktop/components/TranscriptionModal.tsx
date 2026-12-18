@@ -5,14 +5,14 @@
  */
 
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { settings } from "@plugins/voiceMessageTranscriber.desktop/settings";
 import { decodeAudio, fetchVoiceMessage } from "@plugins/voiceMessageTranscriber.desktop/utils/audio";
 import { cl, formatTranscript } from "@plugins/voiceMessageTranscriber.desktop/utils/misc";
 import { TranscriptionJob, TranscriptionResult } from "@plugins/voiceMessageTranscriber.desktop/utils/worker";
+import { RenderModalProps } from "@suncord/discord-types";
 import { copyToClipboard } from "@utils/clipboard";
 import { t } from "@utils/i18n";
 import { useEffect, useRef, useState } from "@webpack/common";

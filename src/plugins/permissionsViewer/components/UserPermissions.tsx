@@ -6,9 +6,9 @@
 
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingTertiary } from "@components/Heading";
+import { cl, getGuildPermissionSpecMap, getSortedRolesForMember, sortUserRoles } from "@plugins/permissionsViewer/utils";
 import type { Guild, GuildMember, RoleOrUserPermission } from "@suncord/discord-types";
 import { PermissionOverwriteType } from "@suncord/discord-types/enums";
-import { cl, getGuildPermissionSpecMap, getSortedRolesForMember, sortUserRoles } from "@plugins/permissionsViewer/utils";
 import { getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

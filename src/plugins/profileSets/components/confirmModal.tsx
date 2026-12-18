@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { React } from "@webpack/common";
 

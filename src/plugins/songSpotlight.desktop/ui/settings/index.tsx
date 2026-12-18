@@ -6,10 +6,9 @@
 
 import { BaseText } from "@components/BaseText";
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { apiConstants, deleteData, getData, saveData } from "@plugins/songSpotlight.desktop/lib/api";
 import { presentOAuth2Modal } from "@plugins/songSpotlight.desktop/lib/oauth2";
 import { useAuthorizationStore } from "@plugins/songSpotlight.desktop/lib/stores/AuthorizationStore";
@@ -20,6 +19,7 @@ import { Spinner } from "@plugins/songSpotlight.desktop/ui/common";
 import SongList from "@plugins/songSpotlight.desktop/ui/settings/SongList";
 import type { UserData } from "@song-spotlight/api/structs";
 import { sid } from "@song-spotlight/api/util";
+import { RenderModalProps } from "@suncord/discord-types";
 import { readClipboard } from "@utils/clipboard";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";

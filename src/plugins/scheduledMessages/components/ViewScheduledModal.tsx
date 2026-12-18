@@ -5,10 +5,10 @@
  */
 
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { clearAllScheduledMessages, getChannelDisplayInfo, getScheduledMessages, removeScheduledMessage } from "@plugins/scheduledMessages/utils";
+import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { ChannelStore, closeModal, openModal, showToast, Toasts, useState } from "@webpack/common";

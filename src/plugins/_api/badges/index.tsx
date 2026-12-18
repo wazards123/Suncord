@@ -13,15 +13,13 @@ import { Devs, DevsById } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
-import { SuncordDeveloperIds, isSuncordDeveloper, isPluginDev } from "@utils/misc";
+import { isPluginDev,isSuncordDeveloper, SuncordDeveloperIds } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { ContextMenuApi, Menu, UserStore } from "@webpack/common";
-import type { ReactElement } from "react";
 
 import { CONTRIBUTOR_ICON, DEVELOPER_ICON } from "./badgeArt";
 import { openBadgeDetails } from "./BadgeDetails";
-import { renderBadgeHoverCard } from "./BadgeHoverCard";
-import { describeDiscordBadge, getProfileBadges, learnBadges, loadLearnedBadges, rememberProfileBadges, requestCatalog } from "./discordBadges";
+import { getProfileBadges, learnBadges, loadLearnedBadges, rememberProfileBadges, requestCatalog } from "./discordBadges";
 import { startSupporterBadges, stopSupporterBadges, supporterBadgesOf } from "./supporterBadges";
 
 let DonorBadges = {} as Record<string, Array<Record<"tooltip" | "badge", string>>>;
@@ -131,41 +129,14 @@ export default definePlugin({
                     match: /alt:" ","aria-hidden":!0,src:.{0,50}(\i).iconSrc/,
                     replace: "...$1.props,$&"
                 },
-                // Every badge Discord would give a plain tooltip gets Discord's own rich hover card instead,
-                // the one Nitro badges have: the big picture, the name and a line under it
+                // A profile shows six badges and "+N" opens Discord's page, which only lists the badges Discord's
+                // servers know: the rest, Suncord's among them, were nowhere to be seen
                 {
-                    match: /return(\(0,\i\.jsx\)\(\i\.\i,\{__unsupportedReactNodeAsText:(\i),forceOpen:(\i),delay:(?:\i\.\i|\d+),ariaHidden:!0,children:(\i)\},(`\$\{(\i)\.id\}-\$\{\i\}`)\))/,
-                    replace: "return $self.renderBadgeHoverCard($6,$4,$2,$3,$5)??$1"
-                },
-                // With Discord's badge pages on, it would look ours up in its own catalog and find nothing,
-                // so ours take the path above and keep their own name, rarity and details
-                {
-                    match: /if\((\i)\)(return\(0,\i\.jsx\)\(\i,\{shouldShow:!?\i,legacyBadgeId:(\i)\.id)/,
-                    replace: "if($1&&!$3.isSuncordBadge)$2"
-                },
-                // Nitro's levels get the small card Discord's badge pages use, with the level's art, name and
-                // rarity, instead of the big promotional one
-                {
-                    match: /(badgeId:\i\.id,targetElementRef:\i,)mode:"tooltip"/,
-                    replace: '$1mode:"mini-tooltip"'
-                },
-                // Clicking one of Discord's badges opens its page, as it does with Discord's badge pages on
-                {
-                    match: /(\i)\.preventDefault\(\),\(0,\i\.openBadgeDirectoryModal\)\(\{initialBadgeId:\(0,\i\.\i\)\((\i)\.id\),targetUserId:(\i)\?\.userId.{0,80}?\}\);return\}/,
-                    replace: "$&if($self.openDiscordBadgePage($2,$3?.userId,$1))return;"
-                },
-                // With Discord's badge pages on, a profile shows six badges and "+N" opens Discord's page, which only
-                // lists the badges Discord's servers know: the rest, Suncord's among them, were nowhere to be seen
-                {
-                    match: /(\i)>0&&\(\i\?.{0,160}?onClick:function\(\)\{(?=let \i=null!=(\i))/,
+                    match: /(\i)>0&&\(\i\?.{0,400}?onClick:function\(\)\{(?=(?:\i\(\);)?let \i=null!=(\i))/,
                     replace: "$&if($self.openAllBadges($2,$1))return;"
                 },
-                // Path with 2026-04-badge-discovery OFF
-                {
-                    match: /(?<=forceOpen:.{0,40}?ariaHidden:!0,)children:(?=.{0,50}?(\i)\.id)/,
-                    replace: "children:$1.component?$self.renderBadgeComponent({...$1}):"
-                },
-                // Path with 2026-04-badge-discovery ON
+                // Discord's badge pages are always on now: its own badges open their page natively, and a badge it
+                // doesn't know (ours) shows its description and icon through the fallback fields
                 {
                     match: /(?<=fallbackIconSrc:.{0,50}?)children:(?=.{0,50}?(\i)\.id)/,
                     replace: "children:$1.component?$self.renderBadgeComponent({...$1}):"
@@ -272,29 +243,6 @@ export default definePlugin({
         const Component = badge.component!;
         return <Component {...badge} />;
     }, { noop: true }),
-
-    renderBadgeHoverCard(badge: any, anchor: ReactElement<any>, tooltipText: unknown, forceOpen: boolean, key: string) {
-        try {
-            return renderBadgeHoverCard(badge, anchor, tooltipText, forceOpen, key);
-        } catch (e) {
-            new Logger("BadgeAPI#renderBadgeHoverCard").error(e);
-            return null;
-        }
-    },
-
-    /** Opens the page for one of Discord's badges. Returns false for anything Discord should handle itself */
-    openDiscordBadgePage(badge: any, userId: string | undefined, event: React.MouseEvent) {
-        try {
-            if (!badge || badge.isSuncordBadge || !describeDiscordBadge(badge, userId ?? badge.userId)) return false;
-
-            event.preventDefault();
-            openBadgeDetails({ ...badge, userId: userId ?? badge.userId });
-            return true;
-        } catch (e) {
-            new Logger("BadgeAPI#openDiscordBadgePage").error(e);
-            return false;
-        }
-    },
 
     /** Opens Suncord's badge window, which lists every badge of the profile, on the first one the row left out */
     openAllBadges(userId: string | undefined, hiddenCount: number) {

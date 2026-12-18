@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Link } from "@components/Link";
 import { Notice } from "@components/Notice";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { GUILD_ID, INVITE_KEY, RAW_SKU_ID } from "@plugins/decor/lib/constants";
 import { useCurrentUserDecorationsStore } from "@plugins/decor/lib/stores/CurrentUserDecorationsStore";
 import { cl, DecorationModalClasses, requireAvatarDecorationModal, requireCreateStickerModal } from "@plugins/decor/ui";
 import { AvatarDecorationModalPreview } from "@plugins/decor/ui/components";
+import { RenderModalProps } from "@suncord/discord-types";
 import { openInviteModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";

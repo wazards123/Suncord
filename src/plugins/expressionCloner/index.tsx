@@ -8,8 +8,8 @@ import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/Co
 import { migratePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
 import { CheckedTextInput } from "@components/CheckedTextInput";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
+import { SuncordModal } from "@components/SuncordModal";
 import { Guild, GuildSticker } from "@suncord/discord-types";
 import { StickerFormatType } from "@suncord/discord-types/enums";
 import { Devs } from "@utils/constants";

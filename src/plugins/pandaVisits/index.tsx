@@ -10,11 +10,11 @@
 // console, calls it. Its styles are with the other easter eggs, in @components/delight
 
 import * as DataStore from "@api/DataStore";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { Settings } from "@api/Settings";
+import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { bambooRain, floatHearts, peek } from "@components/delight";
-import { SuncordMark } from "@components/SuncordIcons";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { SuncordMark } from "@components/SuncordIcons";
 import { Devs } from "@utils/constants";
 import { classNameFactory, SUNCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";

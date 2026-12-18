@@ -6,14 +6,14 @@
 
 import "./styles.css?screen";
 
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { isPluginEnabled } from "@api/PluginManager";
 import { addStarterPacksGradually, getPackAdditions, StarterPack } from "@api/PluginProfiles";
 import { Settings, useSettings } from "@api/Settings";
 import { enableScreenStyles } from "@api/Styles";
-import { ChevronRightIcon, SuncordMark } from "@components/SuncordIcons";
+import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { useStarterPacks } from "@components/settings/StarterPacks";
+import { ChevronRightIcon, SuncordMark } from "@components/SuncordIcons";
 import { Switch } from "@components/Switch";
 import type ThemeStudio from "@plugins/themeStudio";
 import { IS_MAC } from "@utils/constants";

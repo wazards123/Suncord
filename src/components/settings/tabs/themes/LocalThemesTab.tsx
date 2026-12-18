@@ -6,13 +6,13 @@
 
 import { isPluginEnabled } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
-import { CodeIcon, FolderPixelIcon, RestartPixelIcon } from "@components/SuncordIcons";
 import { Flex } from "@components/Flex";
 import { PencilIcon, PlusIcon } from "@components/Icons";
 import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
+import { CodeIcon, FolderPixelIcon, RestartPixelIcon } from "@components/SuncordIcons";
 import type { UserThemeHeader } from "@main/themes";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";

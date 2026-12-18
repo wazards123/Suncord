@@ -5,10 +5,10 @@
  */
 
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
 import { Heading } from "@components/Heading";
-import { Guild, RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { HiddenServersStore } from "@plugins/hideServers/HiddenServersStore";
+import { Guild, RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { getGuildAcronym } from "@utils/discord";
 import { t } from "@utils/i18n";

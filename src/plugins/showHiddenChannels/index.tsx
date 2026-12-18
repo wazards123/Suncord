@@ -401,13 +401,6 @@ export default definePlugin({
             ]
         },
         {
-            find: "2026-02-private-channel-hiding",
-            replacement: {
-                match: /(?<=enableObfuscation|enableIntegrityCheck):!0/g,
-                replace: ":false"
-            }
-        },
-        {
             // Make the chat input bar channel list contain hidden channels
             find: ",queryStaticRouteChannels(",
             replacement: [

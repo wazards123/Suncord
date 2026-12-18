@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Activity } from "@suncord/discord-types";
 import { settings } from "@plugins/richPresence/settings";
 import { AbsMediaData, AbsSession } from "@plugins/richPresence/types/audiobookshelf";
+import { Activity } from "@suncord/discord-types";
 import { Logger } from "@utils/Logger";
 import { ApplicationAssetUtils, FluxDispatcher, showToast } from "@webpack/common";
 

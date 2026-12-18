@@ -5,10 +5,10 @@
  */
 
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { LANGUAGES } from "@plugins/voiceMessageTranscriber.desktop/utils/languages";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { openModal, SearchableSelect, useState } from "@webpack/common";
 

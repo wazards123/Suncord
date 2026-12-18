@@ -5,8 +5,8 @@
  */
 
 import { Divider } from "@components/Divider";
-import { SuncordModal } from "@components/SuncordModal";
 import { FormSwitch } from "@components/FormSwitch";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";

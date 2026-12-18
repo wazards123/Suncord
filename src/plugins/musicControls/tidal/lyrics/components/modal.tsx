@@ -6,8 +6,8 @@
 
 import { BaseText } from "@components/BaseText";
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { TidalStore, Track } from "@plugins/musicControls/tidal/TidalStore";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { React } from "@webpack/common";
 

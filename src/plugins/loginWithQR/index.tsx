@@ -6,8 +6,8 @@
 
 import { plugins } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
-import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
 import { Paragraph } from "@components/Paragraph";
+import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
 import { getIntlMessage } from "@utils/discord";

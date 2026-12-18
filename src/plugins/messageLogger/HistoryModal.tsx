@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { SuncordModal } from "@components/SuncordModal";
 import { TooltipContainer } from "@components/TooltipContainer";
 import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";

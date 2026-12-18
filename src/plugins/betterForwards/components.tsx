@@ -7,8 +7,8 @@
 import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
 import { AtIcon, DiscordIconSizes, RightArrow, TextIcon } from "@components/Icons";
-import { BasicGuild, Channel, Guild, GuildProfile, Message, MessageAttachment } from "@suncord/discord-types";
 import { iconsModule } from "@plugins/_core/concatenatedModules";
+import { BasicGuild, Channel, Guild, GuildProfile, Message, MessageAttachment } from "@suncord/discord-types";
 import { getGuildAcronym, getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { getUserAvatarUrl, identity } from "@utils/misc";

@@ -10,7 +10,7 @@ import badges from "@plugins/_api/badges";
 import { CONTRIBUTOR_ICON, DEVELOPER_ICON } from "@plugins/_api/badges/badgeArt";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
-import { isSuncordDeveloper, isPluginDev } from "@utils/misc";
+import { isPluginDev,isSuncordDeveloper } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { findComponentByCodeLazy, findCssClassesLazy } from "@webpack";
 

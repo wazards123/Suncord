@@ -6,8 +6,8 @@
 
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings, migrateRemovedPlugin } from "@api/Settings";
-import { ApplicationIntegrationType, MessageFlags } from "@suncord/discord-types/enums";
 import NoReplyMentionPlugin from "@plugins/noReplyMention";
+import { ApplicationIntegrationType, MessageFlags } from "@suncord/discord-types/enums";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { findByPropsLazy } from "@webpack";

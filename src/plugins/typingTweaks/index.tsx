@@ -113,10 +113,16 @@ export default definePlugin({
                     replace: "$&typingUserObjects: $1 || typeof typingUserObjects === 'undefined' ? [] : typingUserObjects,"
                 },
                 {
+                    // The text is built in a helper inside the indicator, which can't see the indicator's props: keep them
+                    match: /(?<=function \i\(\i\)\{)(?=let\{activityInviteEducationActivity:)/,
+                    replace: "let typingTweaksProps=arguments[0];",
+                    predicate: () => settings.store.alternativeFormatting
+                },
+                {
                     // Adds the alternative formatting for several users typing
-                    // users.length > 3 && (component = intl(key))
-                    match: /(&&\(\i=)\i\.\i\.format\(\i\.\i#{intl::SEVERAL_USERS_TYPING_STRONG},\{\}\)/,
-                    replace: "$1$self.buildSeveralUsers({ users: arguments[0]?.typingUserObjects, count: arguments[0]?.typingUserObjects?.length - 2, guildId: arguments[0]?.channel?.guild_id })",
+                    // users.length > 3 ? intl(key) : ""
+                    match: /(?<=\i\.length>3\?)\i\.\i\.format\(\i\.\i#{intl::SEVERAL_USERS_TYPING_STRONG},\{\}\)/,
+                    replace: "$self.buildSeveralUsers({ users: typingTweaksProps?.typingUserObjects, count: typingTweaksProps?.typingUserObjects?.length - 2, guildId: typingTweaksProps?.channel?.guild_id })",
                     predicate: () => settings.store.alternativeFormatting
                 }
             ]

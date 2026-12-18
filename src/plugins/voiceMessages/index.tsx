@@ -8,10 +8,10 @@ import "./styles.css";
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { Card } from "@components/Card";
-import { SuncordModal } from "@components/SuncordModal";
 import { Microphone } from "@components/Icons";
 import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { CloudUpload as TCloudUpload, RenderModalProps } from "@suncord/discord-types";
 import { CloudUploadPlatform } from "@suncord/discord-types/enums";
 import { Devs } from "@utils/constants";

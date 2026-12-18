@@ -8,9 +8,9 @@ import "./Snapshots.css?screen";
 
 import { deleteSnapshot, listSnapshots, restoreSnapshot, SnapshotInfo, takeSnapshot } from "@api/SettingsSnapshots";
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { classNameFactory } from "@utils/css";
 import { t, useI18n } from "@utils/i18n";
 import { Margins } from "@utils/margins";

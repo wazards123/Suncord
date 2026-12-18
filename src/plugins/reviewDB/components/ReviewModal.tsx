@@ -5,11 +5,11 @@
  */
 
 import { SuncordModal } from "@components/SuncordModal";
-import * as t from "@suncord/discord-types";
 import { Auth } from "@plugins/reviewDB/auth";
 import { ReviewType } from "@plugins/reviewDB/entities";
 import { REVIEWS_PER_PAGE, UserReviewsData } from "@plugins/reviewDB/reviewDbApi";
 import { cl } from "@plugins/reviewDB/utils";
+import * as t from "@suncord/discord-types";
 import { t as translateText } from "@utils/i18n";
 import { useForceUpdater } from "@utils/react";
 import { DefaultExtractAndLoadChunksRegex, extractAndLoadChunksLazy, findComponentByCodeLazy } from "@webpack";

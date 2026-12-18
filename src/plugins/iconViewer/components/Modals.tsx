@@ -6,13 +6,13 @@
 
 import { BaseText } from "@components/BaseText";
 import { CodeBlock } from "@components/CodeBlock";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { TooltipContainer } from "@components/TooltipContainer";
-import { Icon, RenderModalProps } from "@suncord/discord-types";
 import { cssColors, getCssColorKeys, iconSizes, iconSizesInPx } from "@plugins/iconViewer/utils";
+import { Icon, RenderModalProps } from "@suncord/discord-types";
 import { copyWithToast, getIntlMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";

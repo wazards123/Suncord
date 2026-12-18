@@ -6,15 +6,15 @@
 
 import { BaseText } from "@components/BaseText";
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { InfoIcon } from "@components/Icons";
-import { Channel, RenderModalProps, type User } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { DBMessageRecord, deleteMessageIDB, deleteMessagesBulkIDB } from "@plugins/messageLoggerEnhanced/db";
 import { cl, clearLogs, settings } from "@plugins/messageLoggerEnhanced/index";
 import { LoggedMessage, LoggedMessageJSON } from "@plugins/messageLoggerEnhanced/types";
 import { messageJsonToMessageClass } from "@plugins/messageLoggerEnhanced/utils";
 import { importLogs } from "@plugins/messageLoggerEnhanced/utils/settingsUtils";
+import { Channel, RenderModalProps, type User } from "@suncord/discord-types";
 import { copyWithToast, openUserProfile } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { LazyComponent } from "@utils/react";

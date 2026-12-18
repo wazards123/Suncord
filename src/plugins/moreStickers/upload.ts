@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { getMimeFromExtension } from "@plugins/fileUpload/utils/getMediaUrl";
+import { CloudUploadPlatform } from "@suncord/discord-types/enums";
 import { insertTextIntoChatInputBox, MessageOptions } from "@utils/discord";
 import { ChannelStore, CloudUploader, Constants, DraftStore, FluxDispatcher, MessageActions, PendingReplyStore, RestAPI, showToast, SnowflakeUtils, Toasts, UploadHandler } from "@webpack/common";
 

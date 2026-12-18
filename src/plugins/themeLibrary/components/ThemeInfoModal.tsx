@@ -5,10 +5,10 @@
  */
 
 import { CodeBlock } from "@components/CodeBlock";
-import { SuncordModal } from "@components/SuncordModal";
 import { Heading } from "@components/Heading";
 import { Heart } from "@components/Heart";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { Theme, ThemeInfoModalProps } from "@plugins/themeLibrary/types";
 import { ClockIcon, WarningIcon } from "@plugins/themeLibrary/utils/Icons";
 import { copyToClipboard } from "@utils/clipboard";

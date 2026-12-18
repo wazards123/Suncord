@@ -7,11 +7,11 @@
 import "./styles.css?screen";
 
 import * as DataStore from "@api/DataStore";
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { Settings } from "@api/Settings";
+import { getIsSuncordHidden } from "@api/SuncordVisibility";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { SuncordMark } from "@components/SuncordIcons";
 import { SuncordModal } from "@components/SuncordModal";
-import ErrorBoundary from "@components/ErrorBoundary";
 import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory, SUNCORD_THEME } from "@utils/css";
 import { useI18n } from "@utils/i18n";

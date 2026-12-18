@@ -10,7 +10,7 @@ import { gitHashShort } from "@shared/suncordUserAgent";
 import { React } from "@webpack/common";
 import { JSX } from "react";
 
-import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, SuncordIcon, names, settings } from ".";
+import { ChromiumIcon, ClientIcon, DevBannerIcon, DiscordIcon, ElectronIcon, names, settings,SuncordIcon } from ".";
 
 function getPlatformLabel() {
     if (IS_DEV) return "Dev";

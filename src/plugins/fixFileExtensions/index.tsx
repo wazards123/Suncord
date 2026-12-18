@@ -5,8 +5,8 @@
  */
 
 import { isPluginEnabled } from "@api/PluginManager";
-import { CloudUpload } from "@suncord/discord-types";
 import anonymiseFileNames, { tarExtMatcher } from "@plugins/anonymiseFileNames";
+import { CloudUpload } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import definePlugin, { ReporterTestable } from "@utils/types";
 

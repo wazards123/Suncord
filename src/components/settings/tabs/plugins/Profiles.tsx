@@ -7,8 +7,8 @@
 import { addStarterPacks, ApplyResult, deleteProfile, isProfileActive, previewPluginSet, saveCurrentAsProfile, switchToProfile, updateProfile } from "@api/PluginProfiles";
 import { getChosenPlugins } from "@api/SafeMode";
 import { PluginProfile, useSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
 import { StarterPackPicker, useStarterPacks } from "@components/settings/StarterPacks";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { t, useI18n } from "@utils/i18n";
 import { relaunch } from "@utils/native";

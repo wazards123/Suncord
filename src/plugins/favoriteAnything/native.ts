@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { MessageAttachment } from "@suncord/discord-types";
 import { DISCORD_CDN_HOSTS, parseAllowedUrl, readBody } from "@main/utils/http";
+import { MessageAttachment } from "@suncord/discord-types";
 
 const MAX_ATTACHMENT_BYTES = 512 * 1024 * 1024;
 const ALLOWED_HOSTS = [...DISCORD_CDN_HOSTS, "images-ext-1.discordapp.net", "images-ext-2.discordapp.net"];

@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { ProfilePreset } from "@suncord/discord-types";
 import { deletePreset, movePreset, renamePreset, updatePresetField } from "@plugins/profileSets/utils/actions";
 import { getCurrentProfile } from "@plugins/profileSets/utils/profile";
 import { PresetSection, type ProfilePresetEx } from "@plugins/profileSets/utils/storage";
+import { ProfilePreset } from "@suncord/discord-types";
 import { isNonNullish } from "@utils/guards";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

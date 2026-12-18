@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest } from "@suncord/discord-types";
 import { addIgnoredQuest, questIsIgnored, removeIgnoredQuest } from "@plugins/questify/settings/ignoredQuests";
 import { rerenderQuests } from "@plugins/questify/settings/rerender";
 import { canAutoCompleteQuest, enrollAndStartQuestAutoComplete, ensureQuestEnrolled, getQuestAutoCompleteEntry, stopQuestAutoComplete } from "@plugins/questify/utils/completion";
 import { getQuestStatus, QuestStatus, refreshQuest } from "@plugins/questify/utils/questState";
 import { q } from "@plugins/questify/utils/ui";
+import type { Quest } from "@suncord/discord-types";
 import { copyToClipboard } from "@utils/clipboard";
 import { t } from "@utils/i18n";
 import { Menu } from "@webpack/common";

@@ -16,8 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-import { User } from "@suncord/discord-types";
 import { LoggedMessageJSON, RefrencedMessage } from "@plugins/messageLoggerEnhanced/types";
+import { User } from "@suncord/discord-types";
 import { MessageStore } from "@webpack/common";
 
 import { getGuildIdByChannel, isGhostPinged } from "./index";

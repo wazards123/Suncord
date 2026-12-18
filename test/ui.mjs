@@ -107,7 +107,7 @@ const accent = css({ accent: "#ff3d9a" });
 check("the accent recolors the scale Discord's buttons use", ["--blurple-1-hsl", "--blurple-50-hsl", "--blurple-90-hsl"].every(name => accent.includes(name)));
 check("the chosen accent lands on the button step", accent.includes("--blurple-50-hsl: 331.2 100.0% 62.0%"), accent.slice(0, 300));
 check("links follow the accent", accent.includes("--text-link:"));
-check("a pale accent gets dark button text", css({ accent: "#74d49a" }).includes("--control-primary-text-default: #10182a"));
+check("a pale accent gets dark button text", css({ accent: "#74d49a" }).includes("--control-primary-text-default: #1a110b"));
 check("a dark accent keeps white button text", !css({ accent: "#3d3d9e" }).includes("--control-primary-text-default"));
 check("Discord's own blurple would keep white text", !css({ accent: "#5865f2" }).includes("--control-primary-text-default"));
 check("corners scale from Discord's own sizes", css({ radius: 0.5 }).includes("--radius-md: 6.0px"));
@@ -118,7 +118,7 @@ check("an exported theme carries its name", m.toThemeFile("a{}").includes("@name
 check("a typeface reaches Discord's font variables", css({ font: "serif" }).includes("--font-primary: Georgia"));
 check("flat takes the shadows off", css({ flat: true }).includes("--elevation-high: none"));
 check("accent scrollbars follow the accent", css({ scrollbars: "accent" }).includes("--scrollbar-thin-thumb: var(--brand-500)"));
-const ocean = m.PRESETS.find(preset => preset.name === "Ocean").design;
+const ocean = m.PRESETS.find(preset => preset.name === "Dusk").design;
 check("a share code brings back the same look", JSON.stringify(m.fromShareCode(m.toShareCode(ocean))) === JSON.stringify(m.normalizeDesign(ocean)));
 check("anything else isn't a share code", m.fromShareCode("hello") === undefined && m.fromShareCode("ECS1:%%%") === undefined);
 const sneaky = m.fromShareCode(`ECS1:${btoa(JSON.stringify({ accent: "red;}body{display:none", background: "#000000", radius: 99, glass: -5, font: "x}y", scrollbars: "evil" }))}`);

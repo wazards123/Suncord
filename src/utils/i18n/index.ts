@@ -16,7 +16,7 @@ import descEs from "./pluginDescriptions/es";
 import descFr from "./pluginDescriptions/fr";
 import descRu from "./pluginDescriptions/ru";
 import descTr from "./pluginDescriptions/tr";
-import type { SuncordLang, LangCode, LangTable, LangTables } from "./types";
+import type { LangCode, LangTable, LangTables,SuncordLang } from "./types";
 
 export type { SuncordLang };
 

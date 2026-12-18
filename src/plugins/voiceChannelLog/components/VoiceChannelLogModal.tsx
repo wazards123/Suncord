@@ -5,9 +5,9 @@
  */
 
 import { SuncordModal } from "@components/SuncordModal";
-import { Channel, RenderModalProps } from "@suncord/discord-types";
 import { clearLogs, getVcLogs, vcLogSubscribe } from "@plugins/voiceChannelLog/logs";
 import { cl } from "@plugins/voiceChannelLog/utils";
+import { Channel, RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { AccessibilityStore, openModal, React, ScrollerThin } from "@webpack/common";

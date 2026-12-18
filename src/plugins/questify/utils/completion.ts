@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest, User } from "@suncord/discord-types";
-import { QuestTargetedContent, QuestTaskType } from "@suncord/discord-types/enums";
 import { getCurrentUserId, getQuestifySettings } from "@plugins/questify/settings/access";
 import { autoCompleteQuestTaskTypes, isDesktopCompatible } from "@plugins/questify/settings/def";
 import { resetQuestsToResume } from "@plugins/questify/settings/fetching";
 import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
 import { rerenderQuests } from "@plugins/questify/settings/rerender";
+import type { Quest, User } from "@suncord/discord-types";
+import { QuestTargetedContent, QuestTaskType } from "@suncord/discord-types/enums";
 import type { PluginNative } from "@utils/types";
 import { filters, findByCodeLazy, findLazy } from "@webpack";
 import { AuthorizedAppsStore, FluxDispatcher, QuestStore, RestAPI, showToast, UserStore } from "@webpack/common";

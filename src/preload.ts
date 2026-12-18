@@ -12,8 +12,8 @@ import { isDiscordOrigin } from "@shared/trustedOrigins";
 import { contextBridge, webFrame } from "electron/renderer";
 import { join } from "path";
 
-import SuncordNative, { invoke, primeSettings, sendSync } from "./SuncordNative";
 import { discardStartupFile, loadRenderer, splitRenderer } from "./pluginChunkLoader";
+import SuncordNative, { invoke, primeSettings, sendSync } from "./SuncordNative";
 
 // Monaco popout: its code comes from a CDN, so it only gets the three calls it needs
 if (location.protocol === "data:") {

@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { encrypt } from "@plugins/invisibleChat.desktop/index";
+import { RenderModalProps } from "@suncord/discord-types";
 import { insertTextIntoChatInputBox } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { openModal, React, TextInput } from "@webpack/common";

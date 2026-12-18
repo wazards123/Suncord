@@ -7,8 +7,8 @@
 import "./style.css";
 
 import { definePluginSettings } from "@api/Settings";
-import { Channel } from "@suncord/discord-types";
 import { FFmpeg } from "@ffmpeg/ffmpeg";
+import { Channel } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";

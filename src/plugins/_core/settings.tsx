@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { definePluginSettings } from "@api/Settings";
-import { BackupTabIcon, DiagnosticsTabIcon, SuncordLogoIcon, PatchHelperTabIcon, PluginsTabIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SuncordIcons";
+import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import { PlaceholderIcon } from "@components/Icons";
-import { BackupAndRestoreTab, DiagnosticsTab, SuncordTab, PatchHelperTab, PluginsTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
+import { BackupAndRestoreTab, DiagnosticsTab, PatchHelperTab, PluginsTab, SuncordTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
+import { BackupTabIcon, DiagnosticsTabIcon, PatchHelperTabIcon, PluginsTabIcon, SuncordLogoIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SuncordIcons";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import { t } from "@utils/i18n";

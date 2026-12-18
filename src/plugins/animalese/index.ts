@@ -86,10 +86,11 @@ async function initSoundBuffers() {
 }
 
 async function loadSound(url: string): Promise<AudioBuffer> {
-    if (!audioContext) audioContext = new AudioContext();
     const response = await fetch(url);
     if (!response.ok) throw new Error("Network response was not OK");
     const arrayBuffer = await response.arrayBuffer();
+    // stop() clears the context, and it can run while the download above is in flight
+    audioContext ??= new AudioContext();
     return audioContext.decodeAudioData(arrayBuffer);
 }
 

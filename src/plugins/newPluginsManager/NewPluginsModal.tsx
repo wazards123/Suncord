@@ -8,12 +8,12 @@ import "./styles.css";
 
 import { Settings, useSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Link } from "@components/Link";
 import { Notice } from "@components/Notice";
 import { PluginDependencyList } from "@components/settings/tabs/plugins";
 import { PluginCard } from "@components/settings/tabs/plugins/PluginCard";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { ChangeList } from "@utils/ChangeList";
 import { classNameFactory } from "@utils/css";

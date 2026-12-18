@@ -27,7 +27,8 @@ export default definePlugin({
             }
         },
         {
-            find: "StreamTile",
+            // the logger name: "FocusedStreamTile" is in another module, which has no focus check
+            find: '("StreamTile")',
             replacement: {
                 match: /\i\.\i\.isFocused\(\)/,
                 replace: "true"

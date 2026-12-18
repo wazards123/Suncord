@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Activity } from "@suncord/discord-types";
 import { settings } from "@plugins/richPresence/settings";
 import { JfMediaData, JfSession } from "@plugins/richPresence/types/jellyfin";
+import { Activity } from "@suncord/discord-types";
 import { Logger } from "@utils/Logger";
 import { formatDurationMs } from "@utils/text";
 import { ApplicationAssetUtils, FluxDispatcher, showToast } from "@webpack/common";

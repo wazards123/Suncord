@@ -5,8 +5,8 @@
  */
 
 import { useSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
 import { ErrorCard } from "@components/ErrorCard";
+import { SuncordModal } from "@components/SuncordModal";
 import { t, useI18n } from "@utils/i18n";
 import { Margins } from "@utils/margins";
 import { identity } from "@utils/misc";

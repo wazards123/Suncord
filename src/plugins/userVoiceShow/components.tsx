@@ -6,8 +6,8 @@
 
 import { isPluginEnabled } from "@api/PluginManager";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Channel } from "@suncord/discord-types";
 import ShowHiddenChannelsPlugin from "@plugins/showHiddenChannels";
+import { Channel } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

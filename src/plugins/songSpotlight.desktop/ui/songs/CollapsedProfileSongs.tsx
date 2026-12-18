@@ -5,11 +5,9 @@
  */
 
 import { BaseText } from "@components/index";
-import { User } from "@suncord/discord-types";
 import { Native } from "@plugins/songSpotlight.desktop/service";
 import {
     ContainerClasses,
-    DMSideBarClasses,
     OverlayClasses,
     ProfileCardClasses,
     Spinner,
@@ -17,6 +15,7 @@ import {
 import { RenderSongInfo } from "@song-spotlight/api/handlers";
 import { UserData } from "@song-spotlight/api/structs";
 import { sid } from "@song-spotlight/api/util";
+import { User } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import {
@@ -117,7 +116,5 @@ export default function CollapsedProfileSongs({ data, user, isSideBar, isRedesig
         </section>
     );
 
-    return isSideBar && !isRedesignEnabled
-        ? <div className={DMSideBarClasses.widgetPreviews}>{songsSection}</div>
-        : songsSection;
+    return songsSection;
 }

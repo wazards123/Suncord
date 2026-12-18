@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { characters } from "@plugins/sekaiStickers/characters";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { React, ScrollerThin, TextInput } from "@webpack/common";
 

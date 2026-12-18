@@ -41,11 +41,6 @@ button.vc-voice-leveler-button.vc-voice-leveler-focusing:hover {
     padding-inline: 4px;
 }
 
-.vc-voice-leveler-list > .vc-voice-leveler-label,
-.vc-voice-leveler-list > .vc-voice-leveler-status {
-    padding-inline: 8px;
-}
-
 .vc-voice-leveler-heading {
     display: flex;
     justify-content: space-between;
@@ -99,6 +94,11 @@ button.vc-voice-leveler-button.vc-voice-leveler-focusing:hover {
 
 .vc-voice-leveler-status.vc-voice-leveler-leveled {
     color: var(--text-brand);
+}
+
+.vc-voice-leveler-list > .vc-voice-leveler-label,
+.vc-voice-leveler-list > .vc-voice-leveler-status {
+    padding-inline: 8px;
 }
 
 .vc-voice-leveler-speaking {

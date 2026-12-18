@@ -6,9 +6,9 @@
 
 import { TextButton } from "@components/Button";
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { SessionInfo } from "@plugins/betterSessions/types";
 import { getDefaultName, savedSessionsCache, saveSessionsToDataStore } from "@plugins/betterSessions/utils";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { Forms, React, TextInput } from "@webpack/common";
 import { KeyboardEvent } from "react";

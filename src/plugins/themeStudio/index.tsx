@@ -6,8 +6,8 @@
 
 import { definePluginSettings } from "@api/Settings";
 import { managedStyleRootNode } from "@api/Styles";
-import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
 import { openSettingsTabModal } from "@components/settings/tabs/BaseTab";
+import { filled, pixelIcon, SOFT } from "@components/SuncordIcons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
 import { createAndAppendStyle } from "@utils/css";

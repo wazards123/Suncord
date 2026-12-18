@@ -14,7 +14,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { openSettingsTabModal, UpdaterTab } from "@components/settings";
 import { Channel, RenderModalProps } from "@suncord/discord-types";
-import { Devs, SUNCORD_GUILD_ID, REPO_URL, SUPPORT_CHANNEL_ID } from "@utils/constants";
+import { Devs, REPO_URL, SUNCORD_GUILD_ID, SUPPORT_CHANNEL_ID } from "@utils/constants";
 import { openInviteModal, sendMessage } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";

@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { settings } from "@plugins/gifCollections/settings";
 import { Collection, Gif } from "@plugins/gifCollections/types";
 import { cache_collections, createCollection, getItemCollectionNameFromId, moveGifToCollection, renameCollection } from "@plugins/gifCollections/utils/collectionManager";
 import { cl, stripPrefix } from "@plugins/gifCollections/utils/misc";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { Button, FluxDispatcher, openModal, TextInput, useCallback, useState } from "@webpack/common";

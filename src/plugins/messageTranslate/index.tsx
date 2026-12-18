@@ -6,11 +6,12 @@
 
 import "./styles.css";
 
+import { updateMessage } from "@api/MessageUpdater";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
-import { ChannelStore, FluxDispatcher, MessageStore, UserStore } from "@webpack/common";
+import { ChannelStore, UserStore } from "@webpack/common";
 
 import { getIgnoredChannels, getIgnoredGuilds, getIgnoredUsers, settings } from "./settings";
 import { MessageWithContent } from "./types";
@@ -39,14 +40,9 @@ function shouldTranslate(message: MessageWithContent): boolean {
     return true;
 }
 
+// A MESSAGE_UPDATE needs the raw message from the API: a stored record made Discord throw on its mentions
 function triggerReRender(message: MessageWithContent) {
-    const current = MessageStore.getMessage(message.channel_id, message.id);
-    if (!current) return;
-
-    FluxDispatcher.dispatch({
-        type: "MESSAGE_UPDATE",
-        message: current,
-    });
+    updateMessage(message.channel_id, message.id);
 }
 
 export default definePlugin({

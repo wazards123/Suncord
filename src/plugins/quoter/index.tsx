@@ -5,8 +5,8 @@
  */
 
 import { definePluginSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
 import { FormSwitch } from "@components/FormSwitch";
+import { SuncordModal } from "@components/SuncordModal";
 import { Message, RenderModalProps } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import { getCurrentChannel } from "@utils/discord";

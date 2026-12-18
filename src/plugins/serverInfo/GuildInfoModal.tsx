@@ -9,15 +9,16 @@ import "./styles.css";
 import { SuncordModal } from "@components/SuncordModal";
 import { Guild, RenderModalProps, User } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
-import { getGuildAcronym, openImageModal, openUserProfile } from "@utils/discord";
+import { getGuildAcronym, openImageModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { useAwaiter } from "@utils/react";
-import { findComponentByCodeLazy, findCssClassesLazy } from "@webpack";
-import { FluxDispatcher, Forms, GuildChannelStore, GuildMemberStore, GuildRoleStore, IconUtils, openModal, Parser, PresenceStore, RelationshipStore, ScrollerThin, SnowflakeUtils, TabBar, Timestamp, useEffect, UserStore, UserUtils, useState, useStateFromStores } from "@webpack/common";
+import { findCssClassesLazy } from "@webpack";
+import { FluxDispatcher, Forms, GuildChannelStore, GuildMemberStore, GuildRoleStore, IconUtils, openModal, Parser, RelationshipStore, ScrollerThin, SnowflakeUtils, TabBar, Timestamp, useEffect, UserUtils, useState, useStateFromStores } from "@webpack/common";
+
+import { UserRow } from "./UserRow";
 
 const IconClasses = findCssClassesLazy("icon", "acronym", "childWrapper");
-const FriendRow = findComponentByCodeLazy("discriminatorClass:", ".isMobileOnline", "avatarSrc:");
 
 const cl = classNameFactory("vc-gp-");
 
@@ -265,13 +266,7 @@ function UserList(type: "friends" | "blocked" | "ignored", guild: Guild, ids: st
     return (
         <ScrollerThin fade className={cl("scroller")}>
             {members.map(id =>
-                <FriendRow
-                    key={id}
-                    user={UserStore.getUser(id)}
-                    status={PresenceStore.getStatus(id) || "offline"}
-                    onSelect={() => openUserProfile(id)}
-                    onContextMenu={() => { }}
-                />
+                <UserRow key={id} id={id} guildId={guild.id} />
             )}
         </ScrollerThin>
     );

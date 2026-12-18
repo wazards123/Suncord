@@ -5,9 +5,9 @@
  */
 
 import { getUserSettingLazy } from "@api/UserSettings";
-import type { Theme } from "@suncord/discord-types";
 import type { PaletteCommand } from "@plugins/commandPalette/api/types";
 import { CircleIcon, HeadphonesIcon, MicIcon, MoonIcon } from "@plugins/commandPalette/ui/icons";
+import type { Theme } from "@suncord/discord-types";
 import { findByCodeLazy } from "@webpack";
 import { showToast, ThemeStore, Toasts, VoiceActions } from "@webpack/common";
 

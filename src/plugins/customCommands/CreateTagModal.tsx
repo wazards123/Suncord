@@ -5,12 +5,12 @@
  */
 
 import { InlineCode } from "@components/CodeBlock";
-import { SuncordModal } from "@components/SuncordModal";
 import { ExpandableSection } from "@components/ExpandableCard";
 import { Flex } from "@components/Flex";
 import { HeadingSecondary } from "@components/Heading";
 import { InfoIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { openModal, TextArea, TextInput, useState } from "@webpack/common";

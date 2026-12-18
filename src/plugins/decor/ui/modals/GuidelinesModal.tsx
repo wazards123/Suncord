@@ -5,9 +5,9 @@
  */
 
 import { Link } from "@components/Link";
-import { RenderModalProps } from "@suncord/discord-types";
 import { settings } from "@plugins/decor/settings";
 import { DecorationModalClasses, requireAvatarDecorationModal } from "@plugins/decor/ui";
+import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { ConfirmModal, Forms, openModal } from "@webpack/common";
 

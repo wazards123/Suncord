@@ -6,10 +6,10 @@
 
 import "./VoiceChannelLogEntryComponent.css";
 
-import { Channel } from "@suncord/discord-types";
 import { getCallStartTime } from "@plugins/voiceChannelLog/logs";
 import { VoiceChannelLogEntry } from "@plugins/voiceChannelLog/types";
 import { cl, downloadSound, formatElapsedTime, getEmojiUrl, playSound } from "@plugins/voiceChannelLog/utils";
+import { Channel } from "@suncord/discord-types";
 import { openUserProfile } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { ApplicationStore, Clickable, closeAllModals,IconUtils, NavigationRouter, Timestamp, Tooltip, UserStore } from "@webpack/common";

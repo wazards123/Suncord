@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { BanchoStatusEnum, GameState, Modes, TosuApi } from "@plugins/richPresence/types/tosu";
 import { Activity } from "@suncord/discord-types";
 import { ActivityType } from "@suncord/discord-types/enums";
-import { BanchoStatusEnum, GameState, Modes, TosuApi } from "@plugins/richPresence/types/tosu";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";
 
 const OSU_APP_ID = "367827983903490050";

@@ -6,8 +6,8 @@
 
 import "./SecurityStatus.css?screen";
 
-import { ShieldCheckIcon } from "@components/SuncordIcons";
 import { ChevronSmallDownIcon } from "@components/Icons";
+import { ShieldCheckIcon } from "@components/SuncordIcons";
 import type { UpdateTrust } from "@main/updater/common";
 import { classNameFactory } from "@utils/css";
 import { useI18n } from "@utils/i18n";

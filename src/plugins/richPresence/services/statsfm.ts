@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Activity, ActivityButton } from "@suncord/discord-types";
-import { ActivityFlags, ActivityType } from "@suncord/discord-types/enums";
 import { settings } from "@plugins/richPresence/settings";
 import { NameFormat } from "@plugins/richPresence/types";
 import { SfmResponse, SfmTrackData } from "@plugins/richPresence/types/statsfm";
+import { Activity, ActivityButton } from "@suncord/discord-types";
+import { ActivityFlags, ActivityType } from "@suncord/discord-types/enums";
 import { Logger } from "@utils/Logger";
 import { findByPropsLazy } from "@webpack";
 import { ApplicationAssetUtils, FluxDispatcher } from "@webpack/common";

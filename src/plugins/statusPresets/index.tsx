@@ -141,10 +141,17 @@ export default definePlugin({
         },
         {
             find: "#{intl::STATUS_MENU_LABEL}",
-            replacement: {
-                match: /(popoutContainerRef:\i,scrollerRef:\i.{0,50}\}\))(?=\])/,
-                replace: "$1,$self.render()"
-            }
+            // the account popout has two layouts: add the presets to both
+            replacement: [
+                {
+                    match: /\}\)\}\),.{0,100}children:\[\i,\i,\i/,
+                    replace: "$&,$self.render()"
+                },
+                {
+                    match: /\.TAKE_ACTION\),\i\(\)\},ref:\i\}\),\i,\i,\i,\i/,
+                    replace: "$&,$self.render()"
+                }
+            ]
         },
         {
             find: "#{intl::MORE_OPTIONS}),...",

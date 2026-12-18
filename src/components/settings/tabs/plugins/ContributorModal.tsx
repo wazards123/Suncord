@@ -7,8 +7,8 @@
 import "./ContributorModal.css?screen";
 
 import { useSettings } from "@api/Settings";
-import { SuncordModal } from "@components/SuncordModal";
 import { Link } from "@components/Link";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps, User } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";

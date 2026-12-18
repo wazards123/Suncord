@@ -16,19 +16,11 @@ export default definePlugin({
         {
             find: ".SIDEBAR,disableToolbar:",
             replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,100}user:\i,widgets:)/,
+                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id)\}\)\}\))(?=.{0,250}user:\i,widgets:)/,
                 replace: "$1,Suncord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:true})",
             }
         },
-        // user profile modal
-        {
-            find: ",applicationRoleConnection:",
-            replacement: {
-                match: /(#{intl::USER_PROFILE_MEMBER_SINCE}\),.{0,100}userId:(\i\.id),.{0,100}}\)}\)),/,
-                replace: "$1,Suncord.Api.ProfileSections.renderProfileSections({userId:$2,isSideBar:false}),",
-            }
-        },
-        // user profile modal v2
+        // user profile modal (Discord removed the older one)
         {
             find: ".MODAL_V2,onClose:",
             replacement: {

@@ -8,10 +8,10 @@ import { registerCommands } from "@plugins/commandPalette/api/registry";
 
 import { loadCustomCommands, registerCustomCommands } from "./custom";
 import { discordCommands } from "./discordActions";
-import { suncordCommands } from "./suncord";
 import { navigationCommands } from "./navigation";
 import { pluginCommands } from "./pluginManagement";
 import { sendDmCommand } from "./sendDm";
+import { suncordCommands } from "./suncord";
 
 export async function registerBuiltinCommands() {
     registerCommands("CommandPalette.builtin", [

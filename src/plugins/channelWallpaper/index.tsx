@@ -7,8 +7,8 @@
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { isSafeMediaUrl, isSnowflake } from "@shared/hosts";
+import { RenderModalProps } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import { sendMessage } from "@utils/discord";
 import { t } from "@utils/i18n";

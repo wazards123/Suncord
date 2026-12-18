@@ -7,8 +7,8 @@
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings, migratePluginSettings, migrateRemovedPlugin } from "@api/Settings";
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import { RemixIcon } from "@components/Icons";
+import { SuncordModal } from "@components/SuncordModal";
 import type { RenderModalProps } from "@suncord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";

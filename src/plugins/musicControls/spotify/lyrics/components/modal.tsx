@@ -6,8 +6,8 @@
 
 import { BaseText } from "@components/BaseText";
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { SpotifyStore, Track } from "@plugins/musicControls/spotify/SpotifyStore";
+import { RenderModalProps } from "@suncord/discord-types";
 import { openImageModal } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { React } from "@webpack/common";

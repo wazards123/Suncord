@@ -5,11 +5,11 @@
  */
 
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Activity } from "@suncord/discord-types";
 import { CarouselControls } from "@plugins/betterActivities/components/CarouselControls";
 import { settings } from "@plugins/betterActivities/settings";
 import { AllActivitiesProps } from "@plugins/betterActivities/types";
 import { ActivityView, getActivityApplication } from "@plugins/betterActivities/utils";
+import { Activity } from "@suncord/discord-types";
 import { PresenceStore, React, useEffect, useMemo, UserStore, useState, useStateFromStores } from "@webpack/common";
 import { JSX } from "react";
 

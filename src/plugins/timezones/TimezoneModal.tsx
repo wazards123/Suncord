@@ -5,8 +5,8 @@
  */
 
 import * as DataStore from "@api/DataStore";
-import { SuncordModal } from "@components/SuncordModal";
 import { HeadingSecondary } from "@components/Heading";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { Margins } from "@utils/margins";

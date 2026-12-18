@@ -6,9 +6,9 @@
 
 import { playAudio } from "@api/AudioPlayer";
 import { showNotification } from "@api/Notifications";
-import type { Quest } from "@suncord/discord-types";
 import { getQuestifySettings } from "@plugins/questify/settings/access";
 import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
+import type { Quest } from "@suncord/discord-types";
 import { sleep } from "@utils/misc";
 import type { PluginNative } from "@utils/types";
 import { findByCodeLazy } from "@webpack";

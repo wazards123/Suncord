@@ -6,10 +6,10 @@
 
 import "./styles.css";
 
-import { getIsSuncordHidden, onHiddenChange } from "@api/SuncordVisibility";
 import { definePluginSettings } from "@api/Settings";
-import { SuncordMark } from "@components/SuncordIcons";
+import { getIsSuncordHidden, onHiddenChange } from "@api/SuncordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { SuncordMark } from "@components/SuncordIcons";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { findComponentByCodeLazy } from "@webpack";

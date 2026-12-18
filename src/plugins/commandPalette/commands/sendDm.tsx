@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { CloudUploadPlatform } from "@suncord/discord-types/enums";
 import type { FormFieldOption, FormSubmitExtras, PaletteCommand } from "@plugins/commandPalette/api/types";
 import { fuzzyScore } from "@plugins/commandPalette/search/ranker";
 import { SendIcon } from "@plugins/commandPalette/ui/icons";
+import { CloudUploadPlatform } from "@suncord/discord-types/enums";
 import { openPrivateChannel, sendMessage } from "@utils/discord";
 import { sleep } from "@utils/misc";
 import { ChannelStore, CloudUploader, IconUtils, RelationshipStore, showToast, Toasts, UserStore } from "@webpack/common";

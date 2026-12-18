@@ -5,12 +5,12 @@
  */
 
 import ErrorBoundary from "@components/ErrorBoundary";
-import { Activity } from "@suncord/discord-types";
 import { ActivityTooltip } from "@plugins/betterActivities/components/ActivityTooltip";
 import { TwitchIcon } from "@plugins/betterActivities/components/TwitchIcon";
 import { settings } from "@plugins/betterActivities/settings";
 import { ActivityListIcon, ActivityListProps, ApplicationIcon, IconCSSProperties } from "@plugins/betterActivities/types";
 import { cl, getApplicationIcons } from "@plugins/betterActivities/utils";
+import { Activity } from "@suncord/discord-types";
 import { findComponentByCodeLazy } from "@webpack";
 import { React, Tooltip } from "@webpack/common";
 import { JSX } from "react";

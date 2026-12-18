@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { QuestTaskType } from "@suncord/discord-types/enums";
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { resetDangerousSettings } from "@plugins/questify/settings/dangerous";
 import { autoCompleteQuestTaskTypes, defaultAutoCompleteQuestTypes, isDesktopCompatible } from "@plugins/questify/settings/def";
 import { validateIgnoredQuests } from "@plugins/questify/settings/ignoredQuests";
 import { Alerts, q } from "@plugins/questify/utils/ui";
+import { QuestTaskType } from "@suncord/discord-types/enums";
 import { t } from "@utils/i18n";
 import type { JSX } from "react";
 

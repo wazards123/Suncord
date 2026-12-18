@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import type { Guild, RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { getErrorMessage } from "@plugins/serverBackup/api";
 import { parseBackup, readBackupFile } from "@plugins/serverBackup/backup";
 import { restoreBackup } from "@plugins/serverBackup/restore";
 import { settings } from "@plugins/serverBackup/settings";
 import { ChannelTypes, GuildBackup, RestoreProgress, RestoreReport } from "@plugins/serverBackup/types";
+import type { Guild, RenderModalProps } from "@suncord/discord-types";
 import { readClipboard } from "@utils/clipboard";
 import { t } from "@utils/i18n";
 import { Button, openModal, showToast, TextArea, useMemo, useState } from "@webpack/common";

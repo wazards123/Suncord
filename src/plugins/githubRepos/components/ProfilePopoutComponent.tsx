@@ -16,7 +16,6 @@ import { Clickable, openModal, React, useEffect, UserProfileStore, useState } fr
 
 import { ReposModal } from "./ReposModal";
 
-const DMSideBarClasses = findCssClassesLazy("widgetPreviews");
 const ProfileCardClasses = findCssClassesLazy("cardsList", "firstCardContainer", "card", "container");
 const ProfileCardContainerClasses = findCssClassesLazy("innerContainer", "icons", "icon", "displayCount", "displayCountText", "displayCountTextColor", "breadcrumb");
 const ProfileCardOverlayClasses = findCssClassesLazy("overlay", "isPrivate", "outer");
@@ -122,7 +121,5 @@ export function ProfilePopoutComponent({ id, isSideBar = false, isRedesignEnable
         </section>
     );
 
-    return isSideBar && !isRedesignEnabled
-        ? <div className={DMSideBarClasses.widgetPreviews}>{reposSection}</div>
-        : reposSection;
+    return reposSection;
 }

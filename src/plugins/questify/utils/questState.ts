@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest } from "@suncord/discord-types";
-import { QuestTaskType } from "@suncord/discord-types/enums";
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { ignoredQuestIDsKey } from "@plugins/questify/settings/def";
+import type { Quest } from "@suncord/discord-types";
+import { QuestTaskType } from "@suncord/discord-types/enums";
 import { QuestStore } from "@webpack/common";
 
 import { getActiveAutoCompletes, getAutoCompleteQuestTarget, getQuestAutoCompleteEntry, hasEnabledAutoCompleteQuestTask } from "./completion";

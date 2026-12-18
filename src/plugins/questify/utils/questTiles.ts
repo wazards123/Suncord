@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest, QuestTaskWatchVideo, QuestTaskWatchVideoOnMobile } from "@suncord/discord-types";
-import { QuestTaskType } from "@suncord/discord-types/enums";
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { defaultClaimedSubsort, defaultExpiredSubsort, defaultIgnoredSubsort, defaultQuestOrder, defaultUnclaimedSubsort, type QuestOrderStatus, type QuestSubsort, type QuestTileColorSetting, type QuestTileGradient } from "@plugins/questify/settings/def";
 import { getIgnoredQuestIDs } from "@plugins/questify/settings/ignoredQuests";
+import type { Quest, QuestTaskWatchVideo, QuestTaskWatchVideoOnMobile } from "@suncord/discord-types";
+import { QuestTaskType } from "@suncord/discord-types/enums";
 
 import { getQuestStatus, isQuestHidden, QuestStatus } from "./questState";
 import { adjustRGB, decimalToRGB, isDarkish, q, type RGB } from "./ui";

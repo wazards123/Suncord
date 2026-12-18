@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Quest } from "@suncord/discord-types";
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSetting, defaultQuestTileIgnoredColorSetting, defaultQuestTileUnclaimedColorSetting, type QuestTileColorSetting, type QuestTileGradient } from "@plugins/questify/settings/def";
 import { rerenderQuests } from "@plugins/questify/settings/rerender";
 import { getQuestTileClasses, getQuestTileStyle } from "@plugins/questify/utils/questTiles";
 import { q } from "@plugins/questify/utils/ui";
+import type { Quest } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { findComponentByCodeLazy } from "@webpack";
 import { QuestStore, useMemo, useState, useStateFromStores } from "@webpack/common";

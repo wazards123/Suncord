@@ -73,7 +73,7 @@ export default definePlugin({
     authors: [Devs.rootpoi, Devs.kraethis, Devs.ewlle],
 
     patches: [{
-        find: "Listbox navigator was given an unhandled action",
+        find: "subscribeToComponentDispatch:!1,trackAnnouncementViews:!0",
         replacement: {
             match: /this(?=\.handleContextMenu\(\i,\i\))/,
             replace: "$self"

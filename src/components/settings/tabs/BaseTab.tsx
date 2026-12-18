@@ -6,9 +6,9 @@
 
 import { enableScreenStyles } from "@api/Styles";
 import { useIdlePanda } from "@components/delight";
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { handleComponentFailed } from "@components/handleComponentFailed";
+import { SuncordModal } from "@components/SuncordModal";
 import { SUNCORD_THEME } from "@utils/css";
 import { t } from "@utils/i18n";
 import { onlyOnce } from "@utils/onlyOnce";

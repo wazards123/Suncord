@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { QuestRewardType, QuestTaskType } from "@suncord/discord-types/enums";
 import { getQuestifySettings, useQuestifySettings } from "@plugins/questify/settings/access";
 import { type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIncludedTypes, type QuestButtonIndicatorMode } from "@plugins/questify/settings/def";
 import { startAutoFetchingQuests } from "@plugins/questify/settings/fetching";
 import { validateIgnoredQuests } from "@plugins/questify/settings/ignoredQuests";
 import { canShowBadge, canShowButton, canShowPill } from "@plugins/questify/utils/ui";
+import { QuestRewardType, QuestTaskType } from "@suncord/discord-types/enums";
 import { t } from "@utils/i18n";
 import type { JSX } from "react";
 

@@ -198,7 +198,7 @@ export default definePlugin({
             replacement: [
                 {
                     // The list of tabs the sidebar filters. Newer Discord no longer keeps its export name
-                    match: /\i\.\i(?=\.filter\(\i=>\(\i!==\i\.GlobalDiscoveryTab\.QUESTS)/,
+                    match: /\i\.\i(?=\.filter\(\i=>\(?\i!==\i\.GlobalDiscoveryTab\.(?:QUESTS|GAMES))/,
                     replace: '$&.filter(tab=>tab!=="quests")'
                 }
             ]
@@ -216,7 +216,7 @@ export default definePlugin({
         },
         {
             // Hides the sponsored banner on the Quests page.
-            find: "QUEST_HOME)},[]),",
+            find: "removeExpiredQuests:!0",
             predicate: () => !getQuestifySettings().disableQuestsEverything && getQuestifySettings().disableSponsoredBanner,
             replacement: {
                 match: /(?<=,{questHomeHero:(\i),isLoading:(\i),confirmedEmpty:(\i)}=.{0,300}?ORBS_BALANCE_MENU}\)},\[\]\);)/,
@@ -225,7 +225,7 @@ export default definePlugin({
         },
         {
             // Hides the Quest & Orbs badges on user profiles.
-            find: ".MODAL]:26",
+            find: ".VIDEO_TILE_BACKGROUND]:12",
             group: true,
             predicate: () => !getQuestifySettings().disableQuestsEverything && getQuestifySettings().disableOrbsAndQuestsBadges,
             replacement: [
@@ -341,18 +341,18 @@ export default definePlugin({
             }
         },
         {
-            find: "QUEST_HOME)},[]),",
+            find: "removeExpiredQuests:!0",
             group: true,
             predicate: () => !getQuestifySettings().disableQuestsEverything,
             replacement: [
                 {
                     // Subscribes the Quest page sort/filter state to Questify rerenders.
-                    match: /(\{ref:\i,\.\.\.\i\}=\i,\i=\i\.useRef\(null\),)(?=\[\i,\i\]=)/,
+                    match: /(\{(?:GridComponent:\i=\i,)?ref:\i,\.\.\.\i\}=\i,\i=\i\.useRef\(null\),)(?=\[\i,\i\]=)/,
                     replace: "$1questRerenderTrigger=$self.useQuestRerender(),"
                 },
                 {
                     // Set the initial sort method.
-                    match: /(\i.\i.SUGGESTED)/,
+                    match: /(?<=\?\?)(\i\.\i\.SUGGESTED)/,
                     replace: "$self.getLastSortChoice()??$1"
                 },
                 {

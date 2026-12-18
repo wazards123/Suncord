@@ -5,8 +5,8 @@
  */
 
 import { set } from "@api/DataStore";
-import { SuncordModal } from "@components/SuncordModal";
 import { HeadingSecondary } from "@components/Heading";
+import { SuncordModal } from "@components/SuncordModal";
 import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";

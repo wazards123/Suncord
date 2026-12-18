@@ -5,10 +5,10 @@
  */
 
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import { SuncordModal } from "@components/SuncordModal";
 import type { RenderModalProps } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { Checkbox, FluxDispatcher, MessageActions, openModal, PendingReplyStore, showToast, Toasts, useEffect, useState } from "@webpack/common";

@@ -8,8 +8,8 @@ import "./style.css";
 
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
-import { SuncordModal } from "@components/SuncordModal";
 import { Flex } from "@components/Flex";
+import { SuncordModal } from "@components/SuncordModal";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import {

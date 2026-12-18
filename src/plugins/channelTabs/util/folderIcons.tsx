@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Icon } from "@suncord/discord-types";
 import { iconsModule, loadAllIcons } from "@plugins/_core/concatenatedModules";
+import { Icon } from "@suncord/discord-types";
 
 export function getDiscordFolderIcon(name?: string): Icon | undefined {
     if (!name) return;

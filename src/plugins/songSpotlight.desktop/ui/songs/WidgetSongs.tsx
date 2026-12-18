@@ -7,7 +7,6 @@
 import { BaseText } from "@components/BaseText";
 import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
-import { User } from "@suncord/discord-types";
 import { listData } from "@plugins/songSpotlight.desktop/lib/api";
 import { useAuthorizationStore } from "@plugins/songSpotlight.desktop/lib/stores/AuthorizationStore";
 import { useSongStore } from "@plugins/songSpotlight.desktop/lib/stores/SongStore";
@@ -15,6 +14,7 @@ import { cl } from "@plugins/songSpotlight.desktop/lib/utils";
 import { Spinner, WidgetClasses } from "@plugins/songSpotlight.desktop/ui/common";
 import { openSettingsModal } from "@plugins/songSpotlight.desktop/ui/settings";
 import { sid } from "@song-spotlight/api/util";
+import { User } from "@suncord/discord-types";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import { React, ScrollerThin, useEffect, UserStore, useState } from "@webpack/common";

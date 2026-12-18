@@ -5,12 +5,12 @@
  */
 
 import { Button } from "@components/Button";
-import { SuncordModal } from "@components/SuncordModal";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
-import { RenderModalProps } from "@suncord/discord-types";
+import { SuncordModal } from "@components/SuncordModal";
 import { ScheduledAttachment } from "@plugins/scheduledMessages/types";
 import { addScheduledMessage, getChannelDisplayInfo } from "@plugins/scheduledMessages/utils";
+import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { findByPropsLazy } from "@webpack";

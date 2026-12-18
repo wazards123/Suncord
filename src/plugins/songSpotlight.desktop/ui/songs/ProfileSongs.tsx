@@ -8,7 +8,6 @@ import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
 import { LinkIcon, PencilIcon } from "@components/Icons";
 import { Link } from "@components/Link";
-import { User } from "@suncord/discord-types";
 import { listData } from "@plugins/songSpotlight.desktop/lib/api";
 import { useAuthorizationStore } from "@plugins/songSpotlight.desktop/lib/stores/AuthorizationStore";
 import { useSongStore } from "@plugins/songSpotlight.desktop/lib/stores/SongStore";
@@ -22,6 +21,7 @@ import {
 } from "@plugins/songSpotlight.desktop/ui/common";
 import { openSettingsModal } from "@plugins/songSpotlight.desktop/ui/settings";
 import { sid } from "@song-spotlight/api/util";
+import { User } from "@suncord/discord-types";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import { classes } from "@utils/misc";

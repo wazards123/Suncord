@@ -5,9 +5,9 @@
  */
 
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { RepoGroup, RepoSortMode } from "@plugins/githubRepos/types";
 import { PERSONAL_GROUP_KEY, sortGroups } from "@plugins/githubRepos/utils";
+import { RenderModalProps } from "@suncord/discord-types";
 import { React, useState } from "@webpack/common";
 
 import { cl, settings } from "..";

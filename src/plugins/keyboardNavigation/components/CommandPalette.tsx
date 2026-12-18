@@ -7,8 +7,8 @@
 import "./style.css";
 
 import { SuncordModal } from "@components/SuncordModal";
-import { RenderModalProps } from "@suncord/discord-types";
 import { actions } from "@plugins/keyboardNavigation/commands";
+import { RenderModalProps } from "@suncord/discord-types";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
