@@ -8,6 +8,7 @@ A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new 
 [![Browser](https://img.shields.io/badge/Browser-Extension-ffc94a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/wazards123/Suncord/releases/latest/download/SuncordWeb.zip)
 [![Release](https://img.shields.io/github/v/release/wazards123/Suncord?style=for-the-badge&color=e8731c)](https://github.com/wazards123/Suncord/releases/latest)
 [![License](https://img.shields.io/badge/License-GPL--3.0-7a3410?style=for-the-badge)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-suxt-5865F2?style=for-the-badge&logo=discord&logoColor=white)](#-contact)
 
 </div>
 
@@ -82,6 +83,10 @@ pnpm inject
 | [`docs/`](docs) | Architecture notes and design decisions |
 
 Every folder has its own README, and **[docs/FILES.md](docs/FILES.md)** describes every file and every plugin.
+
+## 💬 Contact
+
+Questions, ideas or bugs? Message me on Discord: **`suxt`**
 
 ## ❤️ Credits
 
