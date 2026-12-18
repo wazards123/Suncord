@@ -1,5 +1,5 @@
-// Suncord 9c5c34f
-// Version: 1.0.1
+// Suncord 9d0504b
+// Version: 1.0.2
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
