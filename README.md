@@ -72,6 +72,21 @@ pnpm inject
 
 `pnpm watch` rebuilds while you edit, `pnpm uninject` removes the local install.
 
+## 📂 Project structure
+
+| Folder | What's inside |
+|---|---|
+| [`src/`](src) | All of Suncord's code: plugin APIs, settings screens, the Electron main process and the webpack patcher |
+| [`src/plugins/`](src/plugins) | 485 plugins, one folder each |
+| [`installer/`](installer) | The Windows installer (C#/WPF) |
+| [`browser/`](browser) | The browser extension and userscript |
+| [`scripts/`](scripts) | Build, release and maintenance scripts |
+| [`test/`](test) | Automated tests (`pnpm test`) |
+| [`assets/`](assets) | The sun logo |
+| [`docs/`](docs) | Architecture notes and design decisions |
+
+Every folder has its own README, and **[docs/FILES.md](docs/FILES.md)** describes every file and every plugin.
+
 ## ❤️ Credits
 
 Suncord is a fork of [Endcord](https://github.com/Endcord/Endcord), itself built on [Vencord](https://github.com/Vendicated/Vencord) by Vendicated and contributors, with many plugins from [Equicord](https://github.com/Equicord/Equicord). The extra plugins [CopyMentions](https://github.com/naystie/vc-copyMentions) and [VoiceLeveler](https://github.com/naystie/vc-voiceLeveler) are by Naystie. Every file keeps its authors and copyright notice. Thank you all.
