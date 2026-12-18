@@ -27,7 +27,7 @@ export const RELEASE_DIR = join(ROOT, "dist", "release");
 export const RELEASE_FILES = [
     "SuncordInstaller.exe",
     "SuncordInstaller.zip",
-    // No macOS app: the prebuilt one in scripts/macInstaller still carries Endcord's links. macOS uses install.sh
+    // No macOS app: the prebuilt one in scripts/macInstaller still carries the old upstream links. macOS uses install.sh
     "SuncordWeb.zip",
     "SuncordWeb-Firefox.zip",
     "SuncordFiles.tar.gz",

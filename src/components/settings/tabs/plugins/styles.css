@@ -21,7 +21,7 @@
     display: grid;
     gap: 12px 14px;
 
-    /* Wider, shorter cards than Endcord's grid: two columns on most windows */
+    /* Wider, shorter cards than the old grid: two columns on most windows */
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
 }
 

@@ -9,12 +9,11 @@ import "./styles.css";
 import { getIsSuncordHidden } from "@api/SuncordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HEART_PALETTE, HEART_ROWS, PANDA_PALETTE, PANDA_ROWS, PixelArt } from "@components/settings/SpecialCard";
-import { classNameFactory, SUNCORD_THEME } from "@utils/css";
+import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { createKeySequence } from "@utils/keySequence";
 import { Logger } from "@utils/Logger";
-import { classes } from "@utils/misc";
-import { createRoot, useEffect, useMemo, useRef, useState } from "@webpack/common";
+import { createRoot, useEffect, useMemo, useRef } from "@webpack/common";
 import type { ReactNode } from "react";
 
 // Easter eggs, the same ones the site has. Nothing here loads or sends anything, and everything except the idle
@@ -23,7 +22,6 @@ import type { ReactNode } from "react";
 const cl = classNameFactory("ec-delight-");
 const logger = new Logger("Suncord", "#ffd27a");
 
-const PEEK_TIME = 3_200;
 const IDLE_TIME = 90_000;
 const RAIN_PIECES = 30;
 const RAIN_TIME = 5_000;
@@ -31,9 +29,6 @@ const HEART_COUNT = 6;
 const HEART_TIME = 1_500;
 const VERSION_TAPS = 3;
 const VERSION_TAP_WINDOW = 1_500;
-// Five clicks within this window
-const BOOP_STREAK = 5;
-const BOOP_WINDOW = 4_000;
 const ROLL_TIME = 1_100;
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -59,64 +54,11 @@ function mount(content: ReactNode) {
     };
 }
 
-let say: ((text: string, time: number) => void) | undefined;
+/** Suncord shows no mascot in the corner: the messages that used to pop up there are dropped */
+export function peek(_text: string, _time?: number) { }
 
-function PandaPeek({ first, time }: { first: string; time: number; }) {
-    const [text, setText] = useState(first);
-    const [shown, setShown] = useState(false);
-    const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-    useEffect(() => {
-        say = (next, ms) => {
-            setText(next);
-            setShown(true);
-            clearTimeout(timer.current);
-            timer.current = setTimeout(() => setShown(false), ms);
-        };
-
-        // Next frame, so the slide-in transition actually runs
-        requestAnimationFrame(() => say?.(first, time));
-
-        return () => {
-            say = undefined;
-            clearTimeout(timer.current);
-        };
-    }, []);
-
-    return (
-        <div className={classes(cl("peek", { shown }), SUNCORD_THEME)}>
-            <div className={cl("bubble")} role="status">{text}</div>
-            <button className={cl("panda")} aria-label={t("Boop the panda")} onClick={boop}>
-                <PixelArt rows={PANDA_ROWS} palette={PANDA_PALETTE} pixel={4} />
-            </button>
-        </div>
-    );
-}
-
-/** A panda pops up from the bottom-right corner to say something */
-export function peek(text: string, time = PEEK_TIME) {
-    if (getIsSuncordHidden()) return;
-
-    if (say) say(text, time);
-    else mount(<PandaPeek first={text} time={time} />);
-}
-
-let boops: number[] = [];
-
-export function boop() {
-    const now = Date.now();
-    boops = [...boops.filter(at => now - at < BOOP_WINDOW), now];
-
-    if (boops.length >= BOOP_STREAK) {
-        boops = [];
-        bambooRain();
-        peek(t("okay okay! have some bamboo 🎋"), 2_800);
-        return;
-    }
-
-    const replies = [t("boop!"), t("hehe"), t("that tickles"), t("*munches bamboo*"), t("hi again!")];
-    peek(replies[Math.floor(Math.random() * replies.length)], 2_200);
-}
+/** Clicking the logo only wakes it up (in its own component); nothing pops up */
+export function boop() { }
 
 /** The whole window does a barrel roll, once */
 export function barrelRoll() {

@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="assets/suncord_logo.svg" width="140" alt="Suncord logo: a smiling pixel sun">
-
-# ☀️ Suncord
-
-**Your Discord, in the sun.**
+<img src="assets/banner.svg" width="100%" alt="Suncord: a smiling pixel sun next to the words Your Discord, in the sun. 480+ plugins, sunny themes, auto-updates">
 
 A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new settings panel, right inside the app you already use.
 
