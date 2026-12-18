@@ -40,7 +40,6 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
 import { DESKTOP_RELEASE_DIR, DESKTOP_RELEASE_REPO, DESKTOP_SETUP, publishDesktopRelease, publishSuncordRelease, RELEASE_DIR, RELEASE_FILES } from "./githubRelease.mjs";
-import { changedThere, DESKTOP_REPO, syncDesktopRepo } from "./syncDesktopRepo.mjs";
 
 const ROOT =join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -63,6 +62,8 @@ const dryRun = args.includes("--dry-run");
 const siteOnly = args.includes("--site-only");
 const push = args.includes("--push");
 const desktop = args.includes("--desktop");
+// Only a --desktop release needs it, and this repository doesn't ship scripts/syncDesktopRepo.mjs
+const { changedThere, DESKTOP_REPO, syncDesktopRepo } = desktop ? await import("./syncDesktopRepo.mjs") : {};
 // What Suncord Desktop's updater swaps in (SUNCORD_FILES in src/main/updater/common.ts for that build)
 const DESKTOP_FILES = ["suncordDesktopMain.js", "suncordDesktopPreload.js", "suncordDesktopRenderer.js", "suncordDesktopRenderer.css", "main.js", "preload.js"];
 // Where they are served from: the repository's dist/, with version.json at its root. Kept in step with MANIFEST_URL in
