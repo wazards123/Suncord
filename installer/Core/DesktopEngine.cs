@@ -313,7 +313,7 @@ namespace SuncordInstaller.Core
                 key.SetValue("DisplayIcon", Exe + ",0");
                 key.SetValue("InstallLocation", InstallDir);
                 key.SetValue("UninstallString", "\"" + setup + "\" --uninstall-desktop");
-                key.SetValue("URLInfoAbout", "https://suncord.com");
+                key.SetValue("URLInfoAbout", "https://github.com/wazards123/Suncord");
                 key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                 key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                 long kb = 0;

@@ -5,7 +5,7 @@
     "name": "Suncord Web",
     "description": "Suncord for Discord in your browser: plugins, themes and a settings panel right inside Discord.",
     "author": "rootpoi",
-    "homepage_url": "https://suncord.com",
+    "homepage_url": "https://github.com/wazards123/Suncord",
     "icons": {
         "128": "icon.png"
     },

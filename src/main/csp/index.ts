@@ -83,8 +83,7 @@ export const CspPolicies: PolicyMap = {
     "ws.audioscrobbler.com": ConnectSrc, // Last.fm API
     "translate-pa.googleapis.com": ConnectSrc, // Google Translate API
     "translate.googleapis.com": ConnectSrc, // Google Translate romanization used by MusicControls lyrics
-    "*.suncord.com": ImageSrc, // Suncord-hosted images
-    "suncord.com": ConnectSrc, // Cloud settings sync (off by default); *.suncord.com does not cover the apex host
+    "api.vencord.dev": ConnectSrc, // Cloud settings sync (off by default), on Vencord's cloud
     "manti.vendicated.dev": ImageSrc, // ReviewDB API
     "decor.fieryflames.dev": ConnectSrc, // Decor API
     "ugc.decor.fieryflames.dev": ImageSrc, // Decor CDN

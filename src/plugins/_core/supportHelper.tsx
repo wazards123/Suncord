@@ -71,7 +71,7 @@ async function generateDebugInfoMessage() {
 
     const info = {
         Suncord:
-            `v${VERSION} • [${gitHash}](<https://github.com/Suncord/Suncord/commit/${gitHash}>)` +
+            `v${VERSION} • [${gitHash}](<https://github.com/wazards123/Suncord/commit/${gitHash}>)` +
             `${SettingsPlugin.additionalInfo} - ${Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(BUILD_TIMESTAMP)}`,
         Client: `${RELEASE_CHANNEL} ~ ${client}`,
         Platform: navigator.platform

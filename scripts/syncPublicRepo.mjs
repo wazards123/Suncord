@@ -6,7 +6,7 @@
 
 // @ts-check
 
-// Makes a release's source commit: copies this tree's committed files into the local clone of Suncord/Suncord.
+// Makes a release's source commit: copies this tree's committed files into the local clone of wazards123/Suncord.
 //
 //   node scripts/syncPublicRepo.mjs [--commit]
 //
@@ -58,7 +58,7 @@ const commit = process.argv.includes("--commit");
 if (git(ROOT, "status", "--porcelain")) fail("commit everything here first, new files included (git status isn't clean)");
 
 if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNCORD_PUBLIC_REPO`);
-if (!/\bSuncord\/Suncord(\.git)?$/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at Suncord/Suncord`);
+if (!/\bSuncord\/Suncord(\.git)?$/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Suncord`);
 if (git(PUBLIC_REPO, "rev-parse", "--abbrev-ref", "HEAD") !== "main") fail(`${PUBLIC_REPO} is not on the main branch`);
 if (git(PUBLIC_REPO, "status", "--porcelain", "--untracked-files=no")) fail(`${PUBLIC_REPO} has uncommitted changes`);
 // Up to date with GitHub first, so the source commit and the release commit after it push without a merge. A change

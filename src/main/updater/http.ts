@@ -9,8 +9,8 @@ import { openExternally } from "@main/utils/externalLinks";
 import { fetchBuffer, fetchJson } from "@main/utils/http";
 import { handleIpc } from "@main/utils/ipc";
 import { SIGNED_OUT_PAGE } from "@shared/bootGuard";
-import { SUNCORD_USER_AGENT } from "@shared/suncordUserAgent";
 import { IpcEvents } from "@shared/IpcEvents";
+import { SUNCORD_USER_AGENT } from "@shared/suncordUserAgent";
 import { isDiscordOrigin } from "@shared/trustedOrigins";
 import { createHash, verify } from "crypto";
 import { app, BrowserWindow, Notification } from "electron";
@@ -20,10 +20,10 @@ import { join } from "path";
 
 import gitHash from "~git-hash";
 
-import { SUNCORD_FILES, MANIFEST_URL, serializeErrors, UpdateTrust } from "./common";
+import { MANIFEST_URL, serializeErrors, SUNCORD_FILES, UpdateTrust } from "./common";
 import { confirmUpdate, finishSwap, getRollbackStatus, initUpdateRollback, isRejectedUpdate, keepPreviousVersion, takeRollbackNotice } from "./rollback";
 
-const API_BASE = "https://api.github.com/repos/Suncord/Suncord";
+const API_BASE = "https://api.github.com/repos/wazards123/Suncord";
 const ASSET_HOSTS = ["raw.githubusercontent.com"];
 
 interface PendingAsset {
@@ -118,7 +118,7 @@ function needsNewApp(version: string, hash: string) {
         announcedApp = hash;
         const [title, body] = NEW_APP_WORDS[app.getLocale().slice(0, 2)] ?? NEW_APP_WORDS.en;
         const notice = new Notification({ title, body });
-        notice.on("click", () => openExternally("https://suncord.com/download#suncord-desktop"));
+        notice.on("click", () => openExternally("https://github.com/wazards123/Suncord/releases/latest"));
         notice.show();
     }
     return true;
@@ -238,7 +238,7 @@ async function swapInUpdates() {
     return true;
 }
 
-handleIpc(IpcEvents.GET_REPO, serializeErrors(() => "https://github.com/Suncord/Suncord"));
+handleIpc(IpcEvents.GET_REPO, serializeErrors(() => "https://github.com/wazards123/Suncord"));
 handleIpc(IpcEvents.GET_UPDATES, serializeErrors(calculateGitChanges));
 handleIpc(IpcEvents.UPDATE, serializeErrors(fetchUpdates));
 handleIpc(IpcEvents.BUILD, serializeErrors(applyUpdates));
@@ -303,7 +303,7 @@ async function healStuckStart(win: BrowserWindow) {
         const words = (table: typeof HEALED_WORDS) => table[app.getLocale().slice(0, 2)] ?? table.en;
         if (RendererSettings.store.autoUpdate === false) {
             healed = true;
-            notify(words(UPDATE_OFF_WORDS), () => openExternally("https://suncord.com/download"));
+            notify(words(UPDATE_OFF_WORDS), () => openExternally("https://github.com/wazards123/Suncord/releases/latest"));
             return;
         }
 

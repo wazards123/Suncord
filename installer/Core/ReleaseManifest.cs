@@ -15,11 +15,11 @@ namespace SuncordInstaller.Core
     /// </summary>
     public static class ReleaseManifest
     {
-        public const string Url = "https://raw.githubusercontent.com/Suncord/Suncord/main/version.json";
+        public const string Url = "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json";
         /// <summary>Suncord Desktop's manifest, signed with the same key (scripts/uploadRelease.mjs)</summary>
         public const string DesktopUrl = "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main/version.json";
         // The release signing key's public half (src/main/updater/updateKey.pem), as its DER SubjectPublicKeyInfo
-        const string PublicKeyBase64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJi37GlwG/uPNC4oQicUcI1bPlnri1pXQGzUzDQwBnxQ1+F7tFtUkOjancC1eScKb9H9eASOz7iUA3CiGgXtHaw==";
+        const string PublicKeyBase64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2LXmrfN492sY3eglnGfvbBbFlQGq+sF20WDPfQomETFf48BJVMj/W6Xz1EfBI2bZ3SkRzB7c4UQedG8b5RISgQ==";
         const int FetchTimeoutMs = 6000;
         const int MaxManifestBytes = 64 * 1024;
 

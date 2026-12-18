@@ -21,7 +21,7 @@ import type { ReactNode } from "react";
 
 import { settings } from ".";
 
-const SUNCORD_VERSION_URL = "https://raw.githubusercontent.com/Suncord/Suncord/main/version.json";
+const SUNCORD_VERSION_URL = "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json";
 const LS_LAST_SEEN_UPDATE = "suncord_last_seen_updatedAt";
 let _updateAvailable = false;
 let _latestVersion = "";
@@ -39,7 +39,7 @@ async function checkForUpdates(showToastIfNew = false) {
         _latestVersion = latestVersion;
         // The manifest's signature doesn't cover this link, so only one to Suncord's own site is ever opened
         const downloadUrl = String(data.downloadUrl ?? "");
-        _latestUrl = downloadUrl.startsWith("https://suncord.com/") ? downloadUrl : "";
+        _latestUrl = downloadUrl.startsWith("https://github.com/wazards123/Suncord/") ? downloadUrl : "";
 
         const localTs: number = typeof BUILD_TIMESTAMP === "number" ? BUILD_TIMESTAMP : 0;
         if (latestTs > localTs && latestTs > seenTs) {
@@ -363,7 +363,7 @@ export const getAvailableUpdate = () => _updateAvailable ? _latestVersion : unde
 
 export function openUpdater() {
     if (UpdaterTab) openSettingsTabModal(UpdaterTab);
-    else SuncordNative.native.openExternal(_latestUrl || "https://github.com/Suncord/Suncord/releases");
+    else SuncordNative.native.openExternal(_latestUrl || "https://github.com/wazards123/Suncord/releases");
 }
 
 export function ToolboxMenu({ onClose }: { onClose(): void; }) {

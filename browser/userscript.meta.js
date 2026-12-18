@@ -3,9 +3,9 @@
 // @description     Suncord for Discord in your browser: plugins, themes and a settings panel right inside Discord
 // @version         %version%
 // @author          rootpoi (https://github.com/rootpoii)
-// @namespace       https://github.com/Suncord/Suncord
-// @supportURL      https://github.com/Suncord/Suncord/issues
-// @icon            https://raw.githubusercontent.com/Suncord/Suncord/refs/heads/main/browser/icon.png
+// @namespace       https://github.com/wazards123/Suncord
+// @supportURL      https://github.com/wazards123/Suncord/issues
+// @icon            https://raw.githubusercontent.com/wazards123/Suncord/refs/heads/main/browser/icon.png
 // @license         GPL-3.0
 // @match           https://discord.com/*
 // @match           https://ptb.discord.com/*

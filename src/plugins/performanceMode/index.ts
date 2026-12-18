@@ -384,7 +384,7 @@ function apply() {
         // Game mode's overrides are left in place; Discord clears them when the game closes, and this runs again
         const missing = keys.filter(key => !OverridesStore.getOverride(key));
         if (missing.length) dispatch({ type: "USER_SETTINGS_OVERRIDE_APPLY", settings: Object.fromEntries(missing.map(key => [key, STILL[key]])) });
-    } else if (!AccessibilityStore.prefersReducedMotion) {
+    } else if (!AccessibilityStore.useReducedMotion) {
         // Discord's own Reduced Motion sets the same overrides, so they stay while that is on. They also survive a
         // restart, which is why this clears them by reason rather than by what this session applied
         const ours = keys.filter(key => OverridesStore.getOverride(key)?.reasonKey.startsWith("REDUCED_MOTION"));

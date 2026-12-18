@@ -15,7 +15,7 @@ export const SUNCORD_FILES = [
 
 /** The release manifest this build reads: Suncord Desktop has its own, signed the same way, in its own repository */
 export const MANIFEST_URL = IS_DISCORD_DESKTOP
-    ? "https://raw.githubusercontent.com/Suncord/Suncord/main/version.json"
+    ? "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json"
     : "https://raw.githubusercontent.com/Suncord/SuncordDesktop/main/version.json";
 
 /** What the updater has actually checked, for the settings page. Nothing here is assumed */

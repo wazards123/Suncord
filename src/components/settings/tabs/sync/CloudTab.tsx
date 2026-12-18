@@ -56,7 +56,7 @@ function CloudSetupSection() {
             <SectionHeading text={t("Cloud Integrations")} />
 
             <Paragraph size="md" className={Margins.bottom20}>
-                {t("Suncord comes with a cloud integration that adds goodies like settings sync across devices. It")}{" "}<Link href="https://suncord.com/cloud/privacy">{t("respects your privacy")}</Link>{t(", and the")}{" "}<Link href="https://github.com/Suncord/Suncord">{t("source code")}</Link>{" "}{t("is AGPL 3.0 licensed so you can host it yourself.")}
+                {t("Suncord comes with a cloud integration that adds goodies like settings sync across devices. It")}{" "}<Link href="https://vencord.dev/cloud/privacy">{t("respects your privacy")}</Link>{t(", and the")}{" "}<Link href="https://github.com/wazards123/Suncord">{t("source code")}</Link>{" "}{t("is AGPL 3.0 licensed so you can host it yourself.")}
             </Paragraph>
             <FormSwitch
                 key="backend"

@@ -102,7 +102,7 @@ window.SuncordNative = {
     },
 
     updater: {
-        getRepo: async () => ({ ok: true, value: "https://github.com/Suncord/Suncord" }),
+        getRepo: async () => ({ ok: true, value: "https://github.com/wazards123/Suncord" }),
         confirmUpdate: async () => false,
         getTrust: async () => ({ checkedAt: 0, signed: false, installedFiles: "unknown", pending: false, hasPrevious: false, rejected: null }),
         takeRollbackNotice: async () => null,

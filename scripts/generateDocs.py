@@ -283,7 +283,8 @@ DESCRIPTIONS.update(FILE_DESCRIPTIONS)
 
 # Folders that get a README.md (skipped where one already exists)
 README_DIRS = ["assets", "browser", "dist", "dist_compressed", "installer", "scripts", "src", "src/api",
-               "src/components", "src/main", "src/plugins", "src/shared", "src/utils", "src/webpack", "test",
+               # Not src/plugins: the build loads every file there as a plugin, and a README.md breaks it
+               "src/components", "src/main", "src/shared", "src/utils", "src/webpack", "test",
                "linux", "patches", "packages", "badge_temp", ".github/workflows"]
 
 # Descriptions may use any quote style, or be wrapped in t("...") for translation

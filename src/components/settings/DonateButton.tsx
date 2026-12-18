@@ -18,7 +18,7 @@ export default function DonateButton({
             {...props}
             look={look}
             color={color}
-            onClick={() => SuncordNative.native.openExternal("https://github.com/Suncord/Suncord")}
+            onClick={() => SuncordNative.native.openExternal("https://github.com/wazards123/Suncord")}
             className="vc-donate-button"
         >
             <Heart />

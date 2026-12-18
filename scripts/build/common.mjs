@@ -337,7 +337,7 @@ export const gitRemotePlugin = {
             namespace: "git-remote", path: args.path
         }));
         build.onLoad({ filter, namespace: "git-remote" }, async () => {
-            const remote = process.env.SUNCORD_REMOTE || "Suncord/Suncord";
+            const remote = process.env.SUNCORD_REMOTE || "wazards123/Suncord";
             return { contents: `export default "${remote}"` };
         });
     }

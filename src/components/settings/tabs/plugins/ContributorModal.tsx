@@ -62,7 +62,7 @@ function ContributorModal({ user, modalProps }: { user: User; modalProps: Render
             .sort((a, b) => Number(a.required ?? false) - Number(b.required ?? false));
     }, [user.id, user.username]);
 
-    const ContributedHyperLink = <Link href="https://suncord.com/source">{t("contributed")}</Link>;
+    const ContributedHyperLink = <Link href="https://github.com/wazards123/Suncord">{t("contributed")}</Link>;
 
     return (
         <SuncordModal

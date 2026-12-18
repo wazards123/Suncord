@@ -115,7 +115,7 @@ namespace SuncordInstaller.Tests
             {
                 var asset = new JsonObject();
                 asset["name"] = kv.Key;
-                asset["url"] = (folder == "desktop/" ? DesktopEngine.FileBase : "https://raw.githubusercontent.com/Suncord/Suncord/main/" + folder) + kv.Key;
+                asset["url"] = (folder == "desktop/" ? DesktopEngine.FileBase : "https://raw.githubusercontent.com/wazards123/Suncord/main/" + folder) + kv.Key;
                 asset["sha256"] = kv.Value;
                 list.Add(asset);
             }

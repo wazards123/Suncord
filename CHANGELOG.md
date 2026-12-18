@@ -126,8 +126,8 @@ What changed in each Suncord release. Every release is signed, and the updater c
 
 ### Changed
 
-- Downloads come from Suncord's [GitHub releases](https://github.com/Suncord/Suncord/releases) instead of suncord.com, which keeps its pages, install.sh and the update archive. Every release lists its files with a SHA256SUMS. Old links to the files on suncord.com lead to the same downloads.
-- The installer says what Suncord sends over the network: nothing to us, an update check on GitHub, and whatever a plugin you turn on uses. suncord.com has a [code signing policy](https://suncord.com/code-signing-policy) for the coming signed Windows downloads.
+- Downloads come from Suncord's [GitHub releases](https://github.com/wazards123/Suncord/releases) instead of suncord.com, which keeps its pages, install.sh and the update archive. Every release lists its files with a SHA256SUMS. Old links to the files on suncord.com lead to the same downloads.
+- The installer says what Suncord sends over the network: nothing to us, an update check on GitHub, and whatever a plugin you turn on uses. suncord.com has a [code signing policy](https://github.com/wazards123/Suncord/blob/main/SECURITY.md) for the coming signed Windows downloads.
 - CustomProfile's window has the switch for seeing other Suncord users' profiles at the top. It was only in the plugin's settings, where it was easy to turn off without noticing.
 - The Suncord tab is laid out like the installer: the panda logo, the version and how many plugins and themes are on at the top, with the contribution and donation cards right under it, then quick actions and the settings in groups (General, Appearance, Window, Performance, Advanced). Where the Suncord section goes in Settings can be picked right there. The panda on the logo wakes up while you point at it.
 - Suncord's entry in Discord's settings has the logo, the E with the panda asleep on it, and every Suncord tab, including those plugins add, has a new two-tone icon that matches Discord's own, in pixel style too.
@@ -249,7 +249,7 @@ What changed in each Suncord release. Every release is signed, and the updater c
 ### Changed
 
 - Translations are split into one file per language.
-- Every repository link points at Suncord/Suncord.
+- Every repository link points at wazards123/Suncord.
 
 ### Fixed
 

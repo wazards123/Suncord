@@ -54,7 +54,7 @@ jobs:
             - name: Build the files the installer carries
               run: pnpm build --standalone
               env:
-                  SUNCORD_REMOTE: Suncord/Suncord
+                  SUNCORD_REMOTE: wazards123/Suncord
 
             # Compiles with the .NET Framework compiler every Windows has, then runs the exe's --self-test
             - name: Build and test SuncordInstaller.exe

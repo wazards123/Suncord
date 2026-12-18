@@ -13,7 +13,7 @@ import { cl } from ".";
 
 // Preview videos live in the repo's previews folder (see previews/README.md) and are fetched from GitHub, so new
 // ones show up as soon as they're pushed, without an Suncord update
-const PREVIEWS_URL = "https://raw.githubusercontent.com/Suncord/Suncord/main/previews/";
+const PREVIEWS_URL = "https://raw.githubusercontent.com/wazards123/Suncord/main/previews/";
 const FILE_NAME = /^[\w.+-]+\.(?:webp|png|gif|webm|mp4)$/;
 
 const logger = new Logger("PluginPreview");

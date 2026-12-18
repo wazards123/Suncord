@@ -9,7 +9,7 @@
     "type": "module",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Suncord/Suncord.git",
+        "url": "git+https://github.com/wazards123/Suncord.git",
         "directory": "packages/discord-types"
     },
     "dependencies": {

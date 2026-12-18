@@ -26,10 +26,10 @@ HOME = os.path.expanduser("~")
 CONFIG = os.path.join(HOME, ".config")
 DIST_DIR = os.path.join(CONFIG, "Suncord", "dist")
 FILES = ("patcher.js", "preload.js", "renderer.js", "renderer.css")
-# Where the files are, and the manifest with their checksums. suncord.com has them in one archive
+# Where the files are, and the manifest with their checksums. the GitHub release has them in one archive
 MIRRORS = (
-    ("https://raw.githubusercontent.com/Suncord/Suncord/main/dist", "https://raw.githubusercontent.com/Suncord/Suncord/main/version.json"),
-    ("https://suncord.com/SuncordFiles.tar.gz", "https://suncord.com/version.json"),
+    ("https://raw.githubusercontent.com/wazards123/Suncord/main/dist", "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json"),
+    ("https://github.com/wazards123/Suncord/releases/latest/download/SuncordFiles.tar.gz", "https://raw.githubusercontent.com/wazards123/Suncord/main/version.json"),
 )
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HERE = Path(SCRIPT_DIR)
@@ -43,8 +43,8 @@ PAGE_COOKIE = secrets.token_urlsafe(32)
 PAGE_LOCK = threading.Lock()
 PAGE_OPENED = False
 UPDATE_KEY = """-----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJi37GlwG/uPNC4oQicUcI1bPlnri
-1pXQGzUzDQwBnxQ1+F7tFtUkOjancC1eScKb9H9eASOz7iUA3CiGgXtHaw==
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2LXmrfN492sY3eglnGfvbBbFlQGq
++sF20WDPfQomETFf48BJVMj/W6Xz1EfBI2bZ3SkRzB7c4UQedG8b5RISgQ==
 -----END PUBLIC KEY-----
 """
 
@@ -265,7 +265,7 @@ def fetch_dist():
             return mirror
         except Exception as e:
             last = e
-    raise RuntimeError("Could not download Suncord files. Check https://suncord.com/download (%s)" % last)
+    raise RuntimeError("Could not download Suncord files. Check https://github.com/wazards123/Suncord/releases/latest (%s)" % last)
 
 
 # Same rules as PATCH_SCRIPT and RESTORE_SCRIPT in install.sh. Exit 3: no Discord app.asar to fall back to,

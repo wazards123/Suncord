@@ -7,7 +7,7 @@
 // @ts-check
 
 // Publishes a release's downloads (the installers, the extension, the update files' archive) as a GitHub release of
-// Suncord/Suncord, tagged v<version>. suncord.com links to github.com/Suncord/Suncord/releases/latest/download/<file>
+// wazards123/Suncord, tagged v<version>. suncord.com links to github.com/wazards123/Suncord/releases/latest/download/<file>
 // instead of serving them itself: a site that hands out executables gets listed as a malware source by URL filters.
 //
 //   node scripts/githubRelease.mjs <version>      uploads dist/release/ again for a release that's already pushed
@@ -21,14 +21,15 @@ import { basename, dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const RELEASE_REPO = "Suncord/Suncord";
+export const RELEASE_REPO = "wazards123/Suncord";
 export const RELEASE_DIR = join(ROOT, "dist", "release");
 /** What dist/release/ holds after a release build, in the order the release page lists them */
 export const RELEASE_FILES = [
     "SuncordInstaller.exe",
     "SuncordInstaller.zip",
-    "SuncordInstaller-macOS.zip",
+    // No macOS app: the prebuilt one in scripts/macInstaller still carries Endcord's links. macOS uses install.sh
     "SuncordWeb.zip",
+    "SuncordWeb-Firefox.zip",
     "SuncordFiles.tar.gz",
     "SHA256SUMS"
 ];
@@ -83,8 +84,8 @@ export function releaseNotes({ changelog, version, intro, link }) {
 const suncordNotes = (/** @type {string} */ version) => releaseNotes({
     changelog: join(ROOT, "CHANGELOG.md"),
     version,
-    intro: "Install from [suncord.com/download](https://suncord.com/download), or download a file below. Suncord updates itself after that.\n\n"
-        + "Check a download against SHA256SUMS, or against the signed version.json on [suncord.com/trust](https://suncord.com/trust).",
+    intro: "Install from [suncord.com/download](https://github.com/wazards123/Suncord/releases/latest), or download a file below. Suncord updates itself after that.\n\n"
+        + "Check a download against SHA256SUMS, or against the signed version.json on [suncord.com/trust](https://github.com/wazards123/Suncord/releases/latest).",
     link: `https://github.com/${RELEASE_REPO}/blob/main/CHANGELOG.md`
 });
 
@@ -135,7 +136,7 @@ export async function publishGithubRelease({ repo = RELEASE_REPO, tag, name, not
     return `https://github.com/${repo}/releases/tag/${tag}`;
 }
 
-/** Suncord's own release v<version> at the given commit of Suncord/Suncord */
+/** Suncord's own release v<version> at the given commit of wazards123/Suncord */
 export const publishSuncordRelease = (/** @type {string} */ version, /** @type {string} */ commit) =>
     publishGithubRelease({ tag: `v${version}`, name: `Suncord ${version}`, notes: suncordNotes(version), target: commit });
 

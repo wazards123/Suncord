@@ -1,7 +1,7 @@
 #!/bin/sh
 # Suncord installer for macOS and Linux.
 #
-#   sh -c "$(curl -fsSL https://suncord.com/install.sh)"
+#   sh -c "$(curl -fsSL https://raw.githubusercontent.com/wazards123/Suncord/main/install.sh)"
 #
 # Options (all optional; without them you get a menu):
 #   --install | --repair | --uninstall   choose the action
@@ -14,8 +14,8 @@
 
 set -eu
 
-VERSION_URL="${SUNCORD_VERSION_URL:-https://raw.githubusercontent.com/Suncord/Suncord/main/version.json}"
-SITE_VERSION_URL="${SUNCORD_SITE_VERSION_URL:-https://suncord.com/version.json}"
+VERSION_URL="${SUNCORD_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Suncord/main/version.json}"
+SITE_VERSION_URL="${SUNCORD_SITE_VERSION_URL:-https://raw.githubusercontent.com/wazards123/Suncord/main/version.json}"
 FILES="patcher.js preload.js renderer.js renderer.css"
 # Discord's real app.asar is several MB; anything smaller is another mod's loader stub
 ORIGINAL_ASAR_MIN_SIZE=100000
@@ -54,7 +54,7 @@ OS=$(uname -s)
 case "$OS" in
     Darwin) SUNCORD_DIR="$HOME/Library/Application Support/Suncord" ;;
     Linux) SUNCORD_DIR="$HOME/.config/Suncord" ;;
-    *) fail "Suncord's installer supports macOS and Linux. On Windows, use SuncordInstaller.exe from https://suncord.com/download" ;;
+    *) fail "Suncord's installer supports macOS and Linux. On Windows, use SuncordInstaller.exe from https://github.com/wazards123/Suncord/releases/latest" ;;
 esac
 DIST_DIR="$SUNCORD_DIR/dist"
 
@@ -225,8 +225,8 @@ verify_manifest() {
     manifest_value "$1" version | grep -Eq '^[A-Za-z0-9_.+-]{1,64}$' || fail "The current release is malformed, so it can't be verified. Try again later."
     cat > "$TMP/update-key.pem" <<'EOF'
 -----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJi37GlwG/uPNC4oQicUcI1bPlnri
-1pXQGzUzDQwBnxQ1+F7tFtUkOjancC1eScKb9H9eASOz7iUA3CiGgXtHaw==
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2LXmrfN492sY3eglnGfvbBbFlQGq
++sF20WDPfQomETFf48BJVMj/W6Xz1EfBI2bZ3SkRzB7c4UQedG8b5RISgQ==
 -----END PUBLIC KEY-----
 EOF
     printf '%s' "$signature" | openssl base64 -d -A > "$TMP/signature" || fail "The release signature is damaged; nothing was installed."
@@ -248,7 +248,7 @@ fetch_files() {
         done
     else
         # No verifiable release on GitHub yet: use the site's copy, which ships the same files in one archive
-        download "$SITE_VERSION_URL?t=$(date +%s)" "$TMP/version.json" || fail "Could not reach suncord.com or GitHub. Check your connection and try again."
+        download "$SITE_VERSION_URL?t=$(date +%s)" "$TMP/version.json" || fail "Could not reach GitHub. Check your connection and try again."
         has_checksums "$TMP/version.json" || fail "The current release has no checksums, so it can't be verified. Try again later."
         verify_manifest "$TMP/version.json"
         bundle=$(sed -n 's/.*"bundle"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TMP/version.json" | head -n 1)

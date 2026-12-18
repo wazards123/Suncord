@@ -7,7 +7,7 @@ contact_links:
     url: https://discord.gg/suncord
     about: Want a new plugin? Request it on the Suncord server, not here
   - name: ⬇️ Download the latest Suncord
-    url: https://suncord.com/download
+    url: https://github.com/wazards123/Suncord/releases/latest
     about: Discord grey or not starting? Get the newest installer first and click Update
   - name: 🖥️ Suncord Desktop app problems
     url: https://github.com/Suncord/SuncordDesktop/issues

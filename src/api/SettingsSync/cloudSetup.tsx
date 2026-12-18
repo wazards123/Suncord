@@ -27,7 +27,7 @@ export async function checkCloudUrlCsp() {
     if (IS_WEB) return true;
 
     const { host } = getCloudUrl();
-    if (host === "suncord.com") return true;
+    if (host === "api.vencord.dev") return true;
 
     if (await SuncordNative.csp.isDomainAllowed(Settings.cloud.url, ["connect-src"])) {
         return true;

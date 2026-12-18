@@ -139,7 +139,7 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
                     </BaseText>
                     <br />
                     <Notice.Info className={cl("notice")}>
-                        {t("Suncord is free and open source.")} <Link href="https://github.com/Suncord/Suncord" target="_blank" rel="noopener noreferrer">{t("Support Suncord on GitHub")}</Link>
+                        {t("Suncord is free and open source.")} <Link href="https://github.com/wazards123/Suncord" target="_blank" rel="noopener noreferrer">{t("Support Suncord on GitHub")}</Link>
                     </Notice.Info>
                 </>
             }

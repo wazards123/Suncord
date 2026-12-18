@@ -56,7 +56,7 @@ export async function installExt(id: string) {
 
         const buf = await fetchBuffer(url, {
             headers: {
-                "User-Agent": `Electron ${process.versions.electron} ~ Suncord (https://github.com/Suncord/Suncord)`
+                "User-Agent": `Electron ${process.versions.electron} ~ Suncord (https://github.com/wazards123/Suncord)`
             }
         });
 

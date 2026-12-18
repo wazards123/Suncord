@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Please don't open a public issue for a vulnerability. Use [private vulnerability reporting](https://github.com/Suncord/Suncord/security/advisories/new), or message a maintainer on the [Suncord server](https://discord.gg/suncord).
+Please don't open a public issue for a vulnerability. Use [private vulnerability reporting](https://github.com/wazards123/Suncord/security/advisories/new), or message a maintainer on the [Suncord server](https://discord.gg/suncord).
 
 Include what an attacker can do, the steps to reproduce it, and the version you tested.
 

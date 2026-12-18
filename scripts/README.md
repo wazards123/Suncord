@@ -22,6 +22,7 @@ Build, release and maintenance scripts.
 | [`qualityRatchet.mjs`](qualityRatchet.mjs) | Checks code quality never gets worse than the baseline. |
 | [`renderLogo.py`](renderLogo.py) | Draws the sun logo into the PNG, ICO and SVG in `assets/`. |
 | [`runInstaller.mjs`](runInstaller.mjs) | `pnpm inject`: builds and opens the installer from local files. |
+| [`setRepo.py`](setRepo.py) |  |
 | [`suppressExperimentalWarnings.js`](suppressExperimentalWarnings.js) | Hides Node's experimental feature warnings during builds. |
 | [`syncPublicRepo.mjs`](syncPublicRepo.mjs) | Copies a release's source into the public repository. |
 | [`togglePlugins.mjs`](togglePlugins.mjs) | Turns plugins on or off in bulk for testing. |

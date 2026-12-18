@@ -23,6 +23,7 @@
 // --dry-run   steps 1-3 only; nothing outside this folder (and the Desktop installer copy) changes
 // --site-only steps 1-4: refresh the local site folder, leave the public repo alone
 // --push      also push the release commit to GitHub (without it, nothing leaves this PC)
+// --here      steps 1-3, then commit the release in this repository (it is the public one); push it yourself
 // --desktop   also release Suncord Desktop, from its own repository Suncord/SuncordDesktop. Its six update files
 //             (dist/) and its signed version.json are committed to the local clone of that repository with a copy of
 //             the app's code (scripts/syncDesktopRepo.mjs). A new runtime (Electron as Suncord Desktop, 140 MB) goes up
@@ -48,7 +49,7 @@ const NODE_DIR = dirname(process.execPath);
 const SITE_DIR = process.env.SUNCORD_SITE_DIR ?? join(ROOT, "..", "Suncord-site");
 const PUBLIC_REPO = process.env.SUNCORD_PUBLIC_REPO ?? join(ROOT, "..", "suncord");
 // The updater reads version.json from here and rejects files that don't match their checksum
-const RAW_BASE = "https://raw.githubusercontent.com/Suncord/Suncord/main";
+const RAW_BASE = "https://raw.githubusercontent.com/wazards123/Suncord/main";
 const UPDATE_FILES = ["patcher.js", "preload.js", "renderer.js", "renderer.css"];
 // The same four files in one archive on the site. install.sh uses it until GitHub has a checksummed
 // release, and Cloudflare blocks the site's .js files for scripts, so they can't be fetched one by one
@@ -133,15 +134,12 @@ const releasedAt = Date.now();
 const buildHash = releasedAt.toString(16).slice(-7);
 
 step("Building the desktop files");
-run(process.execPath, ["scripts/build/build.mjs", "--standalone"], { env: { SUNCORD_HASH: buildHash, SUNCORD_REMOTE: "Suncord/Suncord", SOURCE_DATE_EPOCH: String(releasedAt + 1) } });
+run(process.execPath, ["scripts/build/build.mjs", "--standalone"], { env: { SUNCORD_HASH: buildHash, SUNCORD_REMOTE: "wazards123/Suncord", SOURCE_DATE_EPOCH: String(releasedAt + 1) } });
 
 step("Building the browser extension");
 run(process.execPath, ["scripts/build/buildWeb.mjs"]);
 // Mozilla only signs Firefox extensions built from minified code when the source comes along
 git(ROOT, "archive", "--format=zip", "-o", join(DIST, "SuncordSource.zip"), "HEAD");
-
-step("Building the macOS installer app");
-run(process.execPath, ["scripts/buildMacInstaller.mjs"]);
 
 step("Building and testing SuncordInstaller.exe");
 run("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/buildInstaller.ps1"]);
@@ -171,8 +169,8 @@ const versionData = {
     hash: buildHash,
     updatedAt: releasedAt,
     date: new Date(releasedAt).toISOString(),
-    downloadUrl: "https://suncord.com/download",
-    bundle: `https://suncord.com/${BUNDLE}`,
+    downloadUrl: "https://github.com/wazards123/Suncord/releases/latest",
+    bundle: `https://github.com/wazards123/Suncord/releases/latest/download/${BUNDLE}`,
     // What people can check their download against, on the site's /trust page
     installerSha256,
     signature: signManifest({ version, hash: buildHash, updatedAt: releasedAt, installerSha256, assets }, signingKey),
@@ -234,7 +232,7 @@ if (desktop) {
         hash: buildHash,
         updatedAt: releasedAt,
         date: new Date(releasedAt).toISOString(),
-        downloadUrl: "https://suncord.com/download",
+        downloadUrl: "https://github.com/wazards123/Suncord/releases/latest",
         // Setup checks the runtime zip against this before unpacking it
         installerSha256: runtime.sha256,
         signature: signManifest({ version: desktopVersion, hash: buildHash, updatedAt: releasedAt, installerSha256: runtime.sha256, assets: desktopAssets }, signingKey),
@@ -265,8 +263,8 @@ rmSync(RELEASE_DIR, { recursive: true, force: true });
 mkdirSync(RELEASE_DIR, { recursive: true });
 copyFileSync(join(ROOT, "SuncordInstaller.exe"), join(RELEASE_DIR, "SuncordInstaller.exe"));
 copyFileSync(join(DIST, "Installer", "SuncordInstaller.zip"), join(RELEASE_DIR, "SuncordInstaller.zip"));
-copyFileSync(join(DIST, "SuncordInstaller-macOS.zip"), join(RELEASE_DIR, "SuncordInstaller-macOS.zip"));
 copyFileSync(join(DIST, "extension-chrome.zip"), join(RELEASE_DIR, "SuncordWeb.zip"));
+copyFileSync(join(DIST, "extension-firefox.zip"), join(RELEASE_DIR, "SuncordWeb-Firefox.zip"));
 copyFileSync(join(DIST, BUNDLE), join(RELEASE_DIR, BUNDLE));
 const sums = RELEASE_FILES.filter(name => name !== "SHA256SUMS").map(name => `${sha256(join(RELEASE_DIR, name))}  ${name}`);
 writeFileSync(join(RELEASE_DIR, "SHA256SUMS"), `${sums.join("\n")}\n`);
@@ -274,6 +272,19 @@ console.log(sums.join("\n"));
 
 if (dryRun) {
     console.log("Dry run finished. Nothing was copied to the site or the public repo.");
+    process.exit(0);
+}
+
+// --here: this repository is the public one (no site, no second clone). The release commit holds the four update files
+// and the signed version.json; pushing it to main is the update, since clients read version.json from there
+if (args.includes("--here")) {
+    step("Committing the release in this repository");
+    writeFileSync(join(ROOT, "version.json"), versionJson);
+    const paths = [...UPDATE_FILES.map(name => `dist/${name}`), "version.json"];
+    git(ROOT, "add", "-f", "--", ...paths);
+    git(ROOT, "commit", "-m", `Release ${version}`, "--", ...paths);
+    console.log(git(ROOT, "log", "--oneline", "-1"));
+    console.log(`\nNext: git push, then publish the downloads in ${RELEASE_DIR} as the GitHub release v${version}.`);
     process.exit(0);
 }
 
@@ -303,7 +314,7 @@ if (siteOnly) {
 
 step(`Committing the release in ${PUBLIC_REPO}`);
 if (!existsSync(join(PUBLIC_REPO, ".git"))) fail(`${PUBLIC_REPO} is not a git clone; set SUNCORD_PUBLIC_REPO`);
-if (!/\bSuncord\/Suncord\b/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at Suncord/Suncord`);
+if (!/\bSuncord\/Suncord\b/i.test(git(PUBLIC_REPO, "remote", "get-url", "origin"))) fail(`${PUBLIC_REPO} doesn't point at wazards123/Suncord`);
 if (git(PUBLIC_REPO, "rev-parse", "--abbrev-ref", "HEAD") !== "main") fail(`${PUBLIC_REPO} is not on the main branch`);
 git(PUBLIC_REPO, "pull", "--ff-only");
 

@@ -1,4 +1,4 @@
-// Suncord main
+// Suncord 78e56a6
 // Version: 4.1.3
 // Standalone: false
 // Platform: win32

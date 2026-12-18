@@ -24,7 +24,7 @@ permissions:
 
 jobs:
     TestPlugins:
-        if: github.repository == 'Suncord/Suncord'
+        if: github.repository == 'wazards123/Suncord'
         runs-on: ubuntu-latest
         permissions:
             contents: read
