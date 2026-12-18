@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { Settings } from "@api/Settings";
 import { normalizeCorsProxyUrl, toProxiedUrl } from "@plugins/fileUpload/constants";
 import { settings } from "@plugins/fileUpload/settings";
 import { fallbackServiceOrder, serviceLabels, ServiceType, ShareXUploaderConfig, UploadResponse } from "@plugins/fileUpload/types";
@@ -613,7 +614,14 @@ async function uploadToEncryptingHost(fileBlob: Blob, filename: string): Promise
     return url;
 }
 
-export function isConfigured(serviceType: ServiceType = settings.store.serviceType): boolean {
+// FakeNitro's big-file option: with no host of the user's own set up, Catbox takes the files
+export function activeService(): ServiceType {
+    const chosen = settings.store.serviceType;
+    const fakeNitro = Settings.plugins.FakeNitro;
+    return !isConfigured(chosen) && fakeNitro?.enabled && fakeNitro.enableUploadBypass !== false ? ServiceType.CATBOX : chosen;
+}
+
+export function isConfigured(serviceType: ServiceType = activeService()): boolean {
     const {
         serviceUrl,
         ziplineToken,
@@ -1421,7 +1429,7 @@ async function normalizeUploadBlob(blob: Blob, sourceUrl?: string): Promise<{ bl
 }
 
 async function uploadPreparedBlob(blob: Blob, sourceUrl?: string, forceSend?: boolean): Promise<string> {
-    const primary = settings.store.serviceType;
+    const primary = activeService();
     const { blob: normalizedBlob, filename } = await normalizeUploadBlob(blob, sourceUrl);
     setUploadState({ fileName: filename, status: "File ready, starting upload...", percent: 4 });
     const uploadedUrl = await uploadWithFallbacks(normalizedBlob, filename, primary);

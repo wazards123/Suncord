@@ -110,6 +110,12 @@ const settings = definePluginSettings({
         default: true,
         restartNeeded: true
     },
+    enableUploadBypass: {
+        // Discord's servers refuse bigger files without Nitro, so no client change can send them as attachments
+        description: "Send files over Discord's size limit as a link: FileUpload puts them on your host, or on Catbox (public, anyone with the link can open it) if you haven't set one up",
+        type: OptionType.BOOLEAN,
+        default: true
+    },
     useHyperLinks: {
         description: "Whether to use hyperlinks when sending fake emojis and stickers",
         type: OptionType.BOOLEAN,
@@ -174,7 +180,7 @@ export default definePlugin({
     authors: [Devs.rootpoi],
     description: "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
     tags: ["Emotes", "Appearance", "Customisation", "Chat"],
-    dependencies: ["MessageEventsAPI"],
+    dependencies: ["MessageEventsAPI", "FileUpload"],
 
     settings,
 
