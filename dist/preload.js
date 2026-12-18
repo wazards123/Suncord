@@ -1,5 +1,5 @@
-// Sunnycord a320efe
-// Version: 1.0.5
+// Sunnycord a477546
+// Version: 1.0.6
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
