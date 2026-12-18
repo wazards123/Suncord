@@ -7,6 +7,7 @@
 import "./styles.css";
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { Settings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { OpenExternalIcon } from "@components/Icons";
 import { CloudUpload } from "@sunnycord/discord-types";
@@ -15,12 +16,13 @@ import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
 import { findByPropsLazy } from "@webpack";
-import { DraftType, FluxDispatcher, Menu, PermissionsBits, PermissionStore, React, showToast, Toasts, UploadAttachmentStore, useEffect, UserStore, useState } from "@webpack/common";
+import { ChannelStore, DraftType, FluxDispatcher, Menu, PermissionsBits, PermissionStore, React, SelectedChannelStore, showToast, Toasts, UploadAttachmentStore, UploadHandler, useEffect, UserStore, useState } from "@webpack/common";
 
 import { settings } from "./settings";
 import { serviceLabels } from "./types";
 import { getMediaUrl } from "./utils/getMediaUrl";
-import { cancelCurrentUpload, getUploadState, isConfigured, isFileTypeAllowed, logger, subscribeUploadState, uploadFile, uploadPickedFile, uploadProvidedFiles } from "./utils/upload";
+import { canShrink, shrinkToFit } from "./utils/shrink";
+import { cancelCurrentUpload, getUploadState, isConfigured, isFileTypeAllowed, logger, resetUploadState, showPreparing, subscribeUploadState, uploadFile, uploadPickedFile, uploadProvidedFiles } from "./utils/upload";
 const cl = classNameFactory("vc-file-upload-");
 const { getUserMaxFileSize } = findByPropsLazy("getUserMaxFileSize");
 let uploadAddFilesInterceptor: ((event: unknown) => void) | null = null;
@@ -32,6 +34,7 @@ type UploadAddFilesEvent = {
     uploads?: unknown;
     items?: unknown;
     draftType?: unknown;
+    channelId?: string;
     maxFileSize?: unknown;
     fileSizeLimit?: unknown;
     limits?: {
@@ -39,14 +42,22 @@ type UploadAddFilesEvent = {
     };
 };
 
-function shouldInterceptUploadFiles(files: readonly File[], payload: UploadAddFilesEvent): boolean {
-    if (!settings.store.bypassDiscordUploadOnlyOverLimit) return true;
-
+function discordLimitFor(payload: UploadAddFilesEvent): number {
     const directLimit = [payload.maxFileSize, payload.fileSizeLimit, payload.limits?.fileSize].find(limit => Number.isFinite(limit)) as number | undefined;
-    const fallbackLimit = getUserMaxFileSize(UserStore.getCurrentUser());
-    const discordLimit = Math.max(0, directLimit ?? fallbackLimit);
+    return Math.max(0, directLimit ?? getUserMaxFileSize(UserStore.getCurrentUser()));
+}
 
-    return files.some(file => file.size > discordLimit);
+/** FakeNitro's option: a video or picture over the limit is shrunk on this PC and sent as a normal attachment */
+const shouldShrinkBigFiles = () => {
+    const fakeNitro = Settings.plugins.FakeNitro;
+    return Boolean(fakeNitro?.enabled) && fakeNitro.compressBigFiles !== false;
+};
+const canLinkFiles = () => Boolean(settings.store.bypassDiscordUpload) && isConfigured();
+
+/** The entries of an upload payload list, without the ones holding these files */
+function withoutFiles(value: unknown, drop: Set<File>): unknown {
+    if (!Array.isArray(value)) return value;
+    return value.filter(entry => !extractFilesFromValue([entry]).some(file => drop.has(file)));
 }
 function extractFilesFromValue(value: unknown): File[] {
     if (value instanceof File) return [value];
@@ -76,24 +87,60 @@ function interceptUploadAddFiles(event: unknown): void {
 
     if (payload.draftType !== DraftType.ChannelMessage) return;
 
-    if (!settings.store.bypassDiscordUpload || !isConfigured()) return;
+    const shrink = shouldShrinkBigFiles(), link = canLinkFiles();
+    if (!shrink && !link) return;
 
-    const files = [
+    const files = Array.from(new Set([
         ...extractFilesFromValue(payload.files),
         ...extractFilesFromValue(payload.uploads),
         ...extractFilesFromValue(payload.items)
-    ];
-    const uniqueFiles = Array.from(new Set(files)).filter(f => isFileTypeAllowed(f));
+    ]));
+    if (!files.length) return;
 
-    if (!uniqueFiles.length) return;
-    if (!shouldInterceptUploadFiles(uniqueFiles, payload)) return;
+    // Everything goes to the host, as the user chose in FileUpload
+    if (link && !settings.store.bypassDiscordUploadOnlyOverLimit) {
+        const allowed = files.filter(f => isFileTypeAllowed(f));
+        if (!allowed.length) return;
+        payload.files = [];
+        payload.uploads = [];
+        payload.items = [];
+        void uploadProvidedFiles(allowed);
+        return;
+    }
 
-    payload.files = [];
-    payload.uploads = [];
-    payload.items = [];
-    void uploadProvidedFiles(uniqueFiles);
+    const limit = discordLimitFor(payload);
+    const tooBig = files.filter(file => file.size > limit);
+    if (!tooBig.length) return;
+
+    // The files that fit stay in Discord's own upload
+    const drop = new Set(tooBig);
+    payload.files = withoutFiles(payload.files, drop);
+    payload.uploads = withoutFiles(payload.uploads, drop);
+    payload.items = withoutFiles(payload.items, drop);
+    void sendTooBigFiles(tooBig, limit, payload.channelId ?? SelectedChannelStore.getChannelId(), { shrink, link });
 }
 
+async function sendTooBigFiles(files: File[], limit: number, channelId: string, { shrink, link }: { shrink: boolean; link: boolean; }) {
+    const channel = ChannelStore.getChannel(channelId);
+    for (const file of files) {
+        if (shrink && canShrink(file)) {
+            try {
+                const small = await shrinkToFit(file, limit, (percent, status) => showPreparing(file.name, percent, status));
+                if (small && small.size <= limit && channel) {
+                    UploadHandler.promptToUpload([small], channel, DraftType.ChannelMessage);
+                    continue;
+                }
+            } catch (error) {
+                logger.error("Couldn't shrink", file.name, error);
+            } finally {
+                resetUploadState();
+            }
+        }
+
+        if (link && isFileTypeAllowed(file)) await uploadProvidedFiles([file]);
+        else showToast(t("{name} is too big for Discord and can't be made smaller", { name: file.name }), Toasts.Type.FAILURE);
+    }
+}
 function handlePaste(event: ClipboardEvent) {
     const files = Array.from(event.clipboardData?.files || []);
     if (files.length === 0) return;
@@ -364,7 +411,7 @@ export default definePlugin({
         }
     },
     shouldBypassDiscordUploadSizeCheck(): boolean {
-        return Boolean(settings.store.bypassDiscordUpload) && isConfigured();
+        return canLinkFiles() || shouldShrinkBigFiles();
     },
     renderUploadProgress() {
         return <ProgressBar />;

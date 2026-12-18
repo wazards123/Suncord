@@ -107,7 +107,12 @@ function setUploadState(patch: Partial<UploadProgressState>) {
     emitUploadState();
 }
 
-function resetUploadState() {
+/** Shows work that happens before an upload, like shrinking a file, in the same progress bar */
+export function showPreparing(fileName: string, percent: number, status: string) {
+    setUploadState({ phase: "preparing", fileName, percent, status, canCancel: false });
+}
+
+export function resetUploadState() {
     uploadState = { ...defaultUploadState };
     emitUploadState();
 }

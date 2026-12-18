@@ -27,6 +27,7 @@ await esbuild.build({
             export { addSuspects, beginBoot, confirmBoot, readBootRecord } from "./src/shared/bootGuard";
             export { findLocaleTable, stripLocales } from "./src/shared/externalLocales";
             export { ICON_BASE, parseSupporters } from "./src/plugins/_api/badges/supporterBadges";
+            export { canShrink, planVideo } from "./src/plugins/fileUpload/utils/shrink";
         `,
         resolveDir: ROOT,
         loader: "ts"
@@ -127,6 +128,14 @@ check("an old saved look still works", m.normalizeDesign({ accent: "#ff3d9a", ba
 const rolled = Array.from({ length: 50 }, () => m.randomDesign());
 check("random looks are always valid and dark", rolled.every(design => /^#[0-9a-f]{6}$/.test(design.accent) && parseInt(design.background.slice(1, 3), 16) < 90));
 
+// ---- Shrinking big uploads -------------------------------------------------------------------------------------
+const MB = 1024 * 1024;
+const short = m.planVideo(10 * MB, 30), long = m.planVideo(10 * MB, 600);
+check("a short clip keeps a good picture", short.height >= 720 && short.videoKbps > 1400);
+check("the plan always fits the limit", [5, 30, 120, 300].every(s => { const p = m.planVideo(10 * MB, s); return !p || (p.videoKbps + p.audioKbps) * 1000 / 8 * s <= 10 * MB; }));
+check("a long video gets smaller, not unwatchable", long.height <= 360 && long.videoKbps >= 90);
+check("a video too long to fit goes as a link instead", m.planVideo(10 * MB, 3 * 3600) === null);
+check("only videos and pictures are shrunk", m.canShrink({ name: "a.MKV" }) && m.canShrink({ name: "b.png" }) && !m.canShrink({ name: "c.zip" }) && !m.canShrink({ name: "d.gif" }));
 // ---- Hosts ---------------------------------------------------------------------------------------------------
 check("a domain matches itself and what's under it", m.isHostOf("tenor.com", "tenor.com") && m.isHostOf("media.tenor.com", "tenor.com"));
 check("a lookalike domain doesn't match", !m.isHostOf("eviltenor.com", "tenor.com") && !m.isHostOf("tenor.com.evil.net", "tenor.com"));

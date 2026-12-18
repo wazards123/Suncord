@@ -110,9 +110,14 @@ const settings = definePluginSettings({
         default: true,
         restartNeeded: true
     },
+    compressBigFiles: {
+        // Discord's servers refuse bigger files without Nitro, so the file itself has to get smaller
+        description: "Shrink videos and pictures over Discord's size limit on this PC so they go as a normal attachment that plays in the chat",
+        type: OptionType.BOOLEAN,
+        default: true
+    },
     enableUploadBypass: {
-        // Discord's servers refuse bigger files without Nitro, so no client change can send them as attachments
-        description: "Send files over Discord's size limit as a link: FileUpload puts them on your host, or on Catbox (public, anyone with the link can open it) if you haven't set one up",
+        description: "Send files that still don't fit (or aren't videos or pictures) as a link: FileUpload puts them on your host, or on Catbox (public, anyone with the link can open it) if you haven't set one up",
         type: OptionType.BOOLEAN,
         default: true
     },

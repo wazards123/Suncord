@@ -16,7 +16,7 @@ let ffmpegLoaded = false;
 let ffmpegLoading: Promise<FFmpeg> | null = null;
 let conversionCounter = 0;
 
-async function loadFFmpeg(): Promise<FFmpeg> {
+export async function loadFFmpeg(): Promise<FFmpeg> {
     if (ffmpegLoaded && ffmpeg) {
         return ffmpeg;
     }
