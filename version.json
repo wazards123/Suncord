@@ -1,32 +1,32 @@
 {
-  "version": "4.1.3",
-  "hash": "3a44fe1",
-  "updatedAt": 1795625865185,
-  "date": "2026-11-25T16:57:45.185Z",
+  "version": "1.0.1",
+  "hash": "9c5c34f",
+  "updatedAt": 1797607768911,
+  "date": "2026-12-18T15:29:28.911Z",
   "downloadUrl": "https://github.com/wazards123/Suncord/releases/latest",
   "bundle": "https://github.com/wazards123/Suncord/releases/latest/download/SuncordFiles.tar.gz",
-  "installerSha256": "0002ae6fa64d3881b0c68fd91185de2e2240f29210aa4195beab3d1a9576dd66",
-  "signature": "MEUCIQD8/529K6IZhD5W27eE+xWYsTL117mvWc1yiS4miJj9EAIgKEr91v2+libX80dVJIuD3prDX9mpo8WIa6NO6Vu/EoQ=",
+  "installerSha256": "9cd6cf9b29023a94c2477ce68255de1eff9a1ba3120f38232264022ca6eb696a",
+  "signature": "MEUCIA+ePYp/2/07i/QmbVosNiDjR9VtHJre6Z5SoaCD26aOAiEA/poKDtnIofh834Ur9gciGzJDpdW9Ti/W0ZxpzRvidY4=",
   "assets": [
     {
       "name": "patcher.js",
       "url": "https://raw.githubusercontent.com/wazards123/Suncord/main/dist/patcher.js",
-      "sha256": "eac0ae337cd81f4f68e3b7db5d502b8ec8a036e19ded6cce50cd5b1222159382"
+      "sha256": "a640bb00c74efe0eb11cdc1b599df6fa9ede8e31165b917b0985ac5d4c52e78b"
     },
     {
       "name": "preload.js",
       "url": "https://raw.githubusercontent.com/wazards123/Suncord/main/dist/preload.js",
-      "sha256": "96c0ab48000ae6c4690787af29242e5b8846a416948035ba2ef441b22f41b5cb"
+      "sha256": "cf51ef3c1bd0a0845fd7e52f9f2aee3b41f3d5f58a5356ccd21c1133caeb51d2"
     },
     {
       "name": "renderer.js",
       "url": "https://raw.githubusercontent.com/wazards123/Suncord/main/dist/renderer.js",
-      "sha256": "c3ab49d0b3856853fb093f736c1e4bd9d82bd4a828411c881a793c13cb082957"
+      "sha256": "c19f69997f6a654ad1ab1364dbf517f30b7625ae92386bf4f6c516b5d9fa8cc5"
     },
     {
       "name": "renderer.css",
       "url": "https://raw.githubusercontent.com/wazards123/Suncord/main/dist/renderer.css",
-      "sha256": "a1c1c9a1179eea0289d5faa1c2e97f40d4d8189766d37919b9e34fbd9f2a21d0"
+      "sha256": "f8c459f7b05d3c24e7fcee14b39505e7046619a00486988c1b1dc41a89318f78"
     }
   ]
 }
