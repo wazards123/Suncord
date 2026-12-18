@@ -1,0 +1,359 @@
+/*
+ * Suncord tab: a centered sunrise header, actions as a row of pills, and settings as separate rounded bubbles with
+ * a warm stripe on the left. Pixel corners come from suncordUi.css when pixel style is on
+ */
+
+/* ---- Header: centered sunrise ---- */
+
+.ec-home-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 34px 20px 26px;
+    overflow: hidden;
+    border-radius: var(--ec-radius-lg);
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 143 58 / 30%), transparent 70%),
+        linear-gradient(180deg, var(--ec-panel-hi), var(--ec-night));
+    clip-path: var(--ec-pc4);
+    text-align: center;
+}
+
+/* The horizon line under the sun */
+.ec-home-header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--ec-cobalt-hi), var(--ec-ice), var(--ec-cobalt-hi), transparent);
+}
+
+.ec-home-logo {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 210 122 / 35%) 0%, rgb(255 143 58 / 12%) 45%, transparent 70%);
+    color: inherit;
+    cursor: pointer;
+}
+
+.ec-home-logo > * {
+    transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-home-logo:hover > * {
+    transform: translateY(-6px) rotate(20deg);
+}
+
+.ec-home-logo:active > * {
+    transform: scale(0.88);
+    transition-duration: var(--ec-motion-fast);
+}
+
+/* First child is the sleeping sun, second the awake one */
+.ec-home-logo:not(:hover) > :last-child,
+.ec-home-logo:hover > :first-child {
+    display: none;
+}
+
+.ec-home-logo:focus-visible {
+    outline: 2px solid var(--ec-ice);
+    outline-offset: 2px;
+}
+
+.ec-home-wordmark.ec-icon-smooth {
+    color: var(--ec-ice);
+    font-family: var(--ec-font-display);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.ec-home-wordmark.ec-icon-pixel {
+    width: auto;
+    height: 28px;
+}
+
+.ec-home-tagline {
+    margin: 0;
+    color: var(--ec-mist);
+    font-size: 14px;
+}
+
+.ec-home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ec-home-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 96px;
+    padding: 10px 16px;
+    border: 1px solid var(--ec-line-strong);
+    border-radius: 999px;
+    background: rgb(26 17 11 / 55%);
+    color: inherit;
+    font-family: inherit;
+    cursor: default;
+}
+
+.ec-home-stat-value {
+    color: var(--ec-paper);
+    font-family: var(--ec-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.ec-home-stat-label {
+    color: var(--ec-mist);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ---- Quick actions: a row of pills ---- */
+
+.ec-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ec-home-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px 7px 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ec-panel-hi);
+    clip-path: var(--ec-pc);
+    color: var(--ec-paper);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--ec-motion-base) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-home-action:hover {
+    background: var(--ec-cobalt);
+    color: #fff;
+}
+
+.ec-home-action:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-home-action-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgb(255 210 122 / 14%);
+    color: var(--ec-ice);
+}
+
+.ec-home-action:hover .ec-home-action-tile {
+    background: rgb(255 255 255 / 20%);
+    color: #fff;
+}
+
+.ec-home-action-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.ec-home-action-text {
+    white-space: nowrap;
+}
+
+/* ---- Groups: a sun dot before each title ---- */
+
+.ec-home-group {
+    margin-top: 28px;
+}
+
+.ec-home-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px 2px;
+    color: var(--ec-ice);
+    font-family: var(--ec-font-display);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ec-home-group-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ec-cobalt-hi);
+    box-shadow: 0 0 10px var(--ec-cobalt-hi);
+}
+
+.ec-home-group:focus-within {
+    position: relative;
+    z-index: 2;
+}
+
+/* Rows are separate bubbles instead of one bordered card */
+.ec-home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ec-home-row,
+.ec-home-card > .vc-form-switch-wrapper,
+.ec-home-block {
+    box-sizing: border-box;
+    padding: 14px 18px;
+    border-left: 3px solid var(--ec-cobalt);
+    border-radius: var(--ec-radius);
+    background: var(--ec-panel);
+    clip-path: var(--ec-pc);
+}
+
+.ec-home-block:empty {
+    display: none;
+}
+
+.ec-home-card > .vc-form-switch-wrapper {
+    display: block;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color var(--ec-motion-base) ease, border-color var(--ec-motion-base) ease;
+}
+
+.ec-home-card > .vc-form-switch-wrapper:hover {
+    border-left-color: var(--ec-ice);
+    background: var(--ec-panel-hi);
+}
+
+.ec-home-card > .vc-form-switch-wrapper:active {
+    background: rgb(255 210 122 / 9%);
+}
+
+.ec-home-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ec-home-row-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ec-home-row-title,
+.ec-home-switch .vc-form-switch-text > :first-child,
+.ec-home-block h5 {
+    color: var(--ec-paper);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.ec-home-row-description,
+.ec-home-switch .vc-form-switch-text > :nth-child(2),
+.ec-home-block :is(p, [class*="paragraph"]) {
+    margin-top: 4px;
+    color: var(--ec-mist);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.ec-home-switch .vc-form-switch-text {
+    gap: 0;
+    padding-right: 24px;
+}
+
+.ec-home-row-control {
+    flex-shrink: 0;
+}
+
+.ec-home-wide {
+    width: min(300px, 46%);
+}
+
+.ec-home-block h5 {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.ec-home-block :is(p, [class*="paragraph"]) {
+    margin-bottom: 10px;
+}
+
+/* ---- Buttons: rounded, filled with the accent ---- */
+
+.ec-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ec-cobalt);
+    clip-path: var(--ec-pc);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-home-button:hover {
+    background: var(--ec-cobalt-hi);
+}
+
+.ec-home-button:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-home-button:focus-visible {
+    outline: 2px solid var(--ec-ice);
+    outline-offset: 2px;
+}
+
+.ec-home-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (width <= 1040px) {
+    .ec-home-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ec-home-wide {
+        width: 100%;
+    }
+}

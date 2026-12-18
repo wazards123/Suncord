@@ -1,0 +1,83 @@
+<div align="center">
+
+<img src="assets/suncord_logo.svg" width="140" alt="Suncord logo: a smiling pixel sun">
+
+# ☀️ Suncord
+
+**Your Discord, in the sun.**
+
+A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new settings panel, right inside the app you already use.
+
+[![Download](https://img.shields.io/badge/Download-Windows-ff8a1f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/wazards123/Suncord/releases/latest/download/SuncordInstaller.exe)
+[![Browser](https://img.shields.io/badge/Browser-Extension-ffc94a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/wazards123/Suncord/releases/latest/download/SuncordWeb.zip)
+[![Release](https://img.shields.io/github/v/release/wazards123/Suncord?style=for-the-badge&color=e8731c)](https://github.com/wazards123/Suncord/releases/latest)
+[![License](https://img.shields.io/badge/License-GPL--3.0-7a3410?style=for-the-badge)](LICENSE)
+
+</div>
+
+---
+
+## ✨ Why Suncord
+
+| | |
+|---|---|
+| 🔌 **480+ plugins** | Message logger, translations, custom statuses, Quick CSS and hundreds more. Turn on only what you want. |
+| 🎨 **Sunny themes** | Ten built-in presets (Suncord, Dawn, Golden Hour, Solar Flare, Desert, Eclipse, Dusk, Citrus, Ember) plus a Theme Studio to make your own. |
+| 🌅 **A new look** | A warm sunset settings panel with a sunrise header, pill actions and glowing cards. |
+| 🎚️ **Voice Leveler** | Evens out everyone's volume in voice chat, automatically. |
+| 📋 **Copy Mentions** | Copy user, channel, role and slash-command mentions from any context menu. |
+| 🔒 **Private** | No telemetry, no analytics, no account. Settings stay on your PC. |
+| ⚡ **Light** | Plugins load only when you turn them on. Discord keeps its own updates. |
+
+## 📥 Downloads
+
+| Platform | File | Notes |
+|---|---|---|
+| 🪟 **Windows 10 / 11** | [SuncordInstaller.exe](https://github.com/wazards123/Suncord/releases/latest/download/SuncordInstaller.exe) | Stable, PTB and Canary |
+| 🪟 Windows (zip) | [SuncordInstaller.zip](https://github.com/wazards123/Suncord/releases/latest/download/SuncordInstaller.zip) | Same installer, if your browser blocks the .exe |
+| 🍎 **macOS** | [install.sh](install.sh) | Discord, PTB or Canary in Applications |
+| 🐧 **Linux** | [install.sh](install.sh) | Official `.deb`, `.tar.gz` and Flatpak; not Snap |
+| 🌐 **Browser** | [SuncordWeb.zip](https://github.com/wazards123/Suncord/releases/latest/download/SuncordWeb.zip) | Chrome, Edge, Brave, Opera |
+
+All files are on the [latest release](https://github.com/wazards123/Suncord/releases/latest).
+
+## 🚀 Install
+
+> Close Discord completely first, then open it again when the installer finishes.
+> Remove any other client mod (Vencord, Equicord, BetterDiscord…) before installing.
+
+**Windows** — run `SuncordInstaller.exe`, click **Install**, start Discord.
+
+**macOS / Linux** — run in Terminal from this folder:
+
+```sh
+sh install.sh --install
+```
+
+**Browser** — unzip `SuncordWeb.zip`, open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, pick the folder and reload discord.com.
+
+**Uninstall** — open the installer again and choose **Uninstall**. Your settings stay on disk in case you come back.
+
+## 🛠️ Build it yourself
+
+Node.js 22+ and [pnpm](https://pnpm.io).
+
+```sh
+git clone https://github.com/wazards123/Suncord.git
+cd Suncord
+pnpm install
+pnpm build
+pnpm inject
+```
+
+`pnpm watch` rebuilds while you edit, `pnpm uninject` removes the local install.
+
+## ❤️ Credits
+
+Suncord is a fork of [Endcord](https://github.com/Endcord/Endcord), itself built on [Vencord](https://github.com/Vendicated/Vencord) by Vendicated and contributors, with many plugins from [Equicord](https://github.com/Equicord/Equicord). The extra plugins [CopyMentions](https://github.com/naystie/vc-copyMentions) and [VoiceLeveler](https://github.com/naystie/vc-voiceLeveler) are by Naystie. Every file keeps its authors and copyright notice. Thank you all.
+
+## 📜 License
+
+[GPL-3.0-or-later](LICENSE), as the code Suncord is built on requires.
+
+<div align="center"><sub>Suncord is not affiliated with Discord Inc. Client mods are against Discord's Terms of Service; use at your own risk.</sub></div>

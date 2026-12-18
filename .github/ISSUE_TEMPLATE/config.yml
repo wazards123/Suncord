@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Suncord Discord server
+    url: https://discord.gg/suncord
+    about: For plugin requests, support questions, and general help - join the Suncord server
+  - name: 🔌 Plugin Requests
+    url: https://discord.gg/suncord
+    about: Want a new plugin? Request it on the Suncord server, not here
+  - name: ⬇️ Download the latest Suncord
+    url: https://suncord.com/download
+    about: Discord grey or not starting? Get the newest installer first and click Update
+  - name: 🖥️ Suncord Desktop app problems
+    url: https://github.com/Suncord/SuncordDesktop/issues
+    about: The window, tray, taskbar, screen sharing, setup or updates of Suncord Desktop. Plugin bugs stay here

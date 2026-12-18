@@ -1,0 +1,120 @@
+/*
+ * Suncord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import type { Pet } from "./pet";
+
+// The panda from the Suncord logo. Follows the puppy, and falls asleep first
+
+const PALETTE: Record<string, string> = {
+    o: "#0e1220", // outline
+    w: "#fdf6ec", // white fur
+    s: "#c3ccdb", // white fur in shade
+    k: "#262b38", // black fur
+    e: "#fdf6ec", // shine in the eyes
+    z: "#ffd27a" // the logo's ice-blue z
+};
+
+const FRAMES: Pet["frames"] = {
+    run1: [
+        "................",
+        "........kk...kk.",
+        "........kooooko.",
+        ".......owwwwwwwo",
+        ".......owkkwkkwo",
+        ".......okekwkeko",
+        "..oooooowwwowwwo",
+        ".owwwwwkowwwwwo.",
+        ".owwwwwkkooooo..",
+        ".osswwwwkkkko...",
+        ".okkswwwwkkko...",
+        "okkkooooooookkko",
+        "okko........okko",
+        "ooo..........ooo",
+        "................",
+        "................",
+    ],
+    run2: [
+        "................",
+        "................",
+        "........kk...kk.",
+        "........kooooko.",
+        ".......owwwwwwwo",
+        ".......owkkwkkwo",
+        ".......okekwkeko",
+        "..oooooowwwowwwo",
+        ".owwwwwkowwwwwo.",
+        ".owwwwwkkooooo..",
+        ".osswwwwkkkko...",
+        ".okkswwwwkkko...",
+        "..okkooooookko..",
+        "...okko..okko...",
+        "...ooo...ooo....",
+        "................",
+    ],
+    sit: [
+        "................",
+        "...kkk....kkk...",
+        "...kooooooook...",
+        "...owwwwwwwwo...",
+        "..owwkkwwkkwwo..",
+        "..owkekwwkekwo..",
+        "..owkkwoowkkwo..",
+        "...owwwwwwwwo...",
+        "...okkwwwwkko...",
+        "..okkkwwwwkkko..",
+        "..okkwwwwwwkko..",
+        "..owswwwwwwswo..",
+        "..okkkwwwwkkko..",
+        "..okkkooookkko..",
+        "...ooo....ooo...",
+        "................",
+    ],
+    sleep1: [
+        "...........zzzz.",
+        "..............z.",
+        ".............z..",
+        "............z...",
+        "...........zzzz.",
+        "................",
+        "........kk...kk.",
+        "........kooooko.",
+        ".......owwwwwwwo",
+        ".......owkkwkkwo",
+        "...oooooswwowwwo",
+        "..owwwwkkowwwwo.",
+        ".oswwwwkkkkoooo.",
+        ".okkswwwkkkkkkko",
+        "..oooooooooooooo",
+        "................",
+    ],
+    sleep2: [
+        "............zzzz",
+        "...............z",
+        "..............z.",
+        ".............z..",
+        "............zzzz",
+        "................",
+        "........kk...kk.",
+        "........kooooko.",
+        ".......owwwwwwwo",
+        ".......owkkwkkwo",
+        "...oooooswwowwwo",
+        "..owwwwkkowwwwo.",
+        ".oswwwwkkkkoooo.",
+        ".okkswwwkkkkkkko",
+        "..oooooooooooooo",
+        "................",
+    ]
+};
+
+export const panda: Pet = {
+    id: "ec-oneko-panda",
+    palette: PALETTE,
+    frames: FRAMES,
+    follows: ["ec-oneko-puppy", "oneko"],
+    speed: 9,
+    sleepAfter: 50
+};

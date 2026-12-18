@@ -1,0 +1,51 @@
+{
+    "manifest_version": 2,
+    "minimum_chrome_version": "91",
+
+    "name": "Suncord Web",
+    "description": "Suncord for Discord in your browser: plugins, themes and a settings panel right inside Discord.",
+    "author": "rootpoi",
+    "homepage_url": "https://suncord.com",
+    "icons": {
+        "128": "icon.png"
+    },
+
+    "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "https://discord.com/*",
+        "https://ptb.discord.com/*",
+        "https://canary.discord.com/*",
+        "https://raw.githubusercontent.com/*"
+    ],
+
+    "content_scripts": [
+        {
+            "run_at": "document_start",
+            "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
+            "js": ["content.js"],
+            "all_frames": true,
+            "world": "ISOLATED"
+        },
+        {
+            "run_at": "document_start",
+            "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
+            "js": ["dist/Suncord.js"],
+            "all_frames": true,
+            "world": "MAIN"
+        }
+    ],
+
+    "background": {
+        "scripts": ["background.js"]
+    },
+
+    "web_accessible_resources": ["dist/Suncord.js", "dist/Suncord.css"],
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "suncord-web@suncord.com",
+            "strict_min_version": "128.0"
+        }
+    }
+}
