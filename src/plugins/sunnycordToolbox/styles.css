@@ -21,7 +21,7 @@
  * corners. The shadow is on the root because the pixel corner clip-path would cut it off
  */
 .ec-control-root {
-    width: 320px;
+    width: 340px;
     filter: drop-shadow(0 12px 24px rgb(2 6 16 / 55%));
     font-size: 14px;
     animation: ec-control-open var(--ec-motion-slow) var(--ec-ease-out);
@@ -133,7 +133,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 2px;
+    margin: -14px -12px 0;
+    padding: 18px 14px 16px;
+    background:
+        radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--ec-ice) 32%, transparent), transparent 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--ec-cobalt) 18%, transparent), transparent);
+    border-bottom: 1px solid var(--ec-line);
 }
 
 .ec-control-sparks {
@@ -274,87 +279,56 @@
     transition-duration: var(--ec-motion-fast);
 }
 
-/* ---- Lists ---- */
+/* ---- Quick tiles: three square toggles side by side ---- */
 
-.ec-control-group {
+.ec-control-quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ec-control-root .ec-control-tile {
     position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 4px;
-    border-radius: var(--ec-radius);
-    background: var(--ec-panel);
-    clip-path: var(--ec-pc);
-}
-
-/* Shared hover highlight, moved between rows by ControlCenter.tsx */
-.ec-control-glide {
-    position: absolute;
-    top: 0;
-    right: 4px;
-    left: 4px;
-    z-index: -1;
-    border-radius: max(0px, var(--ec-radius) - 3px);
-    background: rgb(255 210 122 / 7%);
-    opacity: 0;
-    pointer-events: none;
-    clip-path: var(--ec-pc);
-    transition:
-        transform var(--ec-motion-base) var(--ec-ease-out),
-        height var(--ec-motion-base) var(--ec-ease-out),
-        opacity var(--ec-motion-base) ease,
-        background-color var(--ec-motion-fast) ease;
-}
-
-.ec-control-glide-shown {
-    opacity: 1;
-}
-
-.ec-control-group:active .ec-control-glide {
-    background: rgb(255 210 122 / 12%);
-}
-
-.ec-control-switch-row,
-.ec-control-root .ec-control-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 92px;
     box-sizing: border-box;
-    padding: 4px 8px 4px 6px;
-    border-radius: max(0px, var(--ec-radius) - 3px);
-    clip-path: var(--ec-pc);
-    cursor: pointer;
-}
-
-.ec-control-row-tile {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: max(0px, var(--ec-radius) - 2px);
-    background: var(--ec-panel-hi);
+    padding: 10px;
+    border-radius: var(--ec-radius-lg);
+    background: var(--ec-panel);
+    box-shadow: inset 0 0 0 1px var(--ec-line);
     color: var(--ec-mist);
     clip-path: var(--ec-pc);
     transition:
-        background-color var(--ec-motion-base) var(--ec-ease-out),
+        background var(--ec-motion-base) var(--ec-ease-out),
         color var(--ec-motion-base) var(--ec-ease-out),
         transform var(--ec-motion-slow) var(--ec-ease-spring);
 }
 
-.ec-control-on .ec-control-row-tile {
-    background: var(--ec-cobalt);
-    color: #fff;
+.ec-control-root .ec-control-tile:hover {
+    box-shadow: inset 0 0 0 1px var(--ec-line-strong);
+    transform: translateY(-2px);
+}
+
+.ec-control-root .ec-control-tile:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-root .ec-control-tile.ec-control-on {
+    background: linear-gradient(150deg, var(--ec-ice), var(--ec-cobalt));
+    box-shadow: 0 6px 16px -8px var(--ec-cobalt);
+    color: var(--ec-night);
 }
 
 .ec-control-tile-icon {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
 }
 
-/* Icon hops and spins once when the row is switched on */
+/* Icon hops and spins once when the tile is switched on */
 .ec-control-touched.ec-control-on .ec-control-tile-icon {
     animation: ec-control-hop var(--ec-motion-slow) var(--ec-ease-out);
 }
@@ -363,6 +337,84 @@
     35% {
         transform: translateY(-3px) scale(1.18) rotate(-10deg);
     }
+}
+
+.ec-control-tile-label {
+    margin-top: auto;
+    color: var(--ec-paper);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ec-control-on .ec-control-tile-label {
+    color: var(--ec-night);
+}
+
+.ec-control-tile-state {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+}
+
+/* ---- Shortcuts: a 2x2 grid instead of a list ---- */
+
+.ec-control-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ec-control-root .ec-control-shortcut {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: var(--ec-radius);
+    background: var(--ec-panel);
+    clip-path: var(--ec-pc);
+    transition: background-color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+}
+
+.ec-control-root .ec-control-shortcut:hover {
+    background: var(--ec-panel-hi);
+}
+
+.ec-control-root .ec-control-shortcut:active {
+    transform: scale(0.95);
+    transition-duration: var(--ec-motion-fast);
+}
+
+.ec-control-shortcut-icon {
+    grid-row: span 2;
+    width: 20px;
+    height: 20px;
+    color: var(--ec-ice);
+}
+
+.ec-control-shortcut-label {
+    overflow: hidden;
+    color: var(--ec-paper);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ec-control-shortcut-detail {
+    color: var(--ec-mist);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ec-control-row-warning {
+    color: var(--ec-honey);
 }
 
 /* Discord's chevron points down; rotate it to point right */
@@ -378,26 +430,6 @@
     transform: translateX(3px) rotate(-90deg);
 }
 
-.ec-control-row-icon {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    padding: 0 4px;
-    color: var(--ec-mist);
-    transition: color var(--ec-motion-fast) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
-}
-
-.ec-control-root .ec-control-row:hover .ec-control-row-icon {
-    color: var(--ec-ice);
-}
-
-/* Press effect on the row's icon */
-.ec-control-switch-row:active .ec-control-row-tile,
-.ec-control-root .ec-control-row:active .ec-control-row-icon {
-    transform: scale(0.86);
-    transition-duration: var(--ec-motion-fast);
-}
-
 .ec-control-row-label {
     flex: 1;
     min-width: 0;
@@ -407,34 +439,6 @@
     font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.ec-control-switch-row .vc-switch-container {
-    flex-shrink: 0;
-}
-
-.ec-control-row-detail {
-    flex-shrink: 0;
-    color: var(--ec-mist);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-}
-
-.ec-control-row-warning {
-    color: var(--ec-honey);
-}
-
-.ec-control-row-chevron {
-    flex-shrink: 0;
-    color: var(--ec-mist);
-    opacity: 0.7;
-    transition: var(--ec-motion-fast) var(--ec-ease-out);
-    transition-property: opacity, transform;
-}
-
-.ec-control-root .ec-control-row:hover .ec-control-row-chevron {
-    opacity: 1;
-    transform: translateX(2px) rotate(-90deg);
 }
 
 /* ---- Look ---- */
@@ -459,24 +463,31 @@
 }
 
 .ec-control-looks {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
 }
 
 .ec-control-root .ec-control-look {
     display: block;
-    min-width: 0;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
     padding: 2px;
-    border-radius: var(--ec-radius);
+    overflow: hidden;
+    border-radius: 50%;
     background: var(--ec-line);
     clip-path: var(--ec-pc);
     transition: background-color var(--ec-motion-base) var(--ec-ease-out), transform var(--ec-motion-slow) var(--ec-ease-spring);
 }
 
-.ec-control-look .ec-look-window {
-    border-radius: max(0px, var(--ec-radius) - 2px);
-    clip-path: var(--ec-pc);
+/* Each theme as a circle: background on one half, accent on the other */
+.ec-control-swatch {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
 }
 
 .ec-control-root .ec-control-look:hover {

@@ -1,7 +1,7 @@
 {
     "name": "sunnycord",
     "private": "true",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "A Discord client mod with plugins, themes and a settings panel",
     "homepage": "https://github.com/wazards123/Sunnycord#readme",
     "bugs": {

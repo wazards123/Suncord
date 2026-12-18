@@ -124,9 +124,8 @@ function PluginStats({ enabled, total, fresh, status, onSelect }: PluginStatsPro
 
     return (
         <div className={cl("stats")}>
-            <StatTile Icon={PowerIcon} label={t("Enabled")} value={enabled} tone="on" wide selected={status === SearchStatus.ENABLED} onClick={() => onSelect(SearchStatus.ENABLED)}>
-                <span className="ec-pixel-meter"><span style={{ width: `${enabled / total * 100}%` }} /></span>
-            </StatTile>
+            <StatTile Icon={PowerIcon} label={t("Enabled")} value={enabled} tone="on" wide selected={status === SearchStatus.ENABLED} onClick={() => onSelect(SearchStatus.ENABLED)} />
+
             <StatTile Icon={SleepIcon} label={t("Disabled")} value={total - enabled} selected={status === SearchStatus.DISABLED} onClick={() => onSelect(SearchStatus.DISABLED)} />
             {fresh > 0 && <StatTile Icon={SparkleIcon} label={t("New")} value={fresh} selected={status === SearchStatus.NEW} onClick={() => onSelect(SearchStatus.NEW)} />}
             <StatTile Icon={AppsIcon} label={t("Total")} value={total} selected={false} onClick={() => onSelect(SearchStatus.ALL)} />
@@ -396,6 +395,17 @@ function PluginSettings() {
             {IS_SAFE_MODE && <SafeModeCard />}
             {changes.hasChanges && <ReloadRequiredCard />}
 
+            {/* Search first, the counts under it as filter chips */}
+            <ErrorBoundary noop>
+                <TextInput
+                    inputClassName={cl("filter-control")}
+                    placeholder={t("Search plugins and their settings...")}
+                    value={searchValue.value}
+                    onChange={onSearch}
+                    autoFocus
+                />
+            </ErrorBoundary>
+
             <PluginStats
                 enabled={enabledCount}
                 total={sortedPlugins.length}
@@ -403,22 +413,6 @@ function PluginSettings() {
                 status={searchValue.status}
                 onSelect={onStatSelect}
             />
-
-            <ProfilesBar onRestartNeeded={() => changes.handleChange(`${t("Profile")}.plugins`)} />
-
-            <UIElementsButton />
-
-            <ErrorBoundary noop>
-                <div className={Margins.top16}>
-                    <TextInput
-                        inputClassName={cl("filter-control")}
-                        placeholder={t("Search plugins and their settings...")}
-                        value={searchValue.value}
-                        onChange={onSearch}
-                        autoFocus
-                    />
-                </div>
-            </ErrorBoundary>
 
             <ErrorBoundary noop>
                 <div className={classes(Margins.bottom20, Margins.top8, cl("filter-controls"))}>
@@ -447,6 +441,10 @@ function PluginSettings() {
                     />
                 </div>
             </ErrorBoundary>
+
+            <ProfilesBar onRestartNeeded={() => changes.handleChange(`${t("Profile")}.plugins`)} />
+
+            <UIElementsButton />
 
             <div className={classes(Margins.top20, cl("list-heading"))}>
                 <HeadingTertiary>{t("Plugins")}</HeadingTertiary>

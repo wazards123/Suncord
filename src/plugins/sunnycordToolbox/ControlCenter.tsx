@@ -12,17 +12,15 @@ import { boop, peek, tapVersion } from "@components/delight";
 import { ChevronSmallDownIcon, CogWheel, ColorPaletteIcon, GameControllerIcon, LogsIcon, PluginsIcon, ScreenshareIcon, StarOutlined } from "@components/Icons";
 import { openSwitchProfileModal, promptRestart } from "@components/settings/tabs/plugins/Profiles";
 import { LogoSparks,SunnycordMark, SunnycordWordmark } from "@components/SunnycordIcons";
-import { Switch } from "@components/Switch";
 import { openWhatsNewModal } from "@components/whatsNew";
 import { saveDesign, settings as studioSettings } from "@plugins/themeStudio";
-import { isSameDesign, PRESETS } from "@plugins/themeStudio/design";
-import { LookPreview } from "@plugins/themeStudio/LookPreview";
+import { DISCORD_ACCENT, DISCORD_BACKGROUND, isSameDesign, PRESETS } from "@plugins/themeStudio/design";
 import { classNameFactory, SUNNYCORD_THEME } from "@utils/css";
 import { useI18n } from "@utils/i18n";
 import { classes } from "@utils/misc";
 import type { IconProps } from "@utils/types";
 import { SettingsRouter, useEffect, useMemo, useRef, useState } from "@webpack/common";
-import type { ComponentType, MouseEvent, PointerEvent, ReactNode } from "react";
+import type { ComponentType, MouseEvent, ReactNode } from "react";
 
 const cl = classNameFactory("ec-control-");
 
@@ -65,41 +63,6 @@ function useCountTo(target: number | undefined) {
     return target === undefined ? undefined : shown;
 }
 
-/**
- * List with a single hover highlight that slides to the row under the pointer. Coming in from outside it appears
- * at the pointer; leaving, it fades out in place
- */
-function GlideGroup({ nav, children }: { nav?: boolean; children: ReactNode; }) {
-    const glide = useRef<HTMLSpanElement>(null);
-    const Tag = nav ? "nav" : "div";
-
-    function follow(event: PointerEvent<HTMLElement>) {
-        const row = (event.target as Element).closest<HTMLElement>(`.${cl("row")}, .${cl("switch-row")}`);
-        const light = glide.current;
-        if (!row || !light) return;
-
-        const shown = light.classList.contains(cl("glide-shown"));
-        if (!shown) light.style.transition = "none";
-        light.style.transform = `translateY(${row.offsetTop}px)`;
-        light.style.height = `${row.offsetHeight}px`;
-
-        if (!shown) {
-            // Jump there without sliding, then fade in
-            void light.offsetHeight;
-            light.style.transition = "";
-            light.classList.add(cl("glide-shown"));
-        }
-    }
-
-    return (
-        <Tag className={cl("group")} onPointerOver={follow} onPointerLeave={() => glide.current?.classList.remove(cl("glide-shown"))}>
-            <span ref={glide} className={cl("glide")} aria-hidden="true" />
-            {children}
-        </Tag>
-    );
-}
-
-/** Row with a switch. The whole row is the label, so clicking anywhere toggles it */
 // Discord's own icons, so the panel fits in. Discord has no pixel icon, so that one is drawn in the same style
 function PixelGridIcon({ className }: IconProps) {
     return (
@@ -111,36 +74,37 @@ function PixelGridIcon({ className }: IconProps) {
 
 const ChevronRight = ({ className }: IconProps) => <ChevronSmallDownIcon className={classes(className, "ec-control-chevron")} width={16} height={16} />;
 
-function SwitchRow({ Icon, label, on, onChange }: { Icon: ComponentType<IconProps>; label: string; on: boolean; onChange(on: boolean): void; }) {
-    // Hop animation when switched on, but not for rows that were already on when the panel opened
+/** Big square toggle; the whole tile lights up when it's on */
+function QuickTile({ Icon, label, on, onChange }: { Icon: ComponentType<IconProps>; label: string; on: boolean; onChange(on: boolean): void; }) {
+    const { t } = useI18n();
+    // Hop animation when switched on, but not for tiles that were already on when the panel opened
     const [touched, setTouched] = useState(false);
 
     return (
-        <label className={cl("switch-row", { on, touched })}>
-            <span className={cl("row-tile")}><Icon className={cl("tile-icon")} /></span>
-            <span className={cl("row-label")}>{label}</span>
-            <Switch
-                checked={on}
-                onChange={value => {
-                    setTouched(true);
-                    onChange(value);
-                }}
-            />
-        </label>
-    );
-}
-
-function NavRow({ Icon, label, detail, onClick }: { Icon: ComponentType<IconProps>; label: string; detail?: ReactNode; onClick(): void; }) {
-    return (
-        <button className={cl("row")} onClick={onClick}>
-            <Icon className={cl("row-icon")} />
-            <span className={cl("row-label")}>{label}</span>
-            {detail && <span className={cl("row-detail")}>{detail}</span>}
-            <ChevronRight className={cl("row-chevron")} />
+        <button
+            className={cl("tile", { on, touched })}
+            aria-pressed={on}
+            onClick={() => {
+                setTouched(true);
+                onChange(!on);
+            }}
+        >
+            <Icon className={cl("tile-icon")} />
+            <span className={cl("tile-label")}>{label}</span>
+            <span className={cl("tile-state")}>{on ? t("On") : t("Off")}</span>
         </button>
     );
 }
 
+function Shortcut({ Icon, label, detail, onClick }: { Icon: ComponentType<IconProps>; label: string; detail?: ReactNode; onClick(): void; }) {
+    return (
+        <button className={cl("shortcut")} onClick={onClick}>
+            <Icon className={cl("shortcut-icon")} />
+            <span className={cl("shortcut-label")}>{label}</span>
+            {detail && <span className={cl("shortcut-detail")}>{detail}</span>}
+        </button>
+    );
+}
 function Brand({ onSettings }: { onSettings(): void; }) {
     const { t } = useI18n();
     const [awake, setAwake] = useState(false);
@@ -241,7 +205,7 @@ function Looks({ onCustomize }: { onCustomize(): void; }) {
                             saveDesign(preset);
                         }}
                     >
-                        <LookPreview design={preset} />
+                        <span className={cl("swatch")} style={{ background: `linear-gradient(135deg, ${preset.background || DISCORD_BACKGROUND} 50%, ${preset.accent || DISCORD_ACCENT} 50%)` }} />
                     </button>
                 ))}
             </div>
@@ -323,9 +287,9 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
                         </button>
                     )}
 
-                    <GlideGroup>
+                    <div className={cl("quick")}>
                         {(IS_DISCORD_DESKTOP || IS_SUNNYCORD_DESKTOP) && (
-                            <SwitchRow
+                            <QuickTile
                                 Icon={GameControllerIcon}
                                 label={t("Game Mode")}
                                 on={gameMode}
@@ -335,7 +299,7 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
                                 }}
                             />
                         )}
-                        <SwitchRow
+                        <QuickTile
                             Icon={ScreenshareIcon}
                             label={t("Streamer Shield")}
                             on={shield}
@@ -344,7 +308,7 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
                                 setShield(on);
                             }}
                         />
-                        <SwitchRow
+                        <QuickTile
                             Icon={PixelGridIcon}
                             label={t("Pixel style")}
                             on={settings.pixelStyle}
@@ -352,24 +316,18 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
                                 settings.pixelStyle = on;
                             }}
                         />
-                    </GlideGroup>
+                    </div>
 
-                    <Profiles onClose={onClose} />
-
-                    <Looks onCustomize={() => openSettings("sunnycord_theme_studio_panel")} />
-
-                    {IS_DISCORD_DESKTOP && <Memory />}
-
-                    <GlideGroup nav>
-                        <NavRow Icon={PluginsIcon} label={t("Plugins")} detail={t("{count} on", { count: shownPlugins })} onClick={() => openSettings("sunnycord_plugins_panel")} />
-                        <NavRow Icon={ColorPaletteIcon} label={t("Themes")} detail={activeThemes > 0 ? t("{count} on", { count: shownThemes }) : undefined} onClick={() => openSettings("sunnycord_themes_panel")} />
-                        <NavRow
+                    <nav className={cl("shortcuts")}>
+                        <Shortcut Icon={PluginsIcon} label={t("Plugins")} detail={t("{count} on", { count: shownPlugins })} onClick={() => openSettings("sunnycord_plugins_panel")} />
+                        <Shortcut Icon={ColorPaletteIcon} label={t("Themes")} detail={activeThemes > 0 ? t("{count} on", { count: shownThemes }) : undefined} onClick={() => openSettings("sunnycord_themes_panel")} />
+                        <Shortcut
                             Icon={LogsIcon}
                             label={t("Diagnostics")}
                             detail={brokenPlugins > 0 && <span className={cl("row-warning")}>{t("{count} need a fix", { count: brokenPlugins })}</span>}
                             onClick={() => openSettings("sunnycord_diagnostics_panel")}
                         />
-                        <NavRow
+                        <Shortcut
                             Icon={StarOutlined}
                             label={t("What's New")}
                             onClick={() => {
@@ -377,7 +335,13 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
                                 openWhatsNewModal();
                             }}
                         />
-                    </GlideGroup>
+                    </nav>
+
+                    <Looks onCustomize={() => openSettings("sunnycord_theme_studio_panel")} />
+
+                    <Profiles onClose={onClose} />
+
+                    {IS_DISCORD_DESKTOP && <Memory />}
                 </div>
 
                 <footer className={cl("footer")}>

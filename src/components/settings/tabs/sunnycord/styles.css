@@ -1,44 +1,35 @@
 /*
- * Sunnycord tab: a centered sunrise header, actions as a row of pills, and settings as separate rounded bubbles with
- * a warm stripe on the left. Pixel corners come from sunnycordUi.css when pixel style is on
+ * Sunnycord tab: a side-by-side header with the sun on the left and the numbers on the right, actions as a grid of
+ * tiles, and settings as separate rounded bubbles with a warm stripe on the left. Pixel corners come from
+ * sunnycordUi.css when pixel style is on
  */
 
-/* ---- Header: centered sunrise ---- */
+/* ---- Header: sun | name | numbers ---- */
 
 .ec-home-header {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 24px;
-    padding: 34px 20px 26px;
+    gap: 18px;
+    margin-bottom: 16px;
+    padding: 20px 22px;
     overflow: hidden;
     border-radius: var(--ec-radius-lg);
     background:
-        radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 143 58 / 30%), transparent 70%),
-        linear-gradient(180deg, var(--ec-panel-hi), var(--ec-night));
+        radial-gradient(circle at 70px 50%, rgb(255 143 58 / 28%), transparent 170px),
+        linear-gradient(110deg, var(--ec-panel-hi), var(--ec-night) 75%);
+    border-left: 4px solid var(--ec-ice);
     clip-path: var(--ec-pc4);
-    text-align: center;
-}
-
-/* The horizon line under the sun */
-.ec-home-header::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--ec-cobalt-hi), var(--ec-ice), var(--ec-cobalt-hi), transparent);
 }
 
 .ec-home-logo {
     display: grid;
     place-items: center;
-    width: 112px;
-    height: 112px;
+    width: 96px;
+    height: 96px;
     padding: 0;
+    border: 0;
     border-radius: 50%;
     background: radial-gradient(circle, rgb(255 210 122 / 35%) 0%, rgb(255 143 58 / 12%) 45%, transparent 70%);
     color: inherit;
@@ -69,17 +60,25 @@
     outline-offset: 2px;
 }
 
+.ec-home-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
 .ec-home-wordmark.ec-icon-smooth {
     color: var(--ec-ice);
     font-family: var(--ec-font-display);
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 .ec-home-wordmark.ec-icon-pixel {
     width: auto;
-    height: 28px;
+    height: 24px;
 }
 
 .ec-home-tagline {
@@ -88,34 +87,48 @@
     font-size: 14px;
 }
 
+/* Numbers stacked as a small table on the right */
 .ec-home-stats {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 10px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 150px;
+    padding: 6px;
+    border-radius: var(--ec-radius);
+    background: rgb(26 17 11 / 55%);
+    clip-path: var(--ec-pc);
 }
 
 .ec-home-stat {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 96px;
-    padding: 10px 16px;
-    border: 1px solid var(--ec-line-strong);
-    border-radius: 999px;
-    background: rgb(26 17 11 / 55%);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: max(0px, var(--ec-radius) - 3px);
+    background: none;
     color: inherit;
     font-family: inherit;
+    text-align: left;
     cursor: default;
 }
 
+button.ec-home-stat {
+    cursor: pointer;
+}
+
+button.ec-home-stat:hover {
+    background: rgb(255 210 122 / 8%);
+}
+
 .ec-home-stat-value {
+    order: 2;
     color: var(--ec-paper);
     font-family: var(--ec-font-display);
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
 }
 
 .ec-home-stat-label {
@@ -125,35 +138,54 @@
     text-transform: uppercase;
 }
 
-/* ---- Quick actions: a row of pills ---- */
+@media (width <= 900px) {
+    .ec-home-header {
+        grid-template-columns: auto 1fr;
+    }
+
+    .ec-home-stats {
+        grid-column: 1 / -1;
+        flex-flow: row wrap;
+    }
+}
+
+/* ---- Quick actions: a grid of tiles, icon over text ---- */
 
 .ec-home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
     gap: 8px;
+    margin-bottom: 4px;
 }
 
 .ec-home-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 16px 7px 8px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--ec-panel-hi);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 84px;
+    padding: 12px;
+    border: 1px solid var(--ec-line);
+    border-radius: var(--ec-radius-lg);
+    background: var(--ec-panel);
     clip-path: var(--ec-pc);
     color: var(--ec-paper);
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
+    text-align: left;
     cursor: pointer;
-    transition: background-color var(--ec-motion-base) ease, transform var(--ec-motion-slow) var(--ec-ease-spring);
+    transition:
+        background-color var(--ec-motion-base) ease,
+        border-color var(--ec-motion-base) ease,
+        transform var(--ec-motion-slow) var(--ec-ease-spring);
 }
 
 .ec-home-action:hover {
-    background: var(--ec-cobalt);
-    color: #fff;
+    border-color: var(--ec-ice);
+    background: var(--ec-panel-hi);
+    transform: translateY(-2px);
 }
 
 .ec-home-action:active {
@@ -165,25 +197,32 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--ec-radius);
     background: rgb(255 210 122 / 14%);
+    clip-path: var(--ec-pc);
     color: var(--ec-ice);
+    transition: background-color var(--ec-motion-base) ease, color var(--ec-motion-base) ease;
 }
 
 .ec-home-action:hover .ec-home-action-tile {
-    background: rgb(255 255 255 / 20%);
-    color: #fff;
+    background: var(--ec-ice);
+    color: var(--ec-night);
 }
 
 .ec-home-action-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
 }
 
 .ec-home-action-text {
-    white-space: nowrap;
+    line-height: 1.25;
+}
+
+/* The support cards close the page instead of opening it */
+.ec-home-closing {
+    margin-top: 28px;
 }
 
 /* ---- Groups: a sun dot before each title ---- */

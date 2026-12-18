@@ -135,39 +135,36 @@
     text-align: center;
 }
 
+/* Counts as a row of chips under the search bar: icon, label, number on one line */
 .vc-plugins-stats {
     display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 4px;
 }
 
 .vc-plugins-stat {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
+    display: inline-flex;
     align-items: center;
-    gap: 2px;
-    min-width: 0;
-    padding: 14px 14px 12px;
+    gap: 8px;
+    padding: 6px 12px 6px 10px;
+    border-radius: 999px;
     color: var(--ec-paper);
-    text-align: center;
     cursor: pointer;
     transition: transform var(--ec-motion-slow) var(--ec-ease-spring);
 }
 
 .vc-plugins-stat:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .vc-plugins-stat:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
     transition-duration: var(--ec-motion-fast);
 }
 
 .vc-plugins-stat-wide {
     --ec-meter: var(--ec-bamboo);
-
-    flex-grow: 2;
 }
 
 .ec-theme .vc-plugins-stat-selected,
@@ -179,10 +176,9 @@
 .vc-plugins-stat-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     overflow: hidden;
     color: var(--ec-mist);
-    font-family: var(--ec-font-display);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
@@ -190,16 +186,17 @@
 
 .vc-plugins-stat-head svg {
     flex-shrink: 0;
+    width: 16px;
+    height: 16px;
     color: var(--ec-ice);
 }
 
 .vc-plugins-stat-value {
     color: var(--ec-paper);
     font-family: var(--ec-font-display);
-    font-size: 30px;
+    font-size: 15px;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    line-height: 1.1;
 }
 
 .vc-plugins-stat-on .vc-plugins-stat-head svg,
@@ -207,8 +204,9 @@
     color: var(--ec-bamboo);
 }
 
+/* The meter doesn't fit in a chip */
 .vc-plugins-stat .ec-pixel-meter {
-    margin-top: 6px;
+    display: none;
 }
 
 .vc-plugins-preview {

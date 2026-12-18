@@ -136,13 +136,15 @@ function Header() {
 
     return (
         <header className={cl("header")}>
-            {/* A centered sunrise: the sun sits on a glow, asleep until hovered */}
+            {/* The sun sits on a glow at the left, asleep until hovered */}
             <button className={cl("logo")} aria-label={t("Wake the sun")} onClick={boop}>
-                <SunnycordMark width={68} asleep />
-                <SunnycordMark width={68} />
+                <SunnycordMark width={60} asleep />
+                <SunnycordMark width={60} />
             </button>
-            <SunnycordWordmark className={cl("wordmark")} />
-            <p className={cl("tagline")}>{t("Your Discord, in the sun.")}</p>
+            <div className={cl("title")}>
+                <SunnycordWordmark className={cl("wordmark")} />
+                <p className={cl("tagline")}>{t("Your Discord, in the sun.")}</p>
+            </div>
             <div className={cl("stats")}>
                 <div className={cl("stat")}>
                     <span className={cl("stat-value")}>{pluginsOn}</span>
@@ -365,15 +367,15 @@ function SunnycordSettings() {
     return (
         <SettingsTab>
             <Header />
-            {IS_STANDALONE && !IS_UPDATER_DISABLED && <SecurityStatus />}
-            <Cards />
             <QuickActions />
+            {IS_STANDALONE && !IS_UPDATER_DISABLED && <SecurityStatus />}
             <General />
             <Appearance />
             <Window />
             {IS_SUNNYCORD_DESKTOP && <DesktopApp />}
             <Performance />
             <Advanced />
+            <div className={cl("closing")}><Cards /></div>
         </SettingsTab>
     );
 }
