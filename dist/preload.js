@@ -1,5 +1,5 @@
-// Sunnycord dac866d
-// Version: 1.1.0
+// Sunnycord e42fc4d
+// Version: 1.1.1
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
