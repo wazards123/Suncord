@@ -39,6 +39,9 @@ Helpers: logging, CSS, Discord helpers, i18n, constants, lazy loading.
 | [`translateHook.ts`](translateHook.ts) | Translation for modules that can't import i18n directly. |
 | [`TTLMap.ts`](TTLMap.ts) | A map whose entries expire after a time. |
 | [`types.ts`](types.ts) | `definePlugin()` and the types every plugin uses. |
+| [`sunnyText.ts`](sunnyText.ts) | Shared parsing, layout, counting and color helpers for Sunny Tools. |
+| [`sunnyTools.css`](sunnyTools.css) | Layout and focus styles for Sunny Tools. |
+| [`sunnyTools.tsx`](sunnyTools.tsx) | The local tool registry, preview, history and message menu. |
 | [`uiSounds.ts`](uiSounds.ts) | Soft synthesized sounds for Sunnycord's settings. |
 | [`updater.ts`](updater.ts) | Checks for and installs Sunnycord updates. |
 | [`web-metadata.ts`](web-metadata.ts) | Version and file locations for the browser extension. |

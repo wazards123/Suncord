@@ -246,6 +246,9 @@ Helpers: logging, CSS, Discord helpers, i18n, constants, lazy loading.
 | [`translateHook.ts`](../src/utils/translateHook.ts) | Translation for modules that can't import i18n directly. |
 | [`TTLMap.ts`](../src/utils/TTLMap.ts) | A map whose entries expire after a time. |
 | [`types.ts`](../src/utils/types.ts) | `definePlugin()` and the types every plugin uses. |
+| [`sunnyText.ts`](../src/utils/sunnyText.ts) | Shared parsing, layout, counting and color helpers for Sunny Tools. |
+| [`sunnyTools.css`](../src/utils/sunnyTools.css) | Layout and focus styles for Sunny Tools. |
+| [`sunnyTools.tsx`](../src/utils/sunnyTools.tsx) | The local tool registry, preview, history and message menu. |
 | [`uiSounds.ts`](../src/utils/uiSounds.ts) | Soft synthesized sounds for Sunnycord's settings. |
 | [`updater.ts`](../src/utils/updater.ts) | Checks for and installs Sunnycord updates. |
 | [`web-metadata.ts`](../src/utils/web-metadata.ts) | Version and file locations for the browser extension. |
@@ -346,6 +349,7 @@ Automated tests run by `pnpm test`.
 | [`security.mjs`](../test/security.mjs) | Attacks the main-process code from outside to test its defenses. |
 | [`sharing.mjs`](../test/sharing.mjs) | Tests what shared custom profiles may contain. |
 | [`sunnycord.mjs`](../test/sunnycord.mjs) | Checks SunMeet, SolarShift, BetterTimeMention and muted server activity badges. |
+| [`sunnyPack.mjs`](../test/sunnyPack.mjs) | Checks 98 tool examples, lifecycle, audio defaults and optional offline audio rendering. |
 | [`ui.mjs`](../test/ui.mjs) | Tests the logic behind Sunnycord's settings screens. |
 | [`webpack.mjs`](../test/webpack.mjs) | Tests the module export capture against real Discord patterns. |
 | [`wrapMethod.mjs`](../test/wrapMethod.mjs) | Tests that plugins wrapping the same method don't break each other. |
@@ -361,14 +365,17 @@ Type packages published for plugin authors.
 
 ## Plugins
 
-490 plugins, one folder each in `src/plugins/`.
+590 plugins, one folder each in `src/plugins/`.
 
 | Folder | Plugin | What it does |
 |---|---|---|
 | [`2FA HIder`](../src/plugins/2FA HIder) | **1FA** | Hides the warning that asks moderators to enable two-factor authentication |
 | [`accountPanelServerProfile`](../src/plugins/accountPanelServerProfile) | **AccountPanelServerProfile** | Right click your account panel in the bottom left to view your profile in the current server |
+| [`acronymIndex`](../src/plugins/acronymIndex) | **AcronymIndex** | Find uppercase acronyms and generate a definition checklist sorted by frequency. |
+| [`actionRadar`](../src/plugins/actionRadar) | **ActionRadar** | Pull action items, follow-ups and TODOs out of meeting notes. |
 | [`addAttachments`](../src/plugins/addAttachments) | **AddAttachments** | Allows you to add new attachments while editing messages |
 | [`advancedPermissions`](../src/plugins/advancedPermissions) | **AdvancedPermissions** | Show advanced permissions card by default. |
+| [`agendaClock`](../src/plugins/agendaClock) | **AgendaClock** | Build a timed agenda from a 24-hour start and lines beginning with minutes. |
 | [`allConnectionsEnabled`](../src/plugins/allConnectionsEnabled) | **AllConnectionsEnabled** | Enables all connections |
 | [`altKrispSwitch`](../src/plugins/altKrispSwitch) | **AltKrispSwitch** | Makes the Noise Suppression Popout switch between None and Krisp instead of Krisp and Standard |
 | [`alwaysAnimate`](../src/plugins/alwaysAnimate) | **AlwaysAnimate** | Animates anything that can be animated |
@@ -391,7 +398,9 @@ Type packages published for plugin authors.
 | [`autoVaporwave`](../src/plugins/autoVaporwave) | **AutoVaporwave** | Turn every message you send into ｆｕｌｌｗｉｄｔｈ text automatically. |
 | [`avatarGrabber`](../src/plugins/avatarGrabber) | **AvatarGrabber** | /avatar grabs the full-resolution avatar of any user (or yourself). |
 | [`bannersEverywhere`](../src/plugins/bannersEverywhere) | **BannersEverywhere** | Displays banners in the member list |
+| [`barBoard`](../src/plugins/barBoard) | **BarBoard** | Draw proportional text bars for lines ending in nonnegative values. |
 | [`baseDecoder`](../src/plugins/baseDecoder) | **DecodeBase64** | Decode base64 content of any message and copy the decoded content. |
+| [`beatMap`](../src/plugins/beatMap) | **BeatMap** | Generate edit markers from BPM, beats per cut and cut count. |
 | [`betterActivities`](../src/plugins/betterActivities) | **BetterActivities** | Shows activity icons in the member list and allows showing all activities |
 | [`betterAudioPlayer`](../src/plugins/betterAudioPlayer) | **BetterAudioPlayer** | Adds a spectrograph and oscilloscope visualizer to audio attachment players. |
 | [`betterBanReasons`](../src/plugins/betterBanReasons) | **BetterBanReasons** | Create custom reasons to use in the Discord ban modal, and/or show a text input by default instead of the options. |
@@ -418,16 +427,27 @@ Type packages published for plugin authors.
 | [`blurNsfw`](../src/plugins/blurNsfw) | **BlurNSFW** | Blur attachments in NSFW channels until hovered |
 | [`boldText`](../src/plugins/boldText) | **BoldText** | /bold turns your message into 𝐮𝐧𝐢𝐜𝐨𝐝𝐞 bold (works where markdown can't). |
 | [`Bookmarks`](../src/plugins/Bookmarks) | **Bookmarks** | Privately bookmark messages (beyond Discord's 50-pin limit) with a hover button, then view and jump to them from the Sunnycord Toolbox in the title bar. |
+| [`breakPlanner`](../src/plugins/breakPlanner) | **BreakPlanner** | Make a work and rest timeline from start time, focus minutes, rest minutes and cycle count. |
 | [`breakReminder`](../src/plugins/breakReminder) | **BreakReminder** | Reminds you to take a short break after a long stretch on Discord. Time away from Discord counts as a break |
+| [`breathMarks`](../src/plugins/breathMarks) | **BreathMarks** | Break long sentences into short cue lines for reading aloud. |
 | [`bypassPinPrompt`](../src/plugins/bypassPinPrompt) | **BypassPinPrompt** | Bypass the pin prompt when using the pin functions |
 | [`bypassStatus`](../src/plugins/bypassStatus) | **BypassStatus** | Still get notifications from specific sources when in do not disturb mode. Right-click on users/channels/guilds to set them to bypass do not disturb mode. |
+| [`byteGauge`](../src/plugins/byteGauge) | **ByteGauge** | Compare UTF-8 bytes, code points, UTF-16 units and visual grapheme counts. |
 | [`calculator`](../src/plugins/calculator) | **Calculator** | /calc does quick maths right in the chat box. |
 | [`callrecorder`](../src/plugins/callrecorder) | **RecordUrMic** | Records your own microphone in voice channels, so you can play back what you said. |
 | [`callTimer`](../src/plugins/callTimer) | **CallTimer** | Shows how long you have been in the current voice call |
+| [`canvasCrops`](../src/plugins/canvasCrops) | **CanvasCrops** | Calculate centered crops for landscape, portrait and square video from width and height. |
+| [`captionCleaner`](../src/plugins/captionCleaner) | **CaptionCleaner** | Turn WebVTT or SRT subtitles into a transcript without duplicate adjacent cues. |
+| [`captionClock`](../src/plugins/captionClock) | **CaptionClock** | Create SRT subtitles from one caption per line and seconds per caption on line one. |
+| [`caseKit`](../src/plugins/caseKit) | **CaseKit** | Turn a label into camel, Pascal, snake and kebab identifiers. |
+| [`changelogPress`](../src/plugins/changelogPress) | **ChangelogPress** | Group conventional commit messages by change type and remove commit prefixes. |
 | [`channelBadges`](../src/plugins/channelBadges) | **ChannelBadges** | Adds badges to channels based on their type |
+| [`channelBlueprint`](../src/plugins/channelBlueprint) | **ChannelBlueprint** | Build a server layout preview from category headings and text or voice channel names. |
+| [`channelIndex`](../src/plugins/channelIndex) | **ChannelIndex** | Collect channel references in order of appearance with their first line numbers. |
 | [`channelNotes`](../src/plugins/channelNotes) | **ChannelNotes** | Keep private notes on any channel, DM or group chat: rules, who is who, things to remember. Notes stay on your device. |
 | [`channelTabs`](../src/plugins/channelTabs) | **ChannelTabs** | Group your commonly visited channels in tabs, like a browser |
 | [`channelWallpaper`](../src/plugins/channelWallpaper) | **ChannelWallpaper** | Allows for custom backgrounds for every individual channel. In a DM with sync on, a wallpaper picked from a file is uploaded to Imgur so your friend can see it; anyone with that link can open it. |
+| [`chapterForge`](../src/plugins/chapterForge) | **ChapterForge** | Sort timestamped notes and build YouTube chapters beginning at zero. |
 | [`characterCounter`](../src/plugins/characterCounter) | **CharacterCounter** | Adds a character counter to the chat input |
 | [`chatGPT`](../src/plugins/chatGPT) | **ChatGPT** | Allows using ChatGPT directly in Discord with configurable settings |
 | [`chatgptwriting`](../src/plugins/chatgptwriting) | **ChatGPTWriting** | Enhance your messages with kaomoji, emoji, and autocorrect |
@@ -443,14 +463,18 @@ Type packages published for plugin authors.
 | [`clientTheme`](../src/plugins/clientTheme) | **ClientTheme** | Recreation of the old client theme experiment. Add a color to your Discord client theme |
 | [`clipsEnhancements.discordDesktop`](../src/plugins/clipsEnhancements.discordDesktop) | **ClipsEnhancements** | Add more Clip FPS and duration options, custom clip length, RPC tagging and more |
 | [`clipUpload.desktop`](../src/plugins/clipUpload.desktop) | **ClipUpload** | Adds a button to upload a local video file as a Discord clip. |
+| [`codeShelf`](../src/plugins/codeShelf) | **CodeShelf** | Extract fenced code samples from a message and number each block. |
 | [`collapsibleUi`](../src/plugins/collapsibleUi) | **CollapsibleUI** | Native collapsible channel, member, chat button, and user area surfaces. |
+| [`colorHarmony`](../src/plugins/colorHarmony) | **ColorHarmony** | Generate complementary and split channel colors from a brand hex. |
 | [`colorSighted`](../src/plugins/colorSighted) | **ColorSighted** | Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord |
 | [`colorText`](../src/plugins/colorText) | **ColorText** | /color writes your message in color, using the colored code blocks Discord can show. |
+| [`columnFlip`](../src/plugins/columnFlip) | **ColumnFlip** | Transpose a tab or pipe separated table while keeping empty cells. |
 | [`commandPalette`](../src/plugins/commandPalette) | **CommandPalette** | Raycast style command palette for running actions anywhere in Discord |
 | [`compactCompose`](../src/plugins/compactCompose) | **CompactCompose** | Slims down the message box and hides the upload/gift clutter until you focus it. |
 | [`consoleJanitor`](../src/plugins/consoleJanitor) | **ConsoleJanitor** | Disables annoying console messages/errors |
 | [`consoleShortcuts`](../src/plugins/consoleShortcuts) | **ConsoleShortcuts** | Adds shorter Aliases for many things on the window. Run `shortcutList` for a list. |
 | [`contentWarning`](../src/plugins/contentWarning) | **ContentWarning** | Allows you to specify certain trigger words that will be blurred by default. Hovering/Clicking on the blurred content will reveal it. |
+| [`contrastCoach`](../src/plugins/contrastCoach) | **ContrastCoach** | Measure contrast between pairs of hex colors and check normal and large text thresholds. |
 | [`copyEmojiMarkdown`](../src/plugins/copyEmojiMarkdown) | **CopyEmojiMarkdown** | Allows you to copy emojis as formatted string (<:blobcatcozy:1026533070955872337>) |
 | [`copyFileContents`](../src/plugins/copyFileContents) | **CopyFileContents** | Adds a button to text file attachments to copy their contents |
 | [`copyMediaLink`](../src/plugins/copyMediaLink) | **CopyMediaLink** | Adds working Copy Media Link and Copy Link actions to the image context menu, copying through the clipboard fallback chain instead of Discord's own handler. |
@@ -460,7 +484,9 @@ Type packages published for plugin authors.
 | [`copyStickerLinks`](../src/plugins/copyStickerLinks) | **CopyStickerLinks** | Adds the ability to copy & open Sticker links |
 | [`copyUserMention`](../src/plugins/copyUserMention) | **CopyUserMention** | Adds a button to copy user's mention on the user context menu, works best with ValidUser. |
 | [`copyUserURLs`](../src/plugins/copyUserURLs) | **CopyUserURLs** | Adds a 'Copy User URL' option to the user context menu. |
+| [`countdownKit`](../src/plugins/countdownKit) | **CountdownKit** | Create Discord countdowns at 24 hours, one hour and ten minutes before a timestamp. |
 | [`crashHandler`](../src/plugins/crashHandler) | **CrashHandler** | Utility plugin for handling and possibly recovering from crashes without a restart |
+| [`cssInventory`](../src/plugins/cssInventory) | **CssInventory** | Report CSS variables that are referenced without definitions in a snippet. |
 | [`ctrlEnterSave`](../src/plugins/ctrlEnterSave) | **CtrlEnterSave** | Adds a keybind to save settings. YOU HAVE TO SET THE KEYBIND IN SETTINGS. |
 | [`cursorBuddy`](../src/plugins/cursorBuddy) | **CursorBuddy** | Adds a sprite that follows your cursor. |
 | [`CustomAppIcons`](../src/plugins/CustomAppIcons) | **CustomAppIcons** | Add/upload your own custom (In-)App Icon(s). |
@@ -476,10 +502,14 @@ Type packages published for plugin authors.
 | [`CustomStreamPreview`](../src/plugins/CustomStreamPreview) | **CustomStreamPreview** | Set a custom image as your Discord stream preview. |
 | [`customTimestamps`](../src/plugins/customTimestamps) | **CustomTimestamps** | Custom timestamps on messages and tooltips |
 | [`customUserColors`](../src/plugins/customUserColors) | **CustomUserColors** | Give any user a custom name color, everywhere. Works best with TypingTweaks and RoleColorEverywhere |
+| [`cutSheet`](../src/plugins/cutSheet) | **CutSheet** | Turn ordered minute-second markers into clip lengths and a cut list. |
+| [`deadlineDeck`](../src/plugins/deadlineDeck) | **DeadlineDeck** | Sort dated tasks by ISO date and group undated entries separately. |
 | [`dearrow`](../src/plugins/dearrow) | **Dearrow** | Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow |
+| [`decisionLedger`](../src/plugins/decisionLedger) | **DecisionLedger** | Separate accepted decisions from open proposals in meeting notes. |
 | [`declutter`](../src/plugins/declutter) | **Declutter** | Cleans up Discord by removing non-essential UI elements like profile effects, shop tabs, boosts, and more. |
 | [`decor`](../src/plugins/decor) | **Decor** | Create and use your own custom avatar decorations, or pick your favorite from the presets. |
 | [`defaultStatusForever`](../src/plugins/defaultStatusForever) | **DefaultStatusForever** | Make statuses default to last forever |
+| [`deltaTrail`](../src/plugins/deltaTrail) | **DeltaTrail** | Calculate absolute and percentage change between consecutive readings. |
 | [`devCompanion.dev`](../src/plugins/devCompanion.dev) | **DevCompanion** | Dev Companion Plugin |
 | [`directFileDownload.desktop`](../src/plugins/directFileDownload.desktop) | **DirectFileDownload** | Directly download files from Discord instead of opening them in the browser |
 | [`disableCallIdle`](../src/plugins/disableCallIdle) | **DisableCallIdle** | Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel. |
@@ -492,15 +522,19 @@ Type packages published for plugin authors.
 | [`draftList`](../src/plugins/draftList) | **DraftList** | Lists every chat where you left a message unsent, so you can go back and finish it. Open it from the Sunnycord Toolbox in the title bar. |
 | [`dragFavoriteEmotes`](../src/plugins/dragFavoriteEmotes) | **DragFavoriteEmotes** | Adds the ability to change the order of your favourite emotes |
 | [`dragify`](../src/plugins/dragify) | **Dragify** | Drop users, channels, or servers into chat to insert mentions or invites. |
+| [`echoEditor`](../src/plugins/echoEditor) | **EchoEditor** | Flag repeated adjacent words with their line numbers. |
 | [`embeddedURLs`](../src/plugins/embeddedURLs) | **EmbeddedURLs** | Turns plain social links into embeddable URLs so posts and videos are fully viewable in Discord instead of forcing users to open the external site. |
+| [`emoteLedger`](../src/plugins/emoteLedger) | **EmoteLedger** | Count custom emoji usage and distinguish animated emoji from static ones. |
 | [`encryptedMessage`](../src/plugins/encryptedMessage) | **EncryptedMessage** | Encrypts your messages with 400 unique techniques (0–399). Only those who know the key can decrypt. |
 | [`eventLogs`](../src/plugins/eventLogs) | **EventLogs** | Logs: deleted/edited messages, voice, friends, servers. |
+| [`eventSlate`](../src/plugins/eventSlate) | **EventSlate** | Build a formatted Discord event card from title, UTC date and time, and details. |
 | [`exitSounds`](../src/plugins/exitSounds) | **ExitSounds** | Play soundboard sounds when you disconnect from voice. |
 | [`experiments`](../src/plugins/experiments) | **Experiments** | Enables Discord's Experiments and other developer-only features. |
 | [`exportDM`](../src/plugins/exportDM) | **ExportDM** | Exports your DMs with messages, images, videos, audio, links, embeds, stickers, reactions in TXT/JSON/CSV/MD/HTML. |
 | [`exportMessages`](../src/plugins/exportMessages) | **ExportMessages** | Allows you to export any message to a file |
 | [`expressionCloner`](../src/plugins/expressionCloner) | **ExpressionCloner** | Allows you to clone Emotes & Stickers to your own server (right click them) |
 | [`f8break`](../src/plugins/f8break) | **F8Break** | Pause the client when you press F8 with DevTools (+ breakpoints) open. |
+| [`fairTeams`](../src/plugins/fairTeams) | **FairTeams** | Distribute players evenly by rating using a snake draft. Start with the team count and end each name with a rating. |
 | [`fakeConnections`](../src/plugins/fakeConnections) | **FakeConnections** | Add fake connections to your own profile, visible only to you. Supports custom display names, optional clickable links, and per-theme text color. Manage in plugin settings. |
 | [`fakeDeafen`](../src/plugins/fakeDeafen) | **FakeDeafen** | Makes others see you as deafened while you can still hear everything. Sends a real voice state update so the icon shows for everyone. |
 | [`fakeDM`](../src/plugins/fakeDM) | **FakeDM** | Injects fake local messages into a DM or group DM. Button in the text bar. Persists across restarts. |
@@ -514,6 +548,7 @@ Type packages published for plugin authors.
 | [`fakeRequestCount`](../src/plugins/fakeRequestCount) | **FakeRequestCount** | Shows as many friend and message requests as you like on Discord's badges. Only the numbers, only on your screen. |
 | [`fakeServer`](../src/plugins/fakeServer) | **FakeServer** | Make any server look verified or partnered, with as many members as you like. Right click a server. Only on your screen. |
 | [`fakeTag`](../src/plugins/fakeTag) | **FakeTag** | Adds a fake clan tag and badge emoji next to your username. Client-side only. |
+| [`faqDeck`](../src/plugins/faqDeck) | **FaqDeck** | Build a numbered FAQ with a question index from question and answer lines. |
 | [`fastDeleteChannels`](../src/plugins/fastDeleteChannels) | **FastDeleteChannels** | Adds a trash icon to delete channels |
 | [`FastGifPicker`](../src/plugins/FastGifPicker) | **FastGifPicker** | Makes the GIF picker load lighter previews, retry failures, and avoid starting too many GIFs at once. |
 | [`favEmojiFirst`](../src/plugins/favEmojiFirst) | **FavoriteEmojiFirst** | Puts your favorite emoji first in the emoji autocomplete. |
@@ -532,6 +567,7 @@ Type packages published for plugin authors.
 | [`FollowUser`](../src/plugins/FollowUser) | **FollowUser** | Adds a Follow option to the user menu to always join the same voice channel as them |
 | [`fontLoader`](../src/plugins/fontLoader) | **FontLoader** | Loads any font from Google Fonts |
 | [`forceOwnerCrown`](../src/plugins/forceOwnerCrown) | **ForceOwnerCrown** | Force the owner crown next to usernames even if the server is large. |
+| [`frameCompass`](../src/plugins/frameCompass) | **FrameCompass** | Convert frame numbers into timecodes using an integer FPS on the first line. |
 | [`frequentQuickSwitcher`](../src/plugins/frequentQuickSwitcher) | **FrequentQuickSwitcher** | Rewrites and filters the quick switcher results to be your most frequent channels |
 | [`friendCodes`](../src/plugins/friendCodes) | **FriendCodes** | Generate FriendCodes to easily add friends |
 | [`friendshipRanks`](../src/plugins/friendshipRanks) | **FriendshipRanks** | Adds badges showcasing how long you have been friends with a user for |
@@ -541,6 +577,7 @@ Type packages published for plugin authors.
 | [`fullVcPfp`](../src/plugins/fullVcPfp) | **FullVCPFP** | Makes avatars take up the entire vc tile |
 | [`gameActivityToggle`](../src/plugins/gameActivityToggle) | **GameActivityToggle** | Adds a button next to the mic and deafen button to toggle game activity. |
 | [`gameMode.desktop`](../src/plugins/gameMode.desktop) | **GameMode** | While you play, caps how often Discord redraws, pauses its animations and gives cached memory back |
+| [`gapFinder`](../src/plugins/gapFinder) | **GapFinder** | Find missing ranges inside a sorted or unsorted sequence of positive integer IDs. |
 | [`ghosted`](../src/plugins/ghosted) | **Ghosted** | A cute ghost will appear if you don't answer their DMs |
 | [`gifCollections`](../src/plugins/gifCollections) | **GifCollections** | Allows you to create collections of gifs. |
 | [`gifMaker`](../src/plugins/gifMaker) | **GifMaker** | Create and caption GIFs from any media in chat or the GIF picker. |
@@ -548,10 +585,12 @@ Type packages published for plugin authors.
 | [`gifProviderSwitcher`](../src/plugins/gifProviderSwitcher) | **GifProviderSwitcher** | Allows you to use Tenor or Giphy GIF search instead of Klipy |
 | [`githubRepos`](../src/plugins/githubRepos) | **GitHubRepos** | Displays a user's public GitHub repositories in their profile |
 | [`globalBadges`](../src/plugins/globalBadges) | **GlobalBadges** | Adds global badges from other client mods |
+| [`glossaryCards`](../src/plugins/glossaryCards) | **GlossaryCards** | Sort term and definition pairs and format as Markdown study cards. |
 | [`googleThat`](../src/plugins/googleThat) | **GoogleThat** | Adds a command to send a internet search link |
 | [`gpuBinder`](../src/plugins/gpuBinder) | **GpuBinder** | Forces Discord to stay bound to a specific GPU even after updates by managing Windows Registry keys. |
 | [`greetStickerPicker`](../src/plugins/greetStickerPicker) | **GreetStickerPicker** | Allows you to use any greet sticker instead of only the random one by right-clicking the 'Wave to say hi!' button |
 | [`guildPickerDumper`](../src/plugins/guildPickerDumper) | **GuildPickerDumper** | Context menu to dump and download a server's emojis and stickers. |
+| [`headlineLens`](../src/plugins/headlineLens) | **HeadlineLens** | Compare headings against mobile title lengths and preview truncation at 42 characters. |
 | [`hideAttachments`](../src/plugins/hideAttachments) | **HideMedia** | Hide attachments and embeds for individual messages via hover button |
 | [`hideChatButtons`](../src/plugins/hideChatButtons) | **HideChatButtons** | Able to hide the chat buttons |
 | [`hideMessages`](../src/plugins/hideMessages) | **HideMessages** | Temporarily hide messages and DMs until you restart. |
@@ -573,26 +612,37 @@ Type packages published for plugin authors.
 | [`imageLink`](../src/plugins/imageLink) | **ImageLink** | Never hide image links in messages, even if it's the only content |
 | [`imageZoom`](../src/plugins/imageZoom) | **ImageZoom** | Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size |
 | [`implicitRelationships`](../src/plugins/implicitRelationships) | **ImplicitRelationships** | Shows your implicit relationships in the Friends tab. |
+| [`indentDoctor`](../src/plugins/indentDoctor) | **IndentDoctor** | Locate lines with mixed tabs and spaces or trailing whitespace. |
 | [`inRole`](../src/plugins/inRole) | **InRole** | Shows who has a role, from the role's right-click menu or the /inrole command. |
 | [`instantScreenshare`](../src/plugins/instantScreenshare) | **InstantScreenshare** | Instantly screenshare when joining a voice channel with support for desktop sources, windows, and video input devices (cameras, capture cards) |
 | [`invisibleChat.desktop`](../src/plugins/invisibleChat.desktop) | **InvisibleChat** | Hides encrypted text inside messages that look ordinary. |
+| [`inviteChecklist`](../src/plugins/inviteChecklist) | **InviteChecklist** | Audit a draft event post for missing date, time, place and RSVP instructions. |
 | [`inviteDefaults`](../src/plugins/inviteDefaults) | **InviteDefaults** | Allows you to edit the default values when creating server invites. |
 | [`ircColors`](../src/plugins/ircColors) | **IrcColors** | Makes username colors in chat unique, like in IRC clients |
 | [`iRememberYou`](../src/plugins/iRememberYou) | **IRememberYou** | Locally saves everyone you've been communicating with (including servers), in case of lose |
+| [`jsonTable`](../src/plugins/jsonTable) | **JsonTable** | Convert a flat JSON array to a tab-separated table for copying. |
+| [`jsonTrail`](../src/plugins/jsonTrail) | **JsonTrail** | Flatten a JSON document into a searchable list of paths and values. |
 | [`jumpscare`](../src/plugins/jumpscare) | **Jumpscare** | Adds a configurable chance of jumpscaring you whenever you open a channel. Inspired by Geometry Dash Mega Hack |
 | [`jumpTo`](../src/plugins/jumpTo) | **JumpTo** | Adds context menu options to jump to the start or bottom of a channel/DM. |
 | [`keepCurrentChannel`](../src/plugins/keepCurrentChannel) | **KeepCurrentChannel** | Attempt to navigate to the channel you were in before switching accounts or loading Discord. |
 | [`keyboardNavigation`](../src/plugins/keyboardNavigation) | **KeyboardNavigation** | Allows you to navigate the UI with a keyboard. |
 | [`keyboardSounds`](../src/plugins/keyboardSounds) | **KeyboardSounds** | Adds OperaGX or osu! sound effects when typing on your keyboard. |
+| [`keyCompare`](../src/plugins/keyCompare) | **KeyCompare** | Compare shallow configuration keys in two JSON objects separated by a blank line. |
 | [`keywordNotify`](../src/plugins/keywordNotify) | **KeywordNotify** | Sends a notification if a given message matches certain keywords or regexes |
 | [`lastActive`](../src/plugins/lastActive) | **LastActive** | A plugin to jump to last active message from yourself or another user in a channel/server. |
 | [`lastOnline`](../src/plugins/lastOnline) | **LastOnline** | Adds a last online indicator under usernames in your DM list |
 | [`leetText`](../src/plugins/leetText) | **LeetText** | /leet rewrites your message in 1337 5p34k. |
 | [`limitlessScreenshare`](../src/plugins/limitlessScreenshare) | **LimitlessScreenshare** | Adds a slider for screenshare resolution and fps. |
+| [`linkDigest`](../src/plugins/linkDigest) | **LinkDigest** | Group HTTP links by hostname without opening any of them. |
+| [`listConflict`](../src/plugins/listConflict) | **ListConflict** | Report duplicate entries with every matching line number, ignoring case. |
+| [`listZipper`](../src/plugins/listZipper) | **ListZipper** | Pair corresponding lines of two lists separated by a blank line and flag missing partners. |
 | [`liveWallpaper`](../src/plugins/liveWallpaper) | **LiveWallpaper** | Global wallpaper for the entire Discord interface (image, gif, video). Compatible with ChannelWallpaper. |
 | [`loadingQuotes`](../src/plugins/loadingQuotes) | **LoadingQuotes** | Replace Discords loading quotes |
+| [`localeAudit`](../src/plugins/localeAudit) | **LocaleAudit** | Compare translation placeholders across lines using the first line as the template. |
 | [`localTimes`](../src/plugins/localTimes) | **LocalTimes** | When a message has a time with a time zone in it, like \ |
 | [`loginWithQR`](../src/plugins/loginWithQR) | **LoginWithQR** | Lets you sign in on another device by scanning its login QR code, just like on mobile. |
+| [`logPulse`](../src/plugins/logPulse) | **LogPulse** | Group log messages by severity and count matching entries. |
+| [`loopTempo`](../src/plugins/loopTempo) | **LoopTempo** | Estimate beat subdivisions and delay times from a BPM value. |
 | [`markdownTables`](../src/plugins/markdownTables) | **MarkdownTables** | Render GitHub-style markdown tables in Discord messages. |
 | [`mediaPlaybackSpeed`](../src/plugins/mediaPlaybackSpeed) | **MediaPlaybackSpeed** | Allows changing the (default) playback speed of media embeds |
 | [`memberCount`](../src/plugins/memberCount) | **MemberCount** | Shows the number of online members, total members, and users in voice channels on the server — in the member list and tooltip. |
@@ -615,18 +665,21 @@ Type packages published for plugin authors.
 | [`messageVault`](../src/plugins/messageVault) | **MessageVault** | Search everything you have read by keyword, person, channel and date, browse it as a timeline, and keep messages in your own collections. Indexed on your device only. |
 | [`micLoopbackTester`](../src/plugins/micLoopbackTester) | **MicLoopbackTester** | Adds mic loopback test icon to the user panel |
 | [`middleClickTweaks`](../src/plugins/middleClickTweaks) | **MiddleClickTweaks** | Various middle click tweaks, such as with pasting and link opening. |
+| [`mixMinutes`](../src/plugins/mixMinutes) | **MixMinutes** | Total track times in minutes and seconds with a configurable crossfade in seconds on line one. |
 | [`moreCommands`](../src/plugins/moreCommands) | **MoreCommands** | Adds various fun and useful commands |
 | [`moreJumboEmoji`](../src/plugins/moreJumboEmoji) | **MoreJumboEmoji** | Unlock the maximum amount of jumbo emoji |
 | [`moreQuickReactions`](../src/plugins/moreQuickReactions) | **MoreQuickReactions** | Increases the number of reactions available in the Quick React hover menu |
 | [`moreStickers`](../src/plugins/moreStickers) | **MoreStickers** | Adds sticker packs from other social media platforms. (e.g. LINE) |
 | [`moreUserTags`](../src/plugins/moreUserTags) | **MoreUserTags** | Adds tags for webhooks and moderative roles (owner, admin, etc.) |
 | [`motionBlur`](../src/plugins/motionBlur) | **MotionBlur** | Adds lightweight, hardware-accelerated 60+ FPS motion blur across the entire Discord app during scrolling and navigation. |
+| [`movingLens`](../src/plugins/movingLens) | **MovingLens** | Smooth a time series with a moving average. Enter the window size first. |
 | [`moyai`](../src/plugins/moyai) | **Moyai** | Plays a 🗿 sound effect whenever a moyai emoji is sent, reacted, or used as a voice effect in your current channel. |
 | [`musicControls`](../src/plugins/musicControls) | **MusicControls** | Music Controls and Lyrics for multiple services |
 | [`musicRichPresence`](../src/plugins/musicRichPresence) | **MusicRichPresence** | Rich Presence for Last.FM/Listenbrainz |
 | [`mutedServersActivityBadge`](../src/plugins/mutedServersActivityBadge) | **MutedServersActivityBadge** | Keeps activity badges visible on muted servers without turning notifications back on. |
 | [`mutualGroupDMs`](../src/plugins/mutualGroupDMs) | **MutualGroupDMs** | Shows mutual group dms in profiles |
 | [`mutualServerMembers`](../src/plugins/mutualServerMembers) | **MutualServerMembers** | Compare two servers you're in and see which members are in both. Right-click a server, use dropdowns, or enter IDs manually. |
+| [`naturalShelf`](../src/plugins/naturalShelf) | **NaturalShelf** | Sort filenames by embedded numbers and remove exact duplicates. |
 | [`neonGlow`](../src/plugins/neonGlow) | **NeonGlow** | Adds a neon glow to avatars, links and buttons when you hover them. |
 | [`neverPausePreviews`](../src/plugins/neverPausePreviews) | **NeverPausePreviews** | Prevents in-call/PiP previews (screenshare, streams, etc) from pausing even if the client loses focus |
 | [`newGuildSettings`](../src/plugins/newGuildSettings) | **NewGuildSettings** | Automatically mute new servers and change various other settings upon joining |
@@ -656,12 +709,20 @@ Type packages published for plugin authors.
 | [`notificationVolume`](../src/plugins/notificationVolume) | **NotificationVolume** | Save your ears and set a separate volume for notifications and in-app sounds |
 | [`noTypingAnimation`](../src/plugins/noTypingAnimation) | **NoTypingAnimation** | Disables the CPU-intensive typing dots animation |
 | [`noUnblockToJump`](../src/plugins/noUnblockToJump) | **NoUnblockToJump** | Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them |
+| [`numberSnapshot`](../src/plugins/numberSnapshot) | **NumberSnapshot** | Show minimum, median, mean and maximum of a numeric series. |
 | [`oneko`](../src/plugins/oneko) | **oneko** | The Sunnycord sun follows your mouse. A cat and a puppy can join it from the settings |
 | [`onePingPerDM`](../src/plugins/onePingPerDM) | **OnePingPerDM** | If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit |
 | [`openInApp`](../src/plugins/openInApp) | **OpenInApp** | Open links in their respective apps instead of your browser |
+| [`outlierBeacon`](../src/plugins/outlierBeacon) | **OutlierBeacon** | Flag values beyond the interquartile fences of a series of at least five readings. |
+| [`outlinePocket`](../src/plugins/outlinePocket) | **OutlinePocket** | Extract nested Markdown headings into a compact table of contents. |
+| [`overlapBoard`](../src/plugins/overlapBoard) | **OverlapBoard** | Find the most popular slots from lines like name followed by a colon and comma-separated choices. |
 | [`overrideForumDefaults`](../src/plugins/overrideForumDefaults) | **OverrideForumDefaults** | Allows you to override default forum layout/sort order. you can still change it on a per-channel basis |
-| [`sunVisits`](../src/plugins/sunVisits) | **SunVisits** | Now and then a little sun flips along the bottom of Discord. Click it to catch it |
+| [`pairObject`](../src/plugins/pairObject) | **PairObject** | Convert key=value lines into a formatted JSON object with string values. |
+| [`paletteRamp`](../src/plugins/paletteRamp) | **PaletteRamp** | Blend two six-digit hex colors into a nine-stop CSS gradient. |
+| [`paragraphBridge`](../src/plugins/paragraphBridge) | **ParagraphBridge** | Repair hard-wrapped PDF lines and reconnect hyphenated words while retaining paragraph breaks. |
 | [`partyMode`](../src/plugins/partyMode) | **PartyMode** | Turns on Discord's party mode: confetti and a little shake as you type. |
+| [`pastePolish`](../src/plugins/pastePolish) | **PastePolish** | Normalize pasted spacing, excess blank lines and smart quotes for plain text. |
+| [`patchNotesBoard`](../src/plugins/patchNotesBoard) | **PatchNotesBoard** | Turn plus, minus and fix markers into an announcement grouped by release impact. |
 | [`pauseInvitesForever`](../src/plugins/pauseInvitesForever) | **PauseInvitesForever** | Brings back the option to pause invites indefinitely that stupit Discord removed. |
 | [`pdf-viewer`](../src/plugins/pdf-viewer) | **PdfViewer** | Preview PDF attachments inline without downloading them first |
 | [`pendingFriendRequest`](../src/plugins/pendingFriendRequest) | **CancelFriendRequest** | Adds a way to cancel outgoing friend requests from profiles. |
@@ -669,33 +730,49 @@ Type packages published for plugin authors.
 | [`permissionFreeWill`](../src/plugins/permissionFreeWill) | **PermissionFreeWill** | Disables the client-side restrictions for channel permission management. |
 | [`permissionsViewer`](../src/plugins/permissionsViewer) | **PermissionsViewer** | View the permissions a user or channel has, and the roles of a server |
 | [`petpet`](../src/plugins/petpet) | **petpet** | Adds a /petpet slash command to create headpet gifs from any image |
+| [`phraseRadar`](../src/plugins/phraseRadar) | **PhraseRadar** | Rank repeated pairs of words to spot overused phrases. |
 | [`pictureInPicture`](../src/plugins/pictureInPicture) | **PictureInPicture** | Adds picture in picture to videos (next to the Download button) |
 | [`pinDms`](../src/plugins/pinDms) | **PinDMs** | Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs |
 | [`pingNotifications`](../src/plugins/pingNotifications) | **PingNotifications** | Customizable notifications with improved mention formatting |
+| [`pingProof`](../src/plugins/pingProof) | **PingProof** | Turn Discord mentions and broadcast pings into readable non-pinging labels. |
 | [`pinIcon`](../src/plugins/pinIcon) | **PinIcon** | Adds a pin icon to pinned messages |
+| [`pitchAtlas`](../src/plugins/pitchAtlas) | **PitchAtlas** | List note names and frequencies from MIDI note numbers between 0 and 127. |
 | [`plainFolderIcon`](../src/plugins/plainFolderIcon) | **PlainFolderIcon** | Shows server folders as a plain folder icon, without the small server icons inside. |
 | [`platformIndicators`](../src/plugins/platformIndicators) | **PlatformIndicators** | Adds platform indicators (Desktop, Mobile, Web...) to users |
 | [`platformSpoofer`](../src/plugins/platformSpoofer) | **PlatformSpoofer** | Spoof what platform or device you're on |
 | [`polishWording`](../src/plugins/polishWording) | **PolishWording** | Tweaks your messages to make them look nicer and have better grammar. See settings |
+| [`pollTally`](../src/plugins/pollTally) | **PollTally** | Count one vote per line ignoring case and show percentages including ties. |
 | [`previewMessage`](../src/plugins/previewMessage) | **PreviewMessage** | Lets you preview your message before sending it. |
+| [`priorityGrid`](../src/plugins/priorityGrid) | **PriorityGrid** | Split tasks marked ! for urgent and * for important into four priority groups. |
 | [`privacyCurtain`](../src/plugins/privacyCurtain) | **PrivacyCurtain** | When you've been away from Discord for a few minutes, it blurs itself so nobody walking by can read your chats. It comes back the moment you move the mouse. |
 | [`profileSets`](../src/plugins/profileSets) | **ProfileSets** | Allows you to save and load different profile presets. |
+| [`proseMirror`](../src/plugins/proseMirror) | **ProseMirror** | Compare two drafts separated by a blank line and highlight changed word counts. |
 | [`pullUserIntoVoice`](../src/plugins/pullUserIntoVoice) | **PullUserIntoVoice** | Continuously pulls the selected user into the voice channel you are currently in. |
 | [`questify`](../src/plugins/questify) | **Questify** | Enhance specific Quest features, disable annoyances, or completely remove Quests. |
+| [`questionInbox`](../src/plugins/questionInbox) | **QuestionInbox** | Collect unanswered questions from long notes into a deduplicated checklist. |
+| [`queueCarousel`](../src/plugins/queueCarousel) | **QueueCarousel** | Rotate a duty roster across a chosen number of days. Enter day count first. |
 | [`quickDelete`](../src/plugins/quickDelete) | **QuickDelete** | Delete your last message in the current channel with a keyboard shortcut. |
 | [`quickMention`](../src/plugins/quickMention) | **QuickMention** | Adds a quick mention button to the message actions bar |
 | [`quickReply`](../src/plugins/quickReply) | **QuickReply** | Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds |
 | [`quickThemeSwitcher.discordDesktop`](../src/plugins/quickThemeSwitcher.discordDesktop) | **QuickThemeSwitcher** | Quickly switch between themes using keyboard shortcuts. |
+| [`quizCurtain`](../src/plugins/quizCurtain) | **QuizCurtain** | Hide answers after the first arrow on each line using spoiler tags. |
 | [`quoteMessage`](../src/plugins/quoteMessage) | **QuoteMessage** | Right-click a message to quote it in your message box, with who wrote it and a link back, or to copy it as a quote. |
+| [`quoteMosaic`](../src/plugins/quoteMosaic) | **QuoteMosaic** | Turn name-colon transcript lines into attributed Discord quotations. |
+| [`quotePeel`](../src/plugins/quotePeel) | **QuotePeel** | Remove quoted Discord lines and retain the original reply text. |
 | [`quoter`](../src/plugins/quoter) | **Quoter** | Adds the ability to create an inspirational quote image from a message. |
 | [`randomVoice`](../src/plugins/randomVoice) | **RandomVoice** | Adds a button near mute to join a random voice channel. |
+| [`rangeFold`](../src/plugins/rangeFold) | **RangeFold** | Compress consecutive integer lists into readable ranges. |
+| [`ratioMixer`](../src/plugins/ratioMixer) | **RatioMixer** | Allocate a whole number of units by weights using largest remainders. Enter total first. |
 | [`reactErrorDecoder`](../src/plugins/reactErrorDecoder) | **ReactErrorDecoder** | Replaces "Minified React Error" with the actual error. |
+| [`reactionBallot`](../src/plugins/reactionBallot) | **ReactionBallot** | Build a numbered emoji ballot from a question and two to ten choices. |
 | [`reactionTimestamps`](../src/plugins/reactionTimestamps) | **ReactionTimestamps** | Shows each reaction time in the reaction popout. |
 | [`readableSpoilers`](../src/plugins/readableSpoilers) | **ReadableSpoilers** | Gives unrevealed spoilers a subtle neon outline so you can spot them at a glance. |
 | [`readAllNotificationsButton`](../src/plugins/readAllNotificationsButton) | **ReadAllNotificationsButton** | Marks every server as read with a single button. |
+| [`readingSteps`](../src/plugins/readingSteps) | **ReadingSteps** | Estimate reading time and show the three longest sentences for editing. |
 | [`realtimeTimestamps`](../src/plugins/realtimeTimestamps) | **RealtimeTimestamps** | Replaces Discord timestamps (e.g. 15:31) with live seconds (e.g. 15:34:21), updated every second. |
 | [`recentChannelSwitcher`](../src/plugins/recentChannelSwitcher) | **RecentChannelSwitcher** | Use Ctrl+Tab to preview and switch between recently opened channels and DMs. |
 | [`relationshipNotifier`](../src/plugins/relationshipNotifier) | **RelationshipNotifier** | Notifies you when a friend, group chat, or server removes you. |
+| [`relayOwners`](../src/plugins/relayOwners) | **RelayOwners** | Group tasks by the first @name on each line and flag unassigned work. |
 | [`remindMe`](../src/plugins/remindMe) | **RemindMe** | /remindme <amount> <m\|h\|d> <text> pings you with a desktop notification later. Survives restarts. |
 | [`remix`](../src/plugins/remix) | **RemixRevived** | Revives Remix and breings it to Desktop |
 | [`ReorderAttachments`](../src/plugins/ReorderAttachments) | **ReorderAttachments** | Allows you to reorder attachments before sending them |
@@ -704,6 +781,7 @@ Type packages published for plugin authors.
 | [`replyChain`](../src/plugins/replyChain) | **ReplyChain** | Right-click a reply to see the whole conversation it answers, from the first message down, in one window. |
 | [`replyPingControl`](../src/plugins/replyPingControl) | **ReplyPingControl** | Control whether to always or never get pinged on message replies, with whitelist and blacklist features |
 | [`replyTimestamp`](../src/plugins/replyTimestamp) | **ReplyTimestamp** | Shows a timestamp on replied-message previews |
+| [`retroBoard`](../src/plugins/retroBoard) | **RetroBoard** | Organize a retrospective into wins, problems and experiments using +, - and ? prefixes. |
 | [`revealAllSpoilers`](../src/plugins/revealAllSpoilers) | **RevealAllSpoilers** | Reveal all spoilers in a message by Ctrl-clicking a spoiler, or in the chat with Ctrl+Shift-click |
 | [`reverseImageSearch`](../src/plugins/reverseImageSearch) | **ReverseImageSearch** | Adds ImageSearch to image context menus |
 | [`reverseText`](../src/plugins/reverseText) | **ReverseText** | /reverse flips your message backwards. |
@@ -711,25 +789,35 @@ Type packages published for plugin authors.
 | [`richMagnetLinks`](../src/plugins/richMagnetLinks) | **RichMagnetLinks** | Renders magnet links like message links |
 | [`richPresence`](../src/plugins/richPresence) | **RichPresence** | Unified rich presence hub for AudioBookShelf, osu!, stats.fm, Jellyfin, Navidrome, and Gensokyo Radio. |
 | [`roleColorEverywhere`](../src/plugins/roleColorEverywhere) | **RoleColorEverywhere** | Adds the top role color anywhere possible |
+| [`rosterBalance`](../src/plugins/rosterBalance) | **RosterBalance** | Count signups against role capacities. Enter role, capacity and comma-separated names per line. |
+| [`rosterDiff`](../src/plugins/rosterDiff) | **RosterDiff** | Compare two rosters separated by a blank line and show joins and departures. |
+| [`roundRobinBoard`](../src/plugins/roundRobinBoard) | **RoundRobinBoard** | Schedule every pairing once with a rest slot for odd numbers. Up to 24 players. |
 | [`rpcEditor`](../src/plugins/rpcEditor) | **RPCEditor** | Edit the type and content of any Rich Presence |
+| [`rulebook`](../src/plugins/rulebook) | **Rulebook** | Turn a list of rules into stable numbered Discord references with a short index. |
 | [`saveFavoriteGIFs`](../src/plugins/saveFavoriteGIFs) | **SaveFavoriteGIFs** | Export favorited GIF urls |
 | [`scheduledMessages`](../src/plugins/scheduledMessages) | **ScheduledMessages** | Schedule messages to be sent at a specific time or after a delay. |
+| [`schemaSketch`](../src/plugins/schemaSketch) | **SchemaSketch** | Summarize field types across a JSON array, including missing keys. |
 | [`searchFix`](../src/plugins/searchFix) | **SearchFix** | Fixes the annoying "We dropped the magnifying glass!" error. |
 | [`secretGuard`](../src/plugins/secretGuard) | **SecretGuard** | Stops a message that looks like it has a token, key, password or card number in it. Press Enter again to send it anyway. |
 | [`secretRingTone`](../src/plugins/secretRingTone) | **SecretRingToneEnabler** | Always play the secret version of the discord ringtone (except during special ringtone events) |
 | [`sedEnhanced`](../src/plugins/sedEnhanced) | **SedEnhanced** | Expands on Discord's rudimentary `sed` support. |
 | [`seeSummaries`](../src/plugins/seeSummaries) | **Summaries** | Enables Discord's experimental Summaries feature on every server, displaying AI generated summaries of conversations |
 | [`sekaiStickers`](../src/plugins/sekaiStickers) | **SekaiStickers** | Sekai Stickers built in discord originally from github.com/TheOriginalAyaka |
+| [`selectorWeight`](../src/plugins/selectorWeight) | **SelectorWeight** | Compare ID, class and tag counts in simple CSS selectors. One per line. |
 | [`selfDestruct`](../src/plugins/selfDestruct) | **SelfDestruct** | Sends messages that are automatically deleted after a configurable delay. Red timer visible on each message. |
 | [`sendTimestamps`](../src/plugins/sendTimestamps) | **SendTimestamps** | Sends timestamps that show in everyone's own time zone, from a button in the chat box or by typing a shortcut. |
+| [`sentenceShuffle`](../src/plugins/sentenceShuffle) | **SentenceShuffle** | Move each sentence onto its own numbered line for script editing. |
 | [`serverBackup`](../src/plugins/serverBackup) | **ServerBackup** | Export a server's channels, roles and permissions to a backup file, and restore it to another server. |
+| [`serverClock`](../src/plugins/serverClock) | **ServerClock** | Turn Discord timestamp mentions into a chronological UTC timeline. |
 | [`serverInfo`](../src/plugins/serverInfo) | **ServerInfo** | Allows you to view info about a server |
 | [`serverListIndicators`](../src/plugins/serverListIndicators) | **ServerListIndicators** | Add online friend count or server count in the server list |
 | [`serverPinner`](../src/plugins/serverPinner) | **ServerPinner** | Pin servers to the top of your server list from their right-click menu, without changing your folders. |
 | [`serverSearch`](../src/plugins/serverSearch) | **ServerSearch** | Navigate your servers better with a quick search button |
+| [`sessionBudget`](../src/plugins/sessionBudget) | **SessionBudget** | Total activity lengths in minutes and compare them with a time budget on the first line. |
 | [`sharePerms`](../src/plugins/sharePerms) | **SharePerms** | Multi-user permission sharing with interactive UI. |
 | [`shikiCodeblocks.desktop`](../src/plugins/shikiCodeblocks.desktop) | **ShikiCodeblocks** | Brings vscode-style codeblocks into Discord, powered by Shiki |
 | [`shipCalc`](../src/plugins/shipCalc) | **ShipCalc** | /ship rates the love between two people. |
+| [`shotPlanner`](../src/plugins/shotPlanner) | **ShotPlanner** | Build a numbered shot checklist from scene names and optional camera directions after a slash. |
 | [`showAllMessageButtons`](../src/plugins/showAllMessageButtons) | **ShowAllMessageButtons** | Always show all message buttons no matter if you are holding the shift key or not. |
 | [`showBadgesInChat`](../src/plugins/showBadgesInChat) | **ShowBadgesInChat** | Shows the message author's badges beside their name in chat. |
 | [`showConnections`](../src/plugins/showConnections) | **ShowConnections** | Show connected accounts in user popouts |
@@ -752,16 +840,23 @@ Type packages published for plugin authors.
 | [`smoothType`](../src/plugins/smoothType) | **SmoothType** | Fully customize the cursor caret — transition delay, easing, and color — for a smooth typing animation. |
 | [`smoothUi`](../src/plugins/smoothUi) | **SmoothUI** | Adds soft, configurable animations and transitions to Discord's interface. |
 | [`snowfall`](../src/plugins/snowfall) | **Snowfall** | Let it snow on Discord |
+| [`solarFeedback`](../src/plugins/solarFeedback) | **SolarFeedback** | Play soft glass, wood or water sounds and draw a short halo on clicks throughout Discord. |
+| [`solarMic`](../src/plugins/solarMic) | **SolarMic** | Five-band mic EQ beside your voice controls with local monitoring and optional virtual cable routing. |
 | [`songLink.desktop`](../src/plugins/songLink.desktop) | **SongLink** | Adds streaming service buttons below song links |
 | [`songSpotlight.desktop`](../src/plugins/songSpotlight.desktop) | **SongSpotlight** | Show off songs on your profile |
 | [`sortFriendRequests`](../src/plugins/sortFriendRequests) | **SortFriendRequests** | Sorts friend requests by date of receipt |
 | [`SortReactions`](../src/plugins/SortReactions) | **SortReactions** | Sorts reactions by count in chat. |
 | [`spaceOut`](../src/plugins/spaceOut) | **SpaceOut** | /spaceout p u t s s p a c e s between every letter. |
+| [`sparkStrip`](../src/plugins/sparkStrip) | **SparkStrip** | Turn a series of measurements into a compact sparkline with its range. |
+| [`speechPacer`](../src/plugins/speechPacer) | **SpeechPacer** | Estimate spoken length at three different pacing speeds and mark the halfway word. |
 | [`splitLargeMessages`](../src/plugins/splitLargeMessages) | **SplitLargeMessages** | Splits oversized messages into Discord-sized chunks before sending. |
+| [`spoilerSafeCopy`](../src/plugins/spoilerSafeCopy) | **SpoilerSafeCopy** | Replace spoiler sections with numbered placeholders before copying a message. |
 | [`spotifyActivityToggle`](../src/plugins/spotifyActivityToggle) | **SpotifyActivityToggle** | Adds a toggle button for Spotify activity visibility. |
 | [`spotifyCrack`](../src/plugins/spotifyCrack) | **SpotifyCrack** | Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling |
 | [`spotifyLyricsStatus`](../src/plugins/spotifyLyricsStatus) | **SpotifyLyricsStatus** | Shows the line of the Spotify song you're listening to as your custom status, in time with the song. Needs Spotify connected to Discord |
 | [`spotifyShareCommands`](../src/plugins/spotifyShareCommands) | **SpotifyShareCommands** | Share your current Spotify track, album or artist via slash command (/track, /album, /artist) |
+| [`sprintPulse`](../src/plugins/sprintPulse) | **SprintPulse** | Turn Markdown checkboxes into a progress bar and a list of unfinished work. |
+| [`stackFold`](../src/plugins/stackFold) | **StackFold** | Collapse consecutive duplicate stack frames and show repetition counts. |
 | [`starify`](../src/plugins/starify) | **Starify** | Adds /starify to wrap your message in sparkles ｡ﾟ☆. |
 | [`startupTimings`](../src/plugins/startupTimings) | **StartupTimings** | Adds Startup Timings to the Settings menu |
 | [`statusPresets`](../src/plugins/statusPresets) | **StatusPresets** | Allows you to remember your statuses and set them later |
@@ -772,20 +867,26 @@ Type packages published for plugin authors.
 | [`stickerPaste`](../src/plugins/stickerPaste) | **StickerPaste** | Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending |
 | [`stopAutoUnread`](../src/plugins/stopAutoUnread) | **StopAutoUnread** | Stops Discord from automatically bumping a channels notification setting to "All Messages" |
 | [`streaks`](../src/plugins/streaks) | **Streaks** | Shows a streak next to a user when you exchange DMs with them on consecutive days. The IDs of the people you DM go to streaks.equicord.org to keep count. |
+| [`streamBudget`](../src/plugins/streamBudget) | **StreamBudget** | Estimate storage per hour from video and audio bitrates in kbps. |
 | [`streamerShield`](../src/plugins/streamerShield) | **StreamerShield** | Blurs your DM list while Streamer Mode is on, and can turn Streamer Mode on when you share your screen |
 | [`streamingCodecDisabler`](../src/plugins/streamingCodecDisabler) | **StreamingCodecDisabler** | Disable video codecs of your choice for streaming and cameras. |
 | [`streamProof`](../src/plugins/streamProof) | **StreamProof** | Hides messages, links, images, DMs, but not the screen share/voice grid. Toggle via chat bar button. |
 | [`sunMeet`](../src/plugins/sunMeet) | **SunMeet** | Find shared call times across up to five cities and insert a local-time invitation into your draft. |
 | [`sunnycordToolbox`](../src/plugins/sunnycordToolbox) | **SunnycordToolbox** | Adds the Sunnycord Control Center to the title bar |
 | [`sunsetGlow`](../src/plugins/sunsetGlow) | **SunsetGlow** | Warms Discord's colors in the evening, like a night light, so the screen is easier on your eyes before sleep |
+| [`sunVisits`](../src/plugins/sunVisits) | **SunVisits** | Now and then a little sun flips along the bottom of Discord. Click it to catch it |
 | [`superReactionTweaks`](../src/plugins/superReactionTweaks) | **SuperReactionTweaks** | Customize the limit of Super Reactions playing at once, and super react by default |
 | [`surfaceTranslate`](../src/plugins/surfaceTranslate) | **SurfaceTranslate** | Translate channel names, channel topics, and search result text. The text is sent to Google Translate. |
 | [`suspiciousLinks`](../src/plugins/suspiciousLinks) | **SuspiciousLinks** | Warns you under a message when a link in it only pretends to be a site like Discord or Steam: look-alike names, letters from other alphabets and links that hide where they go. Nothing is looked up online. |
+| [`tablePrinter`](../src/plugins/tablePrinter) | **TablePrinter** | Align tab-separated or pipe-separated columns in a monospace code block. |
 | [`textReplace`](../src/plugins/textReplace) | **TextReplace** | Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Sunnycord's Server |
 | [`textScreenshot`](../src/plugins/textScreenshot) | **TextScreenshot** | Send text as a screenshot of a Discord message with your profile |
 | [`themeAttributes`](../src/plugins/themeAttributes) | **ThemeAttributes** | Adds data attributes to various elements for theming purposes |
 | [`themeLibrary`](../src/plugins/themeLibrary) | **ThemeLibrary** | A library of themes for Sunnycord. |
 | [`themeStudio`](../src/plugins/themeStudio) | **ThemeStudio** | Design colors, corners and glass menus. Turn on SolarShift to blend your colors with Dawn, Dusk and Eclipse throughout the day. |
+| [`themeTokens`](../src/plugins/themeTokens) | **ThemeTokens** | Extract a deduplicated hex palette as reusable CSS custom properties. |
+| [`threadLocator`](../src/plugins/threadLocator) | **ThreadLocator** | Break down Discord message links into server, channel and message IDs offline. |
+| [`threadWeaver`](../src/plugins/threadWeaver) | **ThreadWeaver** | Split long announcements on word boundaries into numbered 270-character posts. |
 | [`tidalEmbeds`](../src/plugins/tidalEmbeds) | **TidalEmbeds** | Embeds TIDAL songs to make them playable in Discord. |
 | [`timezones`](../src/plugins/timezones) | **Timezones** | Shows the local time of users in profiles and message headers |
 | [`title`](../src/plugins/title) | **Title** | Replaces the window title prefix |
@@ -796,7 +897,9 @@ Type packages published for plugin authors.
 | [`triviaAI`](../src/plugins/triviaAI) | **TriviaAI** | A plugin that helps you answer trivia questions using AI. |
 | [`typingIndicator`](../src/plugins/typingIndicator) | **TypingIndicator** | Adds an indicator if someone is typing on a channel. |
 | [`typingTweaks`](../src/plugins/typingTweaks) | **TypingTweaks** | Show avatars and role colours in the typing indicator |
+| [`unicodeLens`](../src/plugins/unicodeLens) | **UnicodeLens** | Show the Unicode code points in each visible grapheme, including emoji sequences. |
 | [`unindent`](../src/plugins/unindent) | **Unindent** | Trims leading indentation from codeblocks |
+| [`unitBoard`](../src/plugins/unitBoard) | **UnitBoard** | Compare byte counts in decimal MB and binary MiB side by side. |
 | [`unitConverter`](../src/plugins/unitConverter) | **UnitConverter** | Converts metric units to Imperal units and vice versa |
 | [`universalMention`](../src/plugins/universalMention) | **UniversalMention** | Mention any user, regardless of channel access. |
 | [`UniversalVolume`](../src/plugins/UniversalVolume) | **UniversalVolume** | Sets everyone in your voice channel to the same volume, and keeps new people who join at that level too. |
@@ -816,6 +919,7 @@ Type packages published for plugin authors.
 | [`vcDoubleClick`](../src/plugins/vcDoubleClick) | **VoiceChatDoubleClick** | Join voice chats via double click instead of single click |
 | [`vcNarrator`](../src/plugins/vcNarrator) | **VcNarrator** | Announces when users join, leave, or move voice channels via narrator |
 | [`vcPanelSettings`](../src/plugins/vcPanelSettings) | **VCPanelSettings** | Control voice settings right from the voice panel |
+| [`versionLadder`](../src/plugins/versionLadder) | **VersionLadder** | Sort three-part release numbers newest first and show the next patch version. |
 | [`vibeCheck`](../src/plugins/vibeCheck) | **VibeCheck** | Adds /vibe to drop a random vaporwave mood into chat. |
 | [`viewIcons`](../src/plugins/viewIcons) | **ViewIcons** | Makes avatars and banners in user profiles clickable, adds View/Copy/Save Icon and Banner entries in user, server and group channel context menus. |
 | [`viewRaw`](../src/plugins/viewRaw) | **ViewRaw** | Copy and view the raw content/data of any message, channel or guild |

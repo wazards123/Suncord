@@ -406,6 +406,13 @@ function PluginSettings() {
                 />
             </ErrorBoundary>
 
+            <div className={cl("tool-filter")}>
+                <button aria-pressed={search === "sunny tools"} onClick={() => setSearchValue({ value: search === "sunny tools" ? "" : "Sunny Tools", status: SearchStatus.ALL, tags: [] })}>
+                    ☀ Sunny Tools
+                </button>
+                <span>Enable a tool, then right-click a message or press Ctrl / ⌘ + Shift + .</span>
+            </div>
+
             <PluginStats
                 enabled={enabledCount}
                 total={sortedPlugins.length}

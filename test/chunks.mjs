@@ -13,6 +13,8 @@ import { createRequire } from "module";
 import { join } from "path";
 import { Script } from "vm";
 
+import { packTable, unpackTable } from "../scripts/build/module/packedTable.js";
+
 const ROOT = join(import.meta.dirname, "..");
 let failed = 0;
 function check(name, ok, detail = "") {
@@ -79,6 +81,11 @@ function checkRendererFile(name) {
     check("the chunk data adds up to the section", dataAt + bytes + 3 === dataEnd, { expected: dataEnd, got: dataAt + bytes + 3 });
 
     const names = Object.keys(plugins);
+    const registry = Array.from(script.matchAll(/"sc1:[A-Za-z0-9+/=]+"/g), match => unpackTable(JSON.parse(match[0])))
+        .flatMap(table => table.split(";").map(row => row.split("|")));
+    check("the compressed registry matches every chunk and default flag", registry.length === names.length && registry.every(([key, id, , flags]) =>
+        plugins[key]?.[0] === Number(id) && plugins[key][1] === (Number(flags) & 3)));
+    check("compressed UI text round trips", unpackTable(packTable("☀️ · è")) === "☀️ · è");
     check("lazy plugins are listed", names.length > 100, names.length);
     check("each lazy plugin has an entry chunk", names.every(name => ranges[plugins[name][0]]), names.filter(name => !ranges[plugins[name][0]]).slice(0, 5));
     check("plugins load with plugins that exist", names.every(name => (plugins[name][2] ?? []).every(other => other in plugins)));
@@ -88,7 +95,7 @@ function checkRendererFile(name) {
     const lastExports = n => {
         const module = { exports: {} };
         try {
-            context.SunnycordChunks[`c${n}`](null, module);
+            context.SunnycordChunks[`c${n}`](id => id === "table" ? unpackTable : undefined, module);
         } catch { }
         return module.exports;
     };

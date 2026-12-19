@@ -33,6 +33,7 @@ import { runInNewContext } from "vm";
 
 import { getPluginTarget } from "../utils.mjs";
 import { compareNames, createLazyPluginAnalyzer } from "./lazyPlugins.mjs";
+import { packTable } from "./module/packedTable.js";
 
 export { compareNames };
 
@@ -237,7 +238,7 @@ export const globPlugins = (kind, chunks) => ({
             /** @type {string[]} Lazy plugins of the chunked build since the last eager one, kept in directory order */
             const lazyRecords = [];
             const flushLazyRecords = () => {
-                if (lazyRecords.length) pluginsCode += `$lazyTable(${JSON.stringify(lazyRecords.join(";"))});\n`;
+                if (lazyRecords.length) pluginsCode += `$lazyTable(${JSON.stringify(packTable(lazyRecords.join(";")))});\n`;
                 lazyRecords.length = 0;
             };
             for (const dir of pluginDirs) {

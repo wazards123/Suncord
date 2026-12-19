@@ -397,3 +397,26 @@
     font-size: 13px;
     line-height: 1.5;
 }
+
+.vc-plugins-tool-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.vc-plugins-tool-filter button {
+    background: #422917;
+    color: #ffd58a;
+    border-radius: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.vc-plugins-tool-filter button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    background: #ffc574;
+    color: #251307;
+}

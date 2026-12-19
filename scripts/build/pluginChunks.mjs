@@ -21,6 +21,7 @@ import { readFile, writeFile } from "fs/promises";
 import { relative, resolve } from "path";
 
 import { compareNames } from "./lazyPlugins.mjs";
+import { packTable } from "./module/packedTable.js";
 
 // Must match CHUNKS_MARKER in src/shared/pluginChunks.ts
 const CHUNKS_MARKER = "\n/*sunnycord-chunks ";
@@ -317,17 +318,14 @@ export async function buildChunkedRenderer(cfg, pluginsFor, chunkPlugins) {
             .map(i => /** @type {number} */ (idOf.get(resolve(i.path))));
     }
 
-    // The list's view of every lazy plugin. Parsed from a string, which is faster than an object literal this size.
-    // Characters past Latin-1 are escaped like everywhere else in renderer.js
-    const manifest = JSON.stringify(JSON.stringify(Object.fromEntries(lazy.map(p => [p.name, p.info]))))
-        .replace(/[^\0-\xff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
-    texts[manifestId] = escapeChunk(`SunnycordChunks.c${manifestId}=function(require,module){module.exports=JSON.parse(${manifest})};\n`);
-    deps[manifestId] = [];
-
-    const screenCss = Object.fromEntries(Object.entries(state.screenCss ?? {}).sort(([a], [b]) => compareNames(a, b)));
-    const screens = JSON.stringify(JSON.stringify(screenCss)).replace(/[^\0-\xff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
-    texts[screenId] = escapeChunk(`SunnycordChunks.c${screenId}=function(require,module){module.exports=JSON.parse(${screens})};\n`);
-    deps[screenId] = [];
+    // Only inflate these tables when the user opens a screen that needs them.
+    const addTable = (/** @type {number} */ id, /** @type {object} */ data) => {
+        const payload = JSON.stringify(packTable(JSON.stringify(data)));
+        texts[id] = escapeChunk(`SunnycordChunks.c${id}=function(require,module){module.exports=JSON.parse(require("table")(${payload}))};\n`);
+        deps[id] = [];
+    };
+    addTable(manifestId, Object.fromEntries(lazy.map(p => [p.name, p.info])));
+    addTable(screenId, Object.fromEntries(Object.entries(state.screenCss ?? {}).sort(([a], [b]) => compareNames(a, b))));
 
     // What the preload needs to pick the chunks of the plugins that are on. loadsWith names plugin folders
     const lazyByFolder = new Map(lazy.map(p => [p.folderName, p.name]));

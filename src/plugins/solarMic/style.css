@@ -1,0 +1,57 @@
+.sc-mic {
+    display: grid;
+    gap: 10px;
+    padding: 8px 0 18px;
+    color: var(--text-default);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.sc-mic label {
+    display: grid;
+    grid-template-columns: 74px 1fr 54px;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sc-mic input {
+    accent-color: #ffab4a;
+    min-width: 0;
+}
+
+.sc-mic-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sc-mic select, .sc-mic button, .sc-mic-live {
+    background: #312114;
+    color: #ffe6bc;
+    border-radius: 10px;
+    padding: 9px;
+    cursor: pointer;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sc-mic button[aria-pressed="true"], .sc-mic button:hover {
+    background: #ffbf66;
+    color: #241306;
+}
+
+.sc-mic :disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sc-mic-live {
+    position: fixed;
+    bottom: 60px;
+    right: 18px;
+    z-index: 2147483647;
+    background: #94233a;
+    color: white;
+    border: 2px solid white;
+    font-weight: 700;
+}

@@ -11,6 +11,7 @@ Automated tests run by `pnpm test`.
 | [`security.mjs`](security.mjs) | Attacks the main-process code from outside to test its defenses. |
 | [`sharing.mjs`](sharing.mjs) | Tests what shared custom profiles may contain. |
 | [`sunnycord.mjs`](sunnycord.mjs) | Checks SunMeet, SolarShift, BetterTimeMention and muted server activity badges. |
+| [`sunnyPack.mjs`](sunnyPack.mjs) | Checks 98 tool examples, lifecycle, audio defaults and optional offline audio rendering. |
 | [`ui.mjs`](ui.mjs) | Tests the logic behind Sunnycord's settings screens. |
 | [`webpack.mjs`](webpack.mjs) | Tests the module export capture against real Discord patterns. |
 | [`wrapMethod.mjs`](wrapMethod.mjs) | Tests that plugins wrapping the same method don't break each other. |

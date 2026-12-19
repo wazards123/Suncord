@@ -1,0 +1,53 @@
+.sc-tools {
+    display: grid;
+    gap: 10px;
+    color: var(--text-default);
+    padding-bottom: 12px;
+    font-size: 14px;
+}
+
+.sc-tools :is(input, select, textarea, button) {
+    padding: 10px 12px;
+    color: inherit;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--background-base-low);
+    min-width: 0;
+    font: inherit;
+}
+
+.sc-tools textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.45;
+}
+
+.sc-tools textarea[readonly] {
+    border-left: 3px solid #ffb84c;
+}
+
+.sc-tools > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sc-tools button {
+    cursor: pointer;
+}
+
+.sc-tools button:first-child {
+    background: #ffbf66;
+    color: #281500;
+    font-weight: 600;
+}
+
+.sc-tools button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sc-tools :focus-visible {
+    outline: 2px solid #ffb84c;
+}

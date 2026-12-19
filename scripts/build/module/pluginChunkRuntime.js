@@ -1,4 +1,6 @@
 
+import { unpackTable } from "../scripts/build/module/packedTable.js";
+
 // Appended to the generated ~plugins module of the desktop build, where the code of lazy plugins is kept outside the
 // script (see scripts/build/pluginChunks.mjs). Each piece of that code is a chunk: a function the preload defines on
 // window.SunnycordChunks, taking (require, module, exports). The preload defines the chunks of the plugins that are on
@@ -51,7 +53,7 @@ function $selfModule() {
  * default), 2 (required) and 4 (user plugin), and the lists are separated by ",".
  */
 function $lazyTable(table) {
-    for (const record of table.split(";")) {
+    for (const record of unpackTable(table).split(";")) {
         const [name, chunk, folder, flags = 0, migratesFrom, loadsWith] = record.split("|");
         const meta = $meta[name] = {
             folderName: folder || name[0].toLowerCase() + name.slice(1),
@@ -75,6 +77,7 @@ function $fetchChunks(ids) {
 }
 
 function $chunkRequire(id) {
+    if (id === "table") return unpackTable;
     if (id[0] === "k") {
         const n = +id.slice(1);
         return $coreExports[n] ??= $coreModules[n]();
