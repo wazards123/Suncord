@@ -463,6 +463,22 @@ export const DiagnosticsTabIcon = pixelIcon([
     </>
 )));
 
+// Heart, for the Donate tab
+export const DonateTabIcon = pixelIcon([
+    "..........",
+    ".##....##.",
+    "####..####",
+    "##########",
+    "##########",
+    ".########.",
+    "..######..",
+    "...####...",
+    "....##....",
+    ".........."
+], filled(() => (
+    <path d="M12 20.5s-8.5-5.2-8.5-11.1A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.8c0 5.9-8.5 11.1-8.5 11.1Z" />
+)));
+
 // Bandage, for the Patch Helper tab
 export const PatchHelperTabIcon = pixelIcon([
     ".......++.",

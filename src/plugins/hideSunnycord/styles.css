@@ -1,0 +1,4 @@
+/* Sunnycord's section in Discord's settings sidebar, while F8 has Sunnycord hidden */
+.ec-sunnycord-hidden li[class*="section_"]:has([data-ec-side]) {
+    display: none;
+}

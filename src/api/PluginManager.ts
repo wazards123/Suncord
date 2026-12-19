@@ -186,6 +186,28 @@ export function startDependenciesRecursive(p: Plugin) {
     return { restartNeeded, failures };
 }
 
+/**
+ * Turning a plugin off also turns off the hidden APIs it alone switched on, so they don't stay on for nothing.
+ * One with patches keeps running until Discord restarts; startup turns back on any API still needed
+ */
+export function releaseDependencies(p: Plugin) {
+    // Only loaded plugins are looked at: every enabled one is loaded at startup, and reading the rest would load them
+    const usedByOthers = (api: string) => Object.keys(PluginMeta).some(name => {
+        if (name === p.name || name === api || !isPluginLoaded(name) || !isPluginEnabled(name)) return false;
+        const other = Plugins[name];
+        return [...other.dependencies ?? [], ...implicitApis(other)].includes(api);
+    });
+
+    for (const d of new Set([...p.dependencies ?? [], ...implicitApis(p)])) {
+        const dep = Plugins[d];
+        // Only the APIs people can't switch themselves: a listed plugin may be on by choice
+        if (!dep || !d.endsWith("API") || isListedPlugin(dep) || getPluginFlag(d, "required") || usedByOthers(d)) continue;
+
+        Settings.plugins[d].enabled = false;
+        if (!dep.patches?.length && dep.started && stopPlugin(dep)) dep.isDependency = false;
+    }
+}
+
 export function subscribePluginFluxEvents(p: Plugin, fluxDispatcher: typeof FluxDispatcher) {
     if (p.flux && !subscribedFluxEventsPlugins.has(p.name) && (!IS_REPORTER || isReporterTestable(p, ReporterTestable.FluxEvents))) {
         subscribedFluxEventsPlugins.add(p.name);

@@ -20,6 +20,8 @@ export function setSunnycordHidden(hidden: boolean) {
     if (isHidden === hidden) return;
 
     isHidden = hidden;
+    // For what only CSS can reach, like the settings sidebar Discord keeps after building it
+    document.documentElement.classList.toggle("ec-sunnycord-hidden", hidden);
     listeners.forEach(cb => cb());
 }
 

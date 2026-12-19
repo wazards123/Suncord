@@ -4,9 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import "./styles.css";
+
 import { migratePluginSettings } from "@api/Settings";
 import { getIsSunnycordHidden, setSunnycordHidden } from "@api/SunnycordVisibility";
 import { Devs } from "@utils/constants";
+import { closeAllModals } from "@utils/modal";
 import definePlugin from "@utils/types";
 
 migratePluginSettings("HideSunnycord", "HideSuncord");
@@ -29,7 +32,11 @@ export default definePlugin({
     _onKeyDown(e: KeyboardEvent) {
         if (e.key === "F8" && !e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
             e.preventDefault();
-            setSunnycordHidden(!getIsSunnycordHidden());
+            const hide = !getIsSunnycordHidden();
+            setSunnycordHidden(hide);
+            // Discord keeps the settings sidebar it built, so styles.css hides Sunnycord's section; a Sunnycord page
+            // left open would still show, so settings close then
+            if (hide && document.querySelector("[data-ec-side] [aria-current=page]")) closeAllModals();
         }
     }
 });

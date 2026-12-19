@@ -7,7 +7,7 @@
 import { showNotice } from "@api/Notices";
 import { getEnabledConflicts } from "@api/PluginConflicts";
 import { getPatchProblemCount } from "@api/PluginHealth";
-import { isPluginEnabled, pluginRequiresRestart, plugins, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
+import { isPluginEnabled, pluginRequiresRestart, plugins, releaseDependencies, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { IS_SAFE_MODE } from "@api/SafeMode";
 import { Settings, useSettings } from "@api/Settings";
 import { CogWheel, InfoIcon } from "@components/Icons";
@@ -167,6 +167,7 @@ function Card({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, i
         // if the plugin requires a restart, don't use stopPlugin/startPlugin. Wait for restart to apply changes.
         if (pluginRequiresRestart(target)) {
             settings.enabled = !wasEnabled;
+            if (wasEnabled) releaseDependencies(target);
             onRestartNeeded(plugin.name, "enabled");
             return;
         }
@@ -174,6 +175,7 @@ function Card({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, i
         // If the plugin is enabled, but hasn't been started, then we can just toggle it off.
         if (wasEnabled && !target.started) {
             settings.enabled = !wasEnabled;
+            if (wasEnabled) releaseDependencies(target);
             onRestartNeeded(plugin.name, "enabled");
             return;
         }
@@ -193,6 +195,7 @@ function Card({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, i
 
         // Already started or stopped, no restart needed
         settings.enabled = !wasEnabled;
+        if (wasEnabled) releaseDependencies(target);
     }
 
     return (

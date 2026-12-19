@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
+import { pluginRequiresRestart, releaseDependencies, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { getChosenPlugins, IS_SAFE_MODE, isChoosablePlugin } from "@api/SafeMode";
 import { PluginProfile, Settings } from "@api/Settings";
 import { takeSnapshot } from "@api/SettingsSnapshots";
@@ -159,6 +159,7 @@ function turnOff(name: string, result: ApplyResult) {
     } else if (plugin.started && !stopPlugin(plugin)) {
         result.restartNeeded = true;
     }
+    releaseDependencies(plugin);
 }
 
 /**

@@ -1,0 +1,37 @@
+.ec-donate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+    border-left: 3px solid var(--brand-500, #ff8a1f);
+    border-radius: 12px;
+    background: var(--background-secondary, rgb(0 0 0 / 15%));
+}
+
+.ec-donate-label {
+    margin-top: 8px;
+}
+
+.ec-donate-address-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.ec-donate-address {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--background-tertiary, rgb(0 0 0 / 30%));
+    color: var(--text-normal);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.ec-donate-note {
+    color: var(--text-muted);
+    font-size: 13px;
+}

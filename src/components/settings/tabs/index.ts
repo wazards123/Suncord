@@ -8,6 +8,7 @@ import "./styles.css?screen";
 
 export * from "./BaseTab";
 export { default as DiagnosticsTab } from "./diagnostics";
+export { default as DonateTab } from "./donate";
 export { default as PatchHelperTab } from "./patchHelper";
 export { default as PluginsTab } from "./plugins";
 export { openContributorModal } from "./plugins/ContributorModal";

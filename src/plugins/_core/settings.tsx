@@ -7,8 +7,8 @@
 import { definePluginSettings } from "@api/Settings";
 import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import { PlaceholderIcon } from "@components/Icons";
-import { BackupAndRestoreTab, DiagnosticsTab, PatchHelperTab, PluginsTab, SunnycordTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
-import { BackupTabIcon, DiagnosticsTabIcon, PatchHelperTabIcon, PluginsTabIcon, SunnycordLogoIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SunnycordIcons";
+import { BackupAndRestoreTab, DiagnosticsTab, DonateTab, PatchHelperTab, PluginsTab, SunnycordTab, ThemesTab, UpdaterTab } from "@components/settings/tabs";
+import { BackupTabIcon, DiagnosticsTabIcon, DonateTabIcon, PatchHelperTabIcon, PluginsTabIcon, SunnycordLogoIcon, ThemesTabIcon, UpdaterTabIcon } from "@components/SunnycordIcons";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
 import { t } from "@utils/i18n";
@@ -199,8 +199,9 @@ export default definePlugin({
         if (originalLayoutBuilder.key !== "$Root") return layout;
         if (!Array.isArray(layout)) return layout;
 
+        // Discord may hand back the same array, with the section still in it from before F8
+        if (getIsSunnycordHidden()) return layout.filter(s => s?.key !== "sunnycord_section");
         if (layout.some(s => s?.key === "sunnycord_section")) return layout;
-        if (getIsSunnycordHidden()) return layout;
 
         const { buildEntry } = this;
 
@@ -251,6 +252,12 @@ export default definePlugin({
                 Icon: PatchHelperTabIcon
             }),
             ...this.customEntries.map(buildEntry),
+            buildEntry({
+                key: "sunnycord_donate",
+                title: "Donate",
+                Component: DonateTab,
+                Icon: DonateTabIcon
+            }),
             // TODO: Remove deprecated customSections in a future update
             ...this.customSections.map((func, i) => {
                 const { section, element, label } = func(FallbackSectionTypes);
