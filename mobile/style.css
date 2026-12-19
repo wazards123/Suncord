@@ -21,3 +21,5 @@ footer{text-align:center;margin:32px 0 8px;line-height:1.9}a{color:var(--gold)}
 label{font-weight:700;display:block}label+button{margin-left:auto}label+textarea{margin-top:10px}
 textarea{resize:vertical}#output{background:#191620}#status{color:var(--gold)}dialog{width:min(90%,420px);padding:24px}dialog p{margin:18px 0}dialog::backdrop{background:#080310cc}
 @media(max-width:380px){header button{font-size:12px;padding:6px}.sun{right:-70px}.row button{padding:8px}}
+
+#next{flex:1;min-width:120px;max-width:100%;padding:10px;border-radius:12px;background:#282135;color:#fff4e8;font:inherit;border:1px solid var(--line)}

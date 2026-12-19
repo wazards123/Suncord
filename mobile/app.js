@@ -60,12 +60,18 @@ function update(){
     el("copy").disabled=el("share").disabled=el("reuse").disabled=!!msg||!result;
     if(result.length>8000)el("reuse").disabled=true;
     el("undo").disabled=!stack.length;
+    el("chain").disabled=el("reuse").disabled;
 }
 function replace(v){
     stack=[...stack.slice(-9),el("input").value];
     el("input").value=v;
     update();
 }
+let transfer=null;
+el("chain").onclick=()=>{
+    transfer={name:el("next").value,value:el("output").value};
+    location.hash=transfer.name;
+};
 function route(){
     current=catalog.find(t=>t.name===location.hash.slice(1));
     el("library").hidden=!!current;
@@ -76,7 +82,9 @@ function route(){
     el("group").textContent=group(current);
     el("description").textContent=current.description;
     stack=[];
-    el("input").value="";
+    el("next").replaceChildren(...catalog.filter(t=>t!==current).map(t=>new Option(title(t),t.name)));
+    el("input").value=transfer?.name===current.name?transfer.value:"";
+    transfer=null;
     el("input").placeholder=current.example;
     update();
     scrollTo(0,0);
