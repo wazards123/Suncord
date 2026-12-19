@@ -5,10 +5,16 @@
  */
 
 import { definePluginSettings, Settings } from "@api/Settings";
+import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
+import { UserStore } from "@webpack/common";
+
+import { showGreeting } from "./welcome";
 
 const settings = definePluginSettings({
+    welcome: { type: OptionType.BOOLEAN, description: "Show Welcome Guest when Discord opens", default: true },
+    welcomeVolume: { type: OptionType.SLIDER, description: "Welcome chime volume (0 turns sound off)", markers: [0, 10, 20, 35, 50, 75, 100], default: 40 },
     volume: { type: OptionType.SLIDER, description: "Click volume (0 turns sound off)", markers: [0, 10, 20, 35, 50, 75, 100], default: 25 },
     tone: { type: OptionType.SELECT, description: "Click sound", options: [
         { label: "Glass", value: 880, default: true },
@@ -21,6 +27,20 @@ const settings = definePluginSettings({
         { label: "None", value: "off" }
     ] }
 });
+
+let greeted = false;
+let dismiss: (() => void) | undefined;
+
+function greet() {
+    if (greeted || IS_REPORTER || !UserStore.getCurrentUser()) return;
+    if (document.hidden) {
+        document.addEventListener("visibilitychange", greet, { once: true });
+        return;
+    }
+    greeted = true;
+    if (!settings.store.welcome || getIsSunnycordHidden() || document.querySelector(".ec-welcome-root")) return;
+    dismiss = showGreeting(settings.store.welcomeVolume, Settings.welcomePending);
+}
 
 let audio: AudioContext | undefined;
 let last = -Infinity;
@@ -79,11 +99,20 @@ export default definePlugin({
     tags: ["Appearance", "Customisation"],
     enabledByDefault: true,
     settings,
+    flux: {
+        CONNECTION_OPEN() {
+            greet();
+        }
+    },
     start() {
+        greet();
         document.addEventListener("click", feedback, true);
         document.addEventListener("auxclick", feedback, true);
     },
     stop() {
+        document.removeEventListener("visibilitychange", greet);
+        dismiss?.();
+        dismiss = undefined;
         document.removeEventListener("click", feedback, true);
         document.removeEventListener("auxclick", feedback, true);
         rings.forEach(r => r.remove());

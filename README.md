@@ -26,6 +26,10 @@ A warm, fast client mod for Discord: 590 plugins, sunny themes and a brand-new s
 | 🔒 **Private** | No telemetry, no analytics, no account. Settings stay on your PC. |
 | ⚡ **Light** | Plugins load only when you turn them on. Discord keeps its own updates. |
 
+## New in 1.1.1
+
+**Welcome Guest** appears once per launch with the Sunnycord sun, sparkling orbits, a short chime and the **Made by Suxt** credit. Press Esc to dismiss. Under Settings → Plugins → SolarFeedback, turn off the greeting or set its volume to zero independently of click sounds. The animation respects reduced motion.
+
 ## New in 1.1.0 · 100 new plugins
 
 **SolarMic** adds a five-band equalizer to the lower microphone controls. It starts flat and never opens a microphone on launch. Use headphones for the 12-second monitor. For desktop calls, select your physical microphone, choose an installed virtual cable, start live routing and select the cable output in Discord. The monitor alone does not affect calls. The red stop button ends the route and closes the microphone. Muting in Discord alone does not close it.

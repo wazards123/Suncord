@@ -1,0 +1,145 @@
+.sc-arrival {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483645;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, #291323d9, #100e1ad4);
+    backdrop-filter: blur(7px);
+    animation: sc-arrival-in 200ms both, sc-arrival-out 340ms 2420ms forwards;
+}
+
+.sc-arrival-short {
+    animation-delay: 0ms, 1480ms;
+}
+
+.sc-arrival > div {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(540px, 92vw);
+    padding: 28px 0 42px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 33%, #914221 0%, #492434 37%, transparent 72%),
+        linear-gradient(155deg, #281c33, #161321);
+    border-radius: 36px;
+    border: 1px solid #ffc6804d;
+    box-shadow: 0 24px 96px #0e081980, inset 0 1px #ffdead26;
+    font: 800 min(8.9vw, 52px)/1.14 "Segoe UI", sans-serif;
+    letter-spacing: -.05em;
+    color: #fff7ed;
+    animation: sc-arrival-rise 540ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.sc-arrival-sky {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(320px, 85%);
+    height: min(160px, 30vh);
+    margin: 0 auto 12px;
+}
+
+.sc-arrival-sky::before,
+.sc-arrival-sky::after {
+    content: "";
+    position: absolute;
+    width: 84%;
+    height: 45%;
+    border: 1px solid #ffc16a59;
+    border-radius: 50%;
+    transform: rotate(-14deg);
+    animation: sc-arrival-orbit 1.15s ease-out both;
+}
+
+.sc-arrival-sky::after {
+    width: 68%;
+    height: 83%;
+    border-color: #ffcd8b24;
+    transform: rotate(16deg);
+}
+
+.sc-arrival canvas {
+    width: min(119px, 22vh);
+    image-rendering: pixelated;
+    z-index: 1;
+    filter: drop-shadow(0 0 22px #ff8a37a6);
+    animation: sc-arrival-rise 700ms cubic-bezier(.17, 1.45, .34, 1) both;
+}
+
+.sc-arrival i {
+    position: absolute;
+    aspect-ratio: 1;
+    background: #ffe4a8;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: sc-arrival-star 1.3s ease-in-out infinite alternate both;
+}
+
+.sc-arrival b {
+    color: #ffcd73;
+    font-weight: inherit;
+}
+
+.sc-arrival-sky + div {
+    animation: sc-arrival-rise 480ms 120ms both;
+}
+
+.sc-arrival > div > div:last-child {
+    color: #f7d8c0;
+    font-size: clamp(18px, 4vw, 23px);
+    font-weight: 600;
+    letter-spacing: .01em;
+    margin-top: 14px;
+    animation: sc-arrival-rise 420ms 330ms both;
+}
+
+@keyframes sc-arrival-in {
+    from { opacity: 0; }
+}
+
+@keyframes sc-arrival-out {
+    to { opacity: 0; }
+}
+
+@keyframes sc-arrival-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.93);
+    }
+}
+
+@keyframes sc-arrival-orbit {
+    from {
+        opacity: 0;
+        transform: rotate(-44deg) scale(.6);
+    }
+}
+
+@keyframes sc-arrival-star {
+    from {
+        opacity: .25;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-arrival,
+    .sc-arrival *,
+    .sc-arrival *::before,
+    .sc-arrival *::after {
+        animation: none !important;
+    }
+}
+
+.reduce-motion .sc-arrival,
+.reduce-motion .sc-arrival *,
+.reduce-motion .sc-arrival *::before,
+.reduce-motion .sc-arrival *::after {
+    animation: none !important;
+}

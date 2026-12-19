@@ -119,17 +119,21 @@ const { outputFiles } = await esbuild.build({
             export { default as mic } from "./src/plugins/solarMic";
             export { default as feedback, clickTone } from "./src/plugins/solarFeedback";
             export * from "./src/plugins/solarMic/engine";
-            export { menus } from "@api/ContextMenu";
+            export { chime, showGreeting } from "./src/plugins/solarFeedback/welcome";
+            export { menus, UserStore } from "@api/ContextMenu";
         `,
         resolveDir: root
     },
+    define: { IS_REPORTER: "false" },
     write: false, format: "iife", globalName: "SunnyPack", platform: "browser", bundle: true,
     plugins: [{
         name: "discord-test-stubs",
         setup(build) {
-            build.onResolve({ filter: /^(?:@api\/|@components\/|@webpack\/|@utils\/(constants|types|discord)$)|\.css/ }, ({ path }) => ({ path: "discord", namespace: "mock" }));
+            build.onResolve({ filter: /^(?:@api\/|@components\/|@webpack\/|@utils\/(constants|types|discord|css|misc)$)|\.css/ }, ({ path }) => path === "@components/settings/SpecialCard" ? undefined : ({ path: "discord", namespace: "mock" }));
             build.onLoad({ filter: /.*/, namespace: "mock" }, () => ({
                 contents: `
+                    export const classNameFactory = () => () => "", classes = () => "", onHiddenChange = () => () => {};
+                    export const UserStore = { getCurrentUser: () => null };
                     export const Settings = {}, menus = new Set(), Devs = {}, OptionType = {}, Menu = {};
                     export const addContextMenuPatch = (_, fn) => menus.add(fn);
                     export const removeContextMenuPatch = (_, fn) => menus.delete(fn);
@@ -220,8 +224,12 @@ if (process.env.SUNNYCORD_AUDIO_BROWSER) test("Real Web Audio rendering and clic
             }
             pack.feedback.start();
             const muted = await peak(ctx => pack.clickTone(ctx, 360, 0, 1));
-            return { clicks, mic, muted };
+            const intro = await peak(ctx => pack.chime(ctx, 40));
+            const silent = await peak(ctx => pack.chime(ctx, 0));
+            return { clicks, mic, muted, intro, silent };
         });
+        assert.ok(measurements.intro > 0.01 && measurements.intro < 0.15);
+        assert.equal(measurements.silent, 0);
         assert.equal(measurements.muted, 0);
         assert.ok(measurements.clicks.every(v => v > 0.001 && v < 0.04));
         assert.ok(measurements.mic[0] > 0.98 && measurements.mic[1] < 0.8);
@@ -235,6 +243,18 @@ if (process.env.SUNNYCORD_AUDIO_BROWSER) test("Real Web Audio rendering and clic
         await new Promise(resolve => setTimeout(resolve, 50));
         await page.mouse.click(75, 75);
         assert.equal(await page.evaluate(() => document.body.querySelectorAll("span").length), 0);
+        await page.evaluate(() => window.SunnyPack.feedback.stop());
+        await page.evaluate(() => {
+            const { feedback } = window.SunnyPack;
+            window.SunnyPack.UserStore.getCurrentUser = () => ({});
+            feedback.start();
+            feedback.flux.CONNECTION_OPEN();
+        });
+        assert.equal(await page.$$eval(".sc-arrival", nodes => nodes.length), 1);
+        assert.equal(await page.$eval(".sc-arrival", node => node.innerText.includes("Welcome Guest") && node.innerText.includes("Made by Suxt")), true);
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => window.SunnyPack.feedback.flux.CONNECTION_OPEN());
+        assert.equal(await page.$(".sc-arrival"), null);
         await page.evaluate(() => window.SunnyPack.feedback.stop());
     } finally {
         await browser.close();
