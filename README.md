@@ -26,6 +26,15 @@ A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new 
 | 🔒 **Private** | No telemetry, no analytics, no account. Settings stay on your PC. |
 | ⚡ **Light** | Plugins load only when you turn them on. Discord keeps its own updates. |
 
+## New in 1.0.10
+
+- **SunMeet** · Enable it under Plugins, then use the sun clock in the main chat box. Choose up to five cities, set local hours and pick a call length. The planner checks the next 48 hours and flags any compromises. Picking a slot inserts Discord timestamps into your draft. Nothing is sent automatically.
+- **SolarShift** · Open Theme Studio and preview the 24-hour cycle with the slider. Switch it on for Eclipse at midnight, Dawn at 06:00, your own colors at noon and Dusk at 18:00. Switching it off restores your saved look. Share codes and CSS exports still use the base design.
+- **BetterTimeMention** · Try `1h 30m` or `Europe/Rome 16:00` in the time mention picker. Adapted from [Equicord](https://github.com/Equicord/Equicord/tree/5e7e680dd4dbfe865069a322565c50440948539d/src/equicordplugins/betterTimeMention) by creations.
+- **MutedServersActivityBadge** · Keep activity badges on muted servers while leaving notifications muted. Adapted from [Vencord](https://github.com/Vendicated/Vencord/tree/69557744dcd57933f60172bb725d8967eb2b1b9f/src/plugins/mutedServersActivityBadge) by NiNoX.
+
+Run `pnpm testSunnycord` for the focused tests. The two Discord patches are checked against sample module shapes. Live client compatibility still needs verification on each Discord build.
+
 ## 📥 Downloads
 
 | Platform | File | Notes |
@@ -74,7 +83,7 @@ pnpm inject
 | Folder | What's inside |
 |---|---|
 | [`src/`](src) | All of Sunnycord's code: plugin APIs, settings screens, the Electron main process and the webpack patcher |
-| [`src/plugins/`](src/plugins) | 485 plugins, one folder each |
+| [`src/plugins/`](src/plugins) | One folder per plugin |
 | [`installer/`](installer) | The Windows installer (C#/WPF) |
 | [`browser/`](browser) | The browser extension and userscript |
 | [`scripts/`](scripts) | Build, release and maintenance scripts |

@@ -16,6 +16,7 @@ import definePlugin, { OptionType, StartAt } from "@utils/types";
 
 import { ColorScale, DISCORD_DESIGN, DiscordScales, generateThemeCss, isSameDesign, PRESETS, ThemeDesign } from "./design";
 import { LookPreview } from "./LookPreview";
+import { localMinute, solarDesign } from "./solar";
 
 // Brush icon: the handle at low opacity, the bristles solid
 const ThemeStudioTabIcon = pixelIcon([
@@ -39,6 +40,10 @@ const ThemeStudioTabIcon = pixelIcon([
 const STYLE_ID = "ec-theme-studio";
 
 export const settings = definePluginSettings({
+    solarShift: {
+        type: OptionType.CUSTOM,
+        default: false as boolean
+    },
     design: {
         type: OptionType.CUSTOM,
         default: DISCORD_DESIGN as ThemeDesign
@@ -73,7 +78,22 @@ function readScales() {
 
 export const getThemeCss = (design: ThemeDesign) => generateThemeCss(design, readScales());
 
-export function applyDesign(design: ThemeDesign) {
+let clock: ReturnType<typeof setInterval> | undefined;
+const refreshDesign = () => applyDesign(settings.store.design);
+
+function syncClock() {
+    clearInterval(clock);
+    clock = settings.store.solarShift ? setInterval(refreshDesign, 60_000) : undefined;
+}
+
+export function setSolarShift(on: boolean, design: ThemeDesign) {
+    settings.store.solarShift = on;
+    syncClock();
+    applyDesign(design);
+}
+
+export function applyDesign(base: ThemeDesign) {
+    const design = settings.store.solarShift ? solarDesign(base, localMinute()) : base;
     // The default look needs no stylesheet, and no reading of Discord's colors at startup
     if (!style && isSameDesign(design, DISCORD_DESIGN)) return;
 
@@ -88,7 +108,7 @@ export function saveDesign(design: ThemeDesign) {
 
 export default definePlugin({
     name: "ThemeStudio",
-    description: "Design your own Discord colors, corners and glass menus without writing any code",
+    description: "Design colors, corners and glass menus. Turn on SolarShift to blend your colors with Dawn, Dusk and Eclipse throughout the day.",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.rootpoi],
     enabledByDefault: true,
@@ -112,12 +132,15 @@ export default definePlugin({
             Icon: ThemeStudioTabIcon
         });
 
-        applyDesign(settings.store.design);
+        syncClock();
+        refreshDesign();
         // Discord's styles can still be loading this early, and the background is worked out from them
-        if (!scales) window.addEventListener("load", () => applyDesign(settings.store.design), { once: true });
+        if (!scales) window.addEventListener("load", refreshDesign, { once: true });
     },
 
     stop() {
+        clearInterval(clock);
+        window.removeEventListener("load", refreshDesign);
         removeFromArray(SettingsPlugin.customEntries, entry => entry.key === "sunnycord_theme_studio");
         style?.remove();
         style = undefined;

@@ -26,6 +26,9 @@ export const Devs: Record<string, Dev> & {
     Ven: Dev;
     Vendicated: Dev;
 } = new Proxy({
+    creations: { name: "creations", id: 209830981060788225n },
+    NiNoX: { name: "NiNoX", id: 123435354958200833n },
+    Sunnycord: { name: "Sunnycord", id: 0n },
     ewlle: { name: "ewlle", id: 1097880625513496586n },
     rootpoi: { name: "rootpoi", id: 1390609041897554050n },
     kraethis: { name: "kraethis", id: 904384828143706164n },

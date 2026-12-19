@@ -1,0 +1,65 @@
+.sc-meet {
+    display: grid;
+    gap: 10px;
+    color: var(--text-default);
+    font-size: 14px;
+    padding-bottom: 12px;
+}
+
+.sc-meet-row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto auto auto 30px;
+    gap: 6px;
+}
+
+.sc-meet-tools {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.sc-meet select,
+.sc-meet button {
+    min-width: 0;
+    padding: 7px;
+    color: inherit;
+    background: var(--background-base-low);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sc-meet option {
+    background: var(--background-base-low);
+    color: var(--text-default);
+}
+
+.sc-meet button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sc-meet .sc-meet-slot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+    gap: 8px;
+    text-align: left;
+    padding: 12px;
+    border-inline-start: 3px solid var(--ec-ice, #ffd27a);
+}
+
+.sc-meet-slot b {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.sc-meet-slot [data-outside="true"] {
+    color: var(--text-feedback-warning, #ffc266);
+}
+
+.sc-meet button:hover:not(:disabled),
+.sc-meet :focus-visible {
+    outline: 2px solid var(--ec-ice, #ffd27a);
+}

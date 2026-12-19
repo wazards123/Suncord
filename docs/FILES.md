@@ -345,6 +345,7 @@ Automated tests run by `pnpm test`.
 | [`rules.mjs`](../test/rules.mjs) | Checks each custom lint rule still catches its mistake. |
 | [`security.mjs`](../test/security.mjs) | Attacks the main-process code from outside to test its defenses. |
 | [`sharing.mjs`](../test/sharing.mjs) | Tests what shared custom profiles may contain. |
+| [`sunnycord.mjs`](../test/sunnycord.mjs) | Checks SunMeet, SolarShift, BetterTimeMention and muted server activity badges. |
 | [`ui.mjs`](../test/ui.mjs) | Tests the logic behind Sunnycord's settings screens. |
 | [`webpack.mjs`](../test/webpack.mjs) | Tests the module export capture against real Discord patterns. |
 | [`wrapMethod.mjs`](../test/wrapMethod.mjs) | Tests that plugins wrapping the same method don't break each other. |
@@ -360,7 +361,7 @@ Type packages published for plugin authors.
 
 ## Plugins
 
-485 plugins, one folder each in `src/plugins/`.
+490 plugins, one folder each in `src/plugins/`.
 
 | Folder | Plugin | What it does |
 |---|---|---|
@@ -409,6 +410,7 @@ Type packages published for plugin authors.
 | [`betterScreenShare.discordDesktop`](../src/plugins/betterScreenShare.discordDesktop) | **BetterScreenShare** | Unlock higher stream bitrates, custom frame rates, and resolutions for screen share on Discord Desktop, without requiring Nitro. |
 | [`betterSessions`](../src/plugins/betterSessions) | **BetterSessions** | Enhances the sessions (devices) menu. Allows you to view exact timestamps, give each session a custom name, and receive notifications about new sessions. |
 | [`betterSettings`](../src/plugins/betterSettings) | **BetterSettings** | Enhances your settings-menu-opening experience |
+| [`betterTimeMention`](../src/plugins/betterTimeMention) | **BetterTimeMention** | Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00. |
 | [`betterUploadButton`](../src/plugins/betterUploadButton) | **BetterUploadButton** | Upload with a single click, open menu with right click |
 | [`biggerStreamPreview`](../src/plugins/biggerStreamPreview) | **BiggerStreamPreview** | Lets you enlarge stream previews |
 | [`blockKeywords`](../src/plugins/blockKeywords) | **BlockKeywords** | Blocks messages containing specific user-defined keywords, as if the user sending them was blocked. |
@@ -416,6 +418,7 @@ Type packages published for plugin authors.
 | [`blurNsfw`](../src/plugins/blurNsfw) | **BlurNSFW** | Blur attachments in NSFW channels until hovered |
 | [`boldText`](../src/plugins/boldText) | **BoldText** | /bold turns your message into 𝐮𝐧𝐢𝐜𝐨𝐝𝐞 bold (works where markdown can't). |
 | [`Bookmarks`](../src/plugins/Bookmarks) | **Bookmarks** | Privately bookmark messages (beyond Discord's 50-pin limit) with a hover button, then view and jump to them from the Sunnycord Toolbox in the title bar. |
+| [`breakReminder`](../src/plugins/breakReminder) | **BreakReminder** | Reminds you to take a short break after a long stretch on Discord. Time away from Discord counts as a break |
 | [`bypassPinPrompt`](../src/plugins/bypassPinPrompt) | **BypassPinPrompt** | Bypass the pin prompt when using the pin functions |
 | [`bypassStatus`](../src/plugins/bypassStatus) | **BypassStatus** | Still get notifications from specific sources when in do not disturb mode. Right-click on users/channels/guilds to set them to bypass do not disturb mode. |
 | [`calculator`](../src/plugins/calculator) | **Calculator** | /calc does quick maths right in the chat box. |
@@ -621,6 +624,7 @@ Type packages published for plugin authors.
 | [`moyai`](../src/plugins/moyai) | **Moyai** | Plays a 🗿 sound effect whenever a moyai emoji is sent, reacted, or used as a voice effect in your current channel. |
 | [`musicControls`](../src/plugins/musicControls) | **MusicControls** | Music Controls and Lyrics for multiple services |
 | [`musicRichPresence`](../src/plugins/musicRichPresence) | **MusicRichPresence** | Rich Presence for Last.FM/Listenbrainz |
+| [`mutedServersActivityBadge`](../src/plugins/mutedServersActivityBadge) | **MutedServersActivityBadge** | Keeps activity badges visible on muted servers without turning notifications back on. |
 | [`mutualGroupDMs`](../src/plugins/mutualGroupDMs) | **MutualGroupDMs** | Shows mutual group dms in profiles |
 | [`mutualServerMembers`](../src/plugins/mutualServerMembers) | **MutualServerMembers** | Compare two servers you're in and see which members are in both. Right-click a server, use dropdowns, or enter IDs manually. |
 | [`neonGlow`](../src/plugins/neonGlow) | **NeonGlow** | Adds a neon glow to avatars, links and buttons when you hover them. |
@@ -771,7 +775,9 @@ Type packages published for plugin authors.
 | [`streamerShield`](../src/plugins/streamerShield) | **StreamerShield** | Blurs your DM list while Streamer Mode is on, and can turn Streamer Mode on when you share your screen |
 | [`streamingCodecDisabler`](../src/plugins/streamingCodecDisabler) | **StreamingCodecDisabler** | Disable video codecs of your choice for streaming and cameras. |
 | [`streamProof`](../src/plugins/streamProof) | **StreamProof** | Hides messages, links, images, DMs, but not the screen share/voice grid. Toggle via chat bar button. |
+| [`sunMeet`](../src/plugins/sunMeet) | **SunMeet** | Find shared call times across up to five cities and insert a local-time invitation into your draft. |
 | [`sunnycordToolbox`](../src/plugins/sunnycordToolbox) | **SunnycordToolbox** | Adds the Sunnycord Control Center to the title bar |
+| [`sunsetGlow`](../src/plugins/sunsetGlow) | **SunsetGlow** | Warms Discord's colors in the evening, like a night light, so the screen is easier on your eyes before sleep |
 | [`superReactionTweaks`](../src/plugins/superReactionTweaks) | **SuperReactionTweaks** | Customize the limit of Super Reactions playing at once, and super react by default |
 | [`surfaceTranslate`](../src/plugins/surfaceTranslate) | **SurfaceTranslate** | Translate channel names, channel topics, and search result text. The text is sent to Google Translate. |
 | [`suspiciousLinks`](../src/plugins/suspiciousLinks) | **SuspiciousLinks** | Warns you under a message when a link in it only pretends to be a site like Discord or Steam: look-alike names, letters from other alphabets and links that hide where they go. Nothing is looked up online. |
@@ -779,7 +785,7 @@ Type packages published for plugin authors.
 | [`textScreenshot`](../src/plugins/textScreenshot) | **TextScreenshot** | Send text as a screenshot of a Discord message with your profile |
 | [`themeAttributes`](../src/plugins/themeAttributes) | **ThemeAttributes** | Adds data attributes to various elements for theming purposes |
 | [`themeLibrary`](../src/plugins/themeLibrary) | **ThemeLibrary** | A library of themes for Sunnycord. |
-| [`themeStudio`](../src/plugins/themeStudio) | **ThemeStudio** | Design your own Discord colors, corners and glass menus without writing any code |
+| [`themeStudio`](../src/plugins/themeStudio) | **ThemeStudio** | Design colors, corners and glass menus. Turn on SolarShift to blend your colors with Dawn, Dusk and Eclipse throughout the day. |
 | [`tidalEmbeds`](../src/plugins/tidalEmbeds) | **TidalEmbeds** | Embeds TIDAL songs to make them playable in Discord. |
 | [`timezones`](../src/plugins/timezones) | **Timezones** | Shows the local time of users in profiles and message headers |
 | [`title`](../src/plugins/title) | **Title** | Replaces the window title prefix |

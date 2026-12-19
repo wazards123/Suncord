@@ -19,9 +19,10 @@ import { Margins } from "@utils/margins";
 import { saveFile } from "@utils/web";
 import { showToast, Slider, TextInput, Toasts, useMemo, useState } from "@webpack/common";
 
-import { applyDesign, getThemeCss, saveDesign, settings } from ".";
+import { applyDesign, getThemeCss, saveDesign, setSolarShift, settings } from ".";
 import { DISCORD_ACCENT, DISCORD_BACKGROUND, DISCORD_DESIGN, FONTS, fromShareCode, isSameDesign, normalizeDesign, PRESETS, randomDesign, ThemeDesign, toShareCode, toThemeFile } from "./design";
 import { LookPreview } from "./LookPreview";
+import { localMinute, solarDesign } from "./solar";
 
 const cl = classNameFactory("ec-studio-");
 
@@ -77,6 +78,34 @@ const COPIED = ["Theme copied to your clipboard", "Copied ☀️", "In your clip
 let copies = 0;
 // The sun comments after enough rolls
 const ROLLS_FOR_SUN = 10;
+
+function SolarShift({ design }: { design: ThemeDesign; }) {
+    const { t } = useI18n();
+    const { solarShift } = settings.use(["solarShift"]);
+    const [minute, setMinute] = useState(() => localMinute());
+    const time = [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, "0")).join(":");
+    const gradient = [0, 360, 720, 1080, 1440].map(m => solarDesign(design, m).accent).join(", ");
+
+    return (
+        <section className={cl("solar")}>
+            <FormSwitch
+                title="SolarShift"
+                description={t("Blend from Eclipse to Dawn, your colors at noon and Dusk at 18:00. Turn off to restore your saved colors.")}
+                value={solarShift}
+                onChange={on => setSolarShift(on, design)}
+                hideBorder
+            />
+            <div className={cl("solar-preview")}>
+                <LookPreview design={solarDesign(design, minute)} />
+                <label>
+                    {t("Preview")} · {time}
+                    <input type="range" min={0} max={1439} value={minute} aria-valuetext={time} style={{ background: `linear-gradient(90deg, ${gradient})` }} onChange={e => setMinute(Number(e.currentTarget.value))} />
+                </label>
+                <Button size="small" variant="secondary" onClick={() => setMinute(localMinute())}>{t("Now")}</Button>
+            </div>
+        </section>
+    );
+}
 
 function StudioTab() {
     const { t } = useI18n();
@@ -137,6 +166,8 @@ function StudioTab() {
                     </div>
                 </div>
             </div>
+
+            <SolarShift design={design} />
 
             <section className={Margins.bottom20}>
                 <HeadingSecondary>{t("Start from a look")}</HeadingSecondary>

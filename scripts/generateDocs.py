@@ -259,6 +259,7 @@ FILE_DESCRIPTIONS = {
     "test/rules.mjs": "Checks each custom lint rule still catches its mistake.",
     "test/security.mjs": "Attacks the main-process code from outside to test its defenses.",
     "test/sharing.mjs": "Tests what shared custom profiles may contain.",
+    "test/sunnycord.mjs": "Checks SunMeet, SolarShift, BetterTimeMention and muted server activity badges.",
     "test/ui.mjs": "Tests the logic behind Sunnycord's settings screens.",
     "test/webpack.mjs": "Tests the module export capture against real Discord patterns.",
     "test/wrapMethod.mjs": "Tests that plugins wrapping the same method don't break each other.",
