@@ -75,7 +75,7 @@ def banner() -> str:
                                       (700, 48, 4, .3), (560, 352, 4, .25), (1120, 210, 3, .3)))
     font = "font-family=\"'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif\""
     chips, x = "", 488
-    for label in ("480+ plugins", "Sunny themes", "Auto-updates"):
+    for label in ("590 plugins", "Sunny themes", "Auto-updates"):
         w = 26 + len(label) * 10.4
         chips += (f'<rect x="{x}" y="272" width="{w:.0f}" height="40" rx="20" fill="#FFD27A" fill-opacity=".08" stroke="#FFD27A" stroke-opacity=".35"/>'
                   f'<text x="{x + w / 2:.0f}" y="298" text-anchor="middle" {font} font-size="17" font-weight="600" fill="#FDF6EC">{label}</text>')

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Sunnycord: a smiling pixel sun next to the words Your Discord, in the sun. 480+ plugins, sunny themes, auto-updates">
+<img src="assets/banner.svg" width="100%" alt="Sunnycord: a smiling pixel sun next to the words Your Discord, in the sun. 590 plugins, sunny themes, auto-updates">
 
-A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new settings panel, right inside the app you already use.
+A warm, fast client mod for Discord: 590 plugins, sunny themes and a brand-new settings panel, right inside the app you already use.
 
 [![Download](https://img.shields.io/badge/Download-Windows-ff8a1f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordInstaller.exe)
 [![Browser](https://img.shields.io/badge/Browser-Extension-ffc94a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordWeb.zip)
@@ -18,7 +18,7 @@ A warm, fast client mod for Discord: 480+ plugins, sunny themes and a brand-new 
 
 | | |
 |---|---|
-| 🔌 **480+ plugins** | Message logger, translations, custom statuses, Quick CSS and hundreds more. Turn on only what you want. |
+| 🔌 **590 plugins** | Message logger, translations, custom statuses, Quick CSS and hundreds more. Turn on only what you want. |
 | 🎨 **Sunny themes** | Ten built-in presets (Sunnycord, Dawn, Golden Hour, Solar Flare, Desert, Eclipse, Dusk, Citrus, Ember) plus a Theme Studio to make your own. |
 | 🌅 **A new look** | A warm sunset settings panel with a sunrise header, pill actions and glowing cards. |
 | 🎚️ **Voice Leveler** | Evens out everyone's volume in voice chat, automatically. |
