@@ -1,5 +1,5 @@
-// Sunnycord c0c110f
-// Version: 1.0.10
+// Sunnycord dac866d
+// Version: 1.1.0
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false

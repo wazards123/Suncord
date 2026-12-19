@@ -1,32 +1,32 @@
 {
-  "version": "1.0.10",
-  "hash": "c0c110f",
-  "updatedAt": 1797645930767,
-  "date": "2026-12-19T02:05:30.767Z",
+  "version": "1.1.0",
+  "hash": "dac866d",
+  "updatedAt": 1797673223789,
+  "date": "2026-12-19T09:40:23.789Z",
   "downloadUrl": "https://github.com/wazards123/Sunnycord/releases/latest",
   "bundle": "https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordFiles.tar.gz",
-  "installerSha256": "443dd55c5f5480b963b9597b704b7bba6204b8b189b37e0bb05b96027463c69a",
-  "signature": "MEUCIG9p9rZjbsj+VESs1OngpZuU5kEywqNiQ9clyv2FTBGeAiEAuODcEhTo0OCvqlGryP4Pk+PQxR+0due8jIv7OH58d4E=",
+  "installerSha256": "3e348ba10da50d8bb91fef78d2708362e9aca6fd1d185248aaa891485a065c77",
+  "signature": "MEYCIQDGUZuWJH8tAw0wPu5sKVn1azfl7HWkzZoJmwktiHI7MAIhAIkuve/ljmWGnsZ48uW9bUm6R4T7zNIXt5WdJF1GWxwB",
   "assets": [
     {
       "name": "patcher.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/patcher.js",
-      "sha256": "16bde56504c469d9481c5d7d52afb8a2f887645e198e3da418c86b070d47d9ea"
+      "sha256": "606768e35d92404945a7136e4672cf952d476342b0dd65f04852bd322eeb44ca"
     },
     {
       "name": "preload.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/preload.js",
-      "sha256": "e7eef5bd003e2deba9fc6820ba9c962372059a9f08b8d42b7bf0f50affd1bd5c"
+      "sha256": "ede81f6ce06d5d0e79c6c8129712929d18725a30dedf068d2f2651bb0353f39c"
     },
     {
       "name": "renderer.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/renderer.js",
-      "sha256": "95e6cc8b47c64950702f5206a37420995a448acf3f5135063ddc13efc9113f7e"
+      "sha256": "d1dc3d70bb95cfdeef37848c86f97f03b40cc5d2ae1a7781f81d9e9fb99528b1"
     },
     {
       "name": "renderer.css",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/renderer.css",
-      "sha256": "acbefab49fe45f2c73b5c5bbddb00c865283fe8e0a1dbc876838e4eefd73e9ad"
+      "sha256": "602808a86d694e17f4005ed72ad2ca2dcb4a8125108bcbd78c2d35f7831a8499"
     }
   ]
 }
