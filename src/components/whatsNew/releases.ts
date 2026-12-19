@@ -39,8 +39,8 @@ export const RELEASES: Release[] = [
             },
             {
                 Icon: SunnycordMark,
-                title: "Panda visits",
-                description: "Now and then the panda somersaults along the bottom of Discord. Click it to catch it."
+                title: "Sun visits",
+                description: "Now and then a little sun somersaults along the bottom of Discord. Click it to catch it."
             },
             {
                 Icon: SparkleIcon,

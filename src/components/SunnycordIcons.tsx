@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { PANDA_PALETTE, PANDA_ROWS, PixelArt, SLEEPING_PANDA_ROWS } from "@components/settings/SpecialCard";
+import { PixelArt, SLEEPING_SUN_ROWS,SUN_PALETTE, SUN_ROWS } from "@components/settings/SpecialCard";
 import { classes } from "@utils/misc";
 import type { IconProps } from "@utils/types";
 import type { ReactNode } from "react";
@@ -500,12 +500,12 @@ export const PatchHelperTabIcon = pixelIcon([
 
 /** The logo at icon size (the awake sun). Always in the logo's colors, not currentColor */
 export function SunnycordLogoIcon({ width = 20, className }: IconProps) {
-    return <PixelArt className={className} rows={PANDA_ROWS} palette={PANDA_PALETTE} pixel={Math.max(1, Math.floor(Number(width) / 17))} />;
+    return <PixelArt className={className} rows={SUN_ROWS} palette={SUN_PALETTE} pixel={Math.max(1, Math.floor(Number(width) / 17))} />;
 }
 
-/** The panda from the logo. Asleep by default, awake on hover */
+/** The sun from the logo. Asleep by default, awake on hover */
 export function SunnycordMark({ width = 17, className, asleep }: IconProps & { asleep?: boolean; }) {
-    return <PixelArt className={className} rows={asleep ? SLEEPING_PANDA_ROWS : PANDA_ROWS} palette={PANDA_PALETTE} pixel={Math.max(1, Math.floor(Number(width) / 17))} />;
+    return <PixelArt className={className} rows={asleep ? SLEEPING_SUN_ROWS : SUN_ROWS} palette={SUN_PALETTE} pixel={Math.max(1, Math.floor(Number(width) / 17))} />;
 }
 
 const LETTERS: Record<string, string[]> = {

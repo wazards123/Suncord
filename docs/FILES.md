@@ -652,11 +652,11 @@ Type packages published for plugin authors.
 | [`notificationVolume`](../src/plugins/notificationVolume) | **NotificationVolume** | Save your ears and set a separate volume for notifications and in-app sounds |
 | [`noTypingAnimation`](../src/plugins/noTypingAnimation) | **NoTypingAnimation** | Disables the CPU-intensive typing dots animation |
 | [`noUnblockToJump`](../src/plugins/noUnblockToJump) | **NoUnblockToJump** | Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them |
-| [`oneko`](../src/plugins/oneko) | **oneko** | The Sunnycord panda follows your mouse. A cat and a puppy can join it from the settings |
+| [`oneko`](../src/plugins/oneko) | **oneko** | The Sunnycord sun follows your mouse. A cat and a puppy can join it from the settings |
 | [`onePingPerDM`](../src/plugins/onePingPerDM) | **OnePingPerDM** | If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit |
 | [`openInApp`](../src/plugins/openInApp) | **OpenInApp** | Open links in their respective apps instead of your browser |
 | [`overrideForumDefaults`](../src/plugins/overrideForumDefaults) | **OverrideForumDefaults** | Allows you to override default forum layout/sort order. you can still change it on a per-channel basis |
-| [`pandaVisits`](../src/plugins/pandaVisits) | **PandaVisits** | Now and then a panda flips along the bottom of Discord. Click it to catch it |
+| [`sunVisits`](../src/plugins/sunVisits) | **SunVisits** | Now and then a little sun flips along the bottom of Discord. Click it to catch it |
 | [`partyMode`](../src/plugins/partyMode) | **PartyMode** | Turns on Discord's party mode: confetti and a little shake as you type. |
 | [`pauseInvitesForever`](../src/plugins/pauseInvitesForever) | **PauseInvitesForever** | Brings back the option to pause invites indefinitely that stupit Discord removed. |
 | [`pdf-viewer`](../src/plugins/pdf-viewer) | **PdfViewer** | Preview PDF attachments inline without downloading them first |

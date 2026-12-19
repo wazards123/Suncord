@@ -26,9 +26,8 @@ const cl = classNameFactory("ec-control-");
 
 const MEMORY_REFRESH = 3_000;
 const AWAKE_TIME = 2_400;
-// Below this, freeing memory is routine; the panda only reacts to bigger cleanups
+// Below this, freeing memory is routine; the sun only reacts to bigger cleanups
 const GOOD_CLEANUP = 50;
-const NIGHT_ENDS_AT = 5;
 const COUNT_TIME = 700;
 
 const lessMotion = () => document.documentElement.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -117,7 +116,7 @@ function Brand({ onSettings }: { onSettings(): void; }) {
             <LogoSparks className={cl("sparks")} />
             <button
                 className={cl("boop")}
-                aria-label={t("Boop the panda")}
+                aria-label={t("Boop the sun")}
                 onClick={() => {
                     setAwake(true);
                     boop();
@@ -162,7 +161,7 @@ function Memory() {
         await refresh();
         setFreeing(false);
 
-        if (size >= GOOD_CLEANUP) peek(t("*munches {size} MB of bamboo*", { size }));
+        if (size >= GOOD_CLEANUP) peek(t("*burns off {size} MB* ☀️", { size }));
     }
 
     return (
@@ -267,8 +266,6 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
     const activeThemes = settings.enabledThemes.length + settings.themeLinks.length;
     const shownPlugins = useCountTo(enabledPlugins);
     const shownThemes = useCountTo(activeThemes);
-    const isNight = new Date().getHours() < NIGHT_ENDS_AT;
-
     const openSettings = (panel: string) => {
         onClose();
         SettingsRouter.openUserSettings(panel);
@@ -346,7 +343,6 @@ export function ControlCenter({ closing, onClose, onMoreActions, availableUpdate
 
                 <footer className={cl("footer")}>
                     <button className={cl("text-button")} onClick={onMoreActions}>{t("More actions")}</button>
-                    {isNight && <span className={cl("night")}>{t("Up late? So is the panda. 💤")}</span>}
                 </footer>
             </div>
         </div>

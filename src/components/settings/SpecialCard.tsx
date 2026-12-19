@@ -70,8 +70,8 @@ export function PixelArt({ rows, palette, pixel = 5, className, style }: { rows:
     );
 }
 
-// The smiling sun from the Sunnycord logo (names kept as PANDA_* so existing imports keep working)
-export const PANDA_ROWS = [
+// The smiling sun from the Sunnycord logo
+export const SUN_ROWS = [
     "........k........",
     "..k.....k.....k..",
     "...k.........k...",
@@ -89,10 +89,10 @@ export const PANDA_ROWS = [
     "........k........",
 ];
 // k rays, W sun, w its shaded edge, K face, E eye shine, P cheeks
-export const PANDA_PALETTE = { K: "#7A3410", k: "#FF8A1F", W: "#FFD23F", w: "#F5A623", E: "#FFFFFF", P: "#FF8FA3" };
+export const SUN_PALETTE = { K: "#7A3410", k: "#FF8A1F", W: "#FFD23F", w: "#F5A623", E: "#FFFFFF", P: "#FF8FA3" };
 
 // Asleep: eyes closed to a single line each
-export const SLEEPING_PANDA_ROWS = PANDA_ROWS.map((row, y) => y === 6 ? "...WWWWWWWWWWw..." : y === 7 ? row.replaceAll("E", "K") : row);
+export const SLEEPING_SUN_ROWS = SUN_ROWS.map((row, y) => y === 6 ? "...WWWWWWWWWWw..." : y === 7 ? row.replaceAll("E", "K") : row);
 
 export const HEART_ROWS = [
     ".HH...HH.",

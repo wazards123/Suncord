@@ -57,7 +57,7 @@ const PANELS = [
 // message. Plugins with patches need a restart to stop and are left alone
 const EFFECTS = [
     "oneko", "ClickSparkles", "CursorBuddy", "NeonGlow", "MotionBlur", "LiveWallpaper", "ChannelWallpaper", "SmoothType",
-    "KeyboardSounds", "Animalese", "Jumpscare", "PandaVisits",
+    "KeyboardSounds", "Animalese", "Jumpscare", "SunVisits",
 ];
 
 // Discord frees cached pictures itself, 5 minutes after its window loses focus
@@ -148,7 +148,7 @@ const settings = definePluginSettings({
     },
     pauseEffects: {
         type: OptionType.BOOLEAN,
-        description: "Sunnycord's effects take a break: pets and sprites that follow your mouse, click sparkles, glow, motion blur, wallpapers, the smooth caret, typing and message sounds, jumpscares and the panda's visits",
+        description: "Sunnycord's effects take a break: pets and sprites that follow your mouse, click sparkles, glow, motion blur, wallpapers, the smooth caret, typing and message sounds, jumpscares and the sun's visits",
         default: true,
         onChange: () => apply(),
     },

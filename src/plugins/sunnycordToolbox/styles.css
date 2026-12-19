@@ -169,7 +169,7 @@
     transition-duration: var(--ec-motion-fast);
 }
 
-/* Pixel style: two z's floating up from the sleeping panda */
+/* Pixel style: two z's floating up from the sleeping sun */
 [data-ec-pixel] .ec-control-snore {
     position: absolute;
     top: -3px;
@@ -667,10 +667,3 @@
     color: var(--ec-paper);
 }
 
-.ec-control-night {
-    overflow: hidden;
-    color: var(--ec-mist);
-    font-size: 12px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}

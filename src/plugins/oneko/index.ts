@@ -9,9 +9,9 @@ import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
 
-import { panda } from "./panda";
 import { Pet, startPet } from "./pet";
 import { puppy } from "./puppy";
+import { sun } from "./sun";
 
 const ONEKO_SCRIPT_URL = "https://raw.githubusercontent.com/adryd325/oneko.js/c4ee66353b11a44e4a5b7e914a81f8d33111555e/oneko.js";
 const ONEKO_SCRIPT_SHA256 = "21c9b60ffdc9ae84fb00dd9105f6598acb4ede52fe309a12b67d550a4b4ebbfd";
@@ -19,7 +19,7 @@ const ONEKO_GIF_URL = "https://raw.githubusercontent.com/adryd325/oneko.js/14bab
 
 const logger = new Logger("oneko");
 
-const pets = { puppy, panda } satisfies Record<string, Pet>;
+const pets = { puppy, sun } satisfies Record<string, Pet>;
 const stopPet: Partial<Record<keyof typeof pets, () => void>> = {};
 let running = false;
 let catScript: string | undefined;
@@ -54,7 +54,7 @@ async function syncCat() {
     const wanted = running && settings.store.cat;
     // The cat's own loop ends by itself once its element is gone
     if (!wanted) return ourCat()?.remove();
-    // With CursorBuddy's cat out, the puppy and the panda follow that one instead
+    // With CursorBuddy's cat out, the puppy and the sun follow that one instead
     if (document.getElementById("oneko") || catLoading) return;
 
     catLoading = true;
@@ -65,7 +65,7 @@ async function syncCat() {
         (0, eval)(script);
         document.getElementById("oneko")?.setAttribute("data-ec-oneko", "");
     } catch (err) {
-        // Offline, or the file changed: no cat this time, but the panda and the puppy still show. Toggling the cat
+        // Offline, or the file changed: no cat this time, but the sun and the puppy still show. Toggling the cat
         // tries again
         logger.error("Couldn't load the cat:", err);
     } finally {
@@ -74,7 +74,7 @@ async function syncCat() {
 }
 
 const settings = definePluginSettings({
-    // Only the panda is on by default; the cat and the puppy are opt-in
+    // Only the sun is on by default; the cat and the puppy are opt-in
     cat: {
         type: OptionType.BOOLEAN,
         description: "The cat follows your mouse",
@@ -87,17 +87,17 @@ const settings = definePluginSettings({
         default: false,
         onChange: () => syncPet("puppy")
     },
-    panda: {
+    sun: {
         type: OptionType.BOOLEAN,
-        description: "The Sunnycord panda follows your mouse, or the others when they're on, and naps whenever it can",
+        description: "The Sunnycord sun follows your mouse, or the others when they're on, and naps whenever it can",
         default: true,
-        onChange: () => syncPet("panda")
+        onChange: () => syncPet("sun")
     }
 });
 
 export default definePlugin({
     name: "oneko",
-    description: "The Sunnycord panda follows your mouse. A cat and a puppy can join it from the settings",
+    description: "The Sunnycord sun follows your mouse. A cat and a puppy can join it from the settings",
     settings,
     tags: ["Fun", "Appearance"],
     // Listing adryd here because this literally just evals her script
@@ -106,14 +106,14 @@ export default definePlugin({
     async start() {
         running = true;
         syncPet("puppy");
-        syncPet("panda");
+        syncPet("sun");
         await syncCat();
     },
 
     stop() {
         running = false;
         syncPet("puppy");
-        syncPet("panda");
+        syncPet("sun");
         syncCat();
     }
 });

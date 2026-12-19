@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Now and then the panda somersaults along the bottom of Discord, and clicking it catches it. A hidden plugin that is
+// Now and then a little sun somersaults along the bottom of Discord, and clicking it catches it. A hidden plugin that is
 // on by default, so its code sits with the plugins' instead of in the script every start runs. Settings.pandaVisits
-// (the Sunnycord tab) turns the visits off; "panda roll" or "panda party" typed outside a text field, or tumble() in the
+// (the Sunnycord tab) turns the visits off; "sun roll" or "sun party" typed outside a text field, or tumble() in the
 // console, calls it. Its styles are with the other easter eggs, in @components/delight
 
 import * as DataStore from "@api/DataStore";
 import { Settings } from "@api/Settings";
 import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
-import { bambooRain, floatHearts, peek } from "@components/delight";
+import { floatHearts, peek, sunshineRain } from "@components/delight";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { SunnycordMark } from "@components/SunnycordIcons";
 import { Devs } from "@utils/constants";
@@ -23,7 +23,7 @@ import definePlugin from "@utils/types";
 import { ApplicationStreamingStore, createRoot, useEffect, useMemo, useRef, useState } from "@webpack/common";
 import type { ReactNode } from "react";
 
-import { COLUMNS, frame, FUR, GOLDEN_FUR, type Pose, ROWS } from "./art";
+import { COLUMNS, frame, type Pose, ROWS, SUN_COLORS, SUNSET_COLORS } from "./art";
 
 const cl = classNameFactory("ec-delight-");
 
@@ -34,10 +34,10 @@ const NEXT_VISIT: [number, number] = [120, 300];
 const RETRY_VISIT: [number, number] = [5, 10];
 // It flips over the message box, so not while someone is typing
 const QUIET_TIME = 30_000;
-// Screen pixels per art pixel, for the panda and its babies
+// Screen pixels per art pixel, for the sun and its little ones
 const PIXEL = 3;
 const BABY_PIXEL = 2;
-// In art pixels: how far a flip goes, how high it jumps, and how far down a panda lying on its side reaches
+// In art pixels: how far a flip goes, how high it jumps, and how far down a sun lying on its side reaches
 const FLIP_LENGTH = 72;
 const FLIP_HEIGHT = 22;
 const LYING_DROP = 4;
@@ -57,12 +57,13 @@ const HI_TIME = 1_600;
 const WAVE_TIME = 200;
 const OOPS_TIME = 1_100;
 const CAUGHT_TIME = 1_500;
-const GOLDEN_CHANCE = 1 / 40;
+const SUNSET_CHANCE = 1 / 40;
+// Stored names kept from the plugin's first version, so the counts carry on
 const CAUGHT_KEY = "Suncord_pandasCaught";
 const GOLDEN_KEY = "Suncord_goldenPandasCaught";
 // Animations of which frame shows, which a catch drops instead of keeping
 const FRAME = "frame";
-const CALLS: [string, () => void][] = [["panda roll", () => roll()], ["panda party", () => roll({ party: true })]];
+const CALLS: [string, () => void][] = [["sun roll", () => roll()], ["sun party", () => roll({ party: true })]];
 const LONGEST_CALL = Math.max(...CALLS.map(([word]) => word.length));
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -80,16 +81,16 @@ function mount(content: ReactNode) {
     };
 }
 
-/** The same days and lines as seasonalLine in @components/delight: on these the panda always stops to say it */
+/** The same days and lines as seasonalLine in @components/delight: on these the sun always stops to say it */
 function holidayLine(date: Date) {
     switch (`${date.getMonth() + 1}-${date.getDate()}`) {
         case "1-1": return t("happy new year! 🎆");
         case "2-14": return t("you're my favorite person to boop 💙");
-        case "4-1": return t("the panda is a raccoon now. (it isn't)");
+        case "4-1": return t("the sun is a moon now. (it isn't)");
         case "10-31": return t("boo! 🎃");
         case "12-24":
         case "12-25":
-        case "12-26": return t("merry bamboo! 🎄");
+        case "12-26": return t("sunny holidays! 🎄");
         default: return undefined;
     }
 }
@@ -265,16 +266,16 @@ async function countCatch(key: string) {
 async function caughtLine(golden: boolean) {
     const count = await countCatch(golden ? GOLDEN_KEY : CAUGHT_KEY);
     if (golden) {
-        bambooRain();
-        return count === 1 ? t("a golden panda! ✨ they're rare") : t("{count} golden pandas caught ✨", { count });
+        sunshineRain();
+        return count === 1 ? t("a sunset sun! 🌇 they're rare") : t("{count} sunset suns caught 🌇", { count });
     }
-    if (count === 1) return t("you caught me! 🐼");
-    if (count === 10) return t("{count} pandas caught! you're a natural 🎋", { count });
+    if (count === 1) return t("you caught me! ☀️");
+    if (count === 10) return t("{count} suns caught! you're a natural 🌻", { count });
     if (count % 25 === 0) {
-        bambooRain();
-        return t("{count} pandas! the bamboo is on me 🎋", { count });
+        sunshineRain();
+        return t("{count} suns! the sunshine is on me 🌻", { count });
     }
-    return t("{count} pandas caught 🐼", { count });
+    return t("{count} suns caught ☀️", { count });
 }
 
 interface Visit {
@@ -290,7 +291,7 @@ interface Visit {
 }
 
 function Figure({ pixel, pose, asleep, curled, golden }: { pixel: number; pose: Pose; asleep: boolean; curled: boolean; golden: boolean; }) {
-    const palette = golden ? GOLDEN_FUR : FUR;
+    const palette = golden ? SUNSET_COLORS : SUN_COLORS;
     const standing = useMemo(() => frame(pose, asleep), [pose, asleep]);
     const tucked = useMemo(() => frame("tuck", asleep), [asleep]);
 
@@ -302,7 +303,7 @@ function Figure({ pixel, pose, asleep, curled, golden }: { pixel: number; pose: 
     );
 }
 
-function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oops, showOff }, onDone }: { visit: Visit; onDone(): void; }) {
+function VisitingSun({ visit: { fromLeft, babies, greeting, asleep, golden, oops, showOff }, onDone }: { visit: Visit; onDone(): void; }) {
     const container = useRef<HTMLDivElement>(null);
     const [pose, setPose] = useState<Pose>("stand");
     const [awake, setAwake] = useState(!asleep);
@@ -312,7 +313,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
     const running = useRef<Animation[]>([]);
     const waving = useRef<ReturnType<typeof setInterval>>(undefined);
 
-    // The panda is the last one drawn, so it's in front of its babies
+    // The big sun is the last one drawn, so it's in front of the little ones
     const rollers = (): Roller[] => Array.from(container.current!.children).reverse().map((mover, index) => {
         const part = (name: string) => mover.querySelector(`.${cl(name)}`)!;
         return { mover, body: part("roller-body"), squash: part("squash"), pose: part("pose"), tuck: part("tuck"), pixel: index ? BABY_PIXEL : PIXEL };
@@ -334,7 +335,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
 
     useEffect(() => {
         const all = rollers();
-        const [panda] = all;
+        const [sun] = all;
         const [start, end] = edges(PIXEL);
 
         (async () => {
@@ -342,7 +343,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
                 await play(all.flatMap((roller, index) => rollAlong(roller, ...edges(roller.pixel), index * BABY_DELAY * 2)));
             } else if (greeting) {
                 const middle = (innerWidth - COLUMNS * PIXEL) / 2;
-                await play(flipsBetween(panda, start, middle));
+                await play(flipsBetween(sun, start, middle));
                 if (caught.current) return;
                 setLine(greeting);
                 setPose("wave");
@@ -351,17 +352,17 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
                 if (caught.current) return;
                 stopWaving();
                 setLine(undefined);
-                await play(flipsBetween(panda, middle, end));
+                await play(flipsBetween(sun, middle, end));
             } else if (oops != null) {
                 const spot = start + (end - start) * oops;
-                await play(flipsBetween(panda, start, spot, { oops: true }));
+                await play(flipsBetween(sun, start, spot, { oops: true }));
                 if (caught.current) return;
-                setLine(t("i'm ok! 🐼"));
+                setLine(t("i'm ok! ☀️"));
                 await wait(OOPS_TIME);
                 if (caught.current) return;
                 setLine(undefined);
-                await play(getUp(panda, Math.sign(end - start)));
-                await play(flipsBetween(panda, spot, end));
+                await play(getUp(sun, Math.sign(end - start)));
+                await play(flipsBetween(sun, spot, end));
             } else {
                 await play(all.flatMap((roller, index) => flipsBetween(roller, ...edges(roller.pixel), { delay: index * BABY_DELAY, showOff: index ? undefined : showOff })));
             }
@@ -371,7 +372,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
         return () => clearInterval(waving.current);
     }, []);
 
-    const catchPanda = async () => {
+    const catchSun = async () => {
         if (caught.current) return;
         caught.current = true;
         clearInterval(waving.current);
@@ -404,7 +405,7 @@ function VisitingPanda({ visit: { fromLeft, babies, greeting, asleep, golden, oo
             ))}
             <div className={cl("roller")}>
                 {line && <div className={cl("bubble", "hi")} role="status">{line}</div>}
-                <button className={cl("roller-body")} aria-label={t("Catch the panda")} onClick={catchPanda}>
+                <button className={cl("roller-body")} aria-label={t("Catch the sun")} onClick={catchSun}>
                     {figure(PIXEL)}
                 </button>
             </div>
@@ -424,13 +425,13 @@ function roll({ party = false } = {}) {
     visiting = true;
     // Between midnight and five it rolls by curled up, asleep
     const asleep = !party && new Date().getHours() < 5;
-    const greeting = asleep || party ? undefined : holidayLine(new Date()) ?? (Math.random() < 0.2 ? t("hi! 🐼") : undefined);
+    const greeting = asleep || party ? undefined : holidayLine(new Date()) ?? (Math.random() < 0.2 ? t("hi! ☀️") : undefined);
     const babies = party ? 2 : !greeting && Math.random() < 0.15 ? 1 : 0;
     const oops = !asleep && !greeting && !babies && Math.random() < 1 / 6 ? 0.35 + Math.random() * 0.3 : undefined;
     const showOff = Math.random() < 0.25 ? Math.random() : undefined;
-    const visit: Visit = { fromLeft: Math.random() < 0.5, babies, greeting, asleep, golden: Math.random() < GOLDEN_CHANCE, oops, showOff };
+    const visit: Visit = { fromLeft: Math.random() < 0.5, babies, greeting, asleep, golden: Math.random() < SUNSET_CHANCE, oops, showOff };
 
-    const unmount = mount(<VisitingPanda visit={visit} onDone={() => setTimeout(() => {
+    const unmount = mount(<VisitingSun visit={visit} onDone={() => setTimeout(() => {
         visiting = false;
         unmount();
     })} />);
@@ -475,8 +476,8 @@ function onKeyDown({ key }: KeyboardEvent) {
     }
 }
 
-/** The sleeping panda of an empty list, awake for a moment when clicked (the Plugins tab) */
-function SleepyPanda({ size }: { size: number; }) {
+/** The sleeping sun of an empty list, awake for a moment when clicked (the Plugins tab) */
+function SleepySun({ size }: { size: number; }) {
     const [awake, setAwake] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -484,30 +485,30 @@ function SleepyPanda({ size }: { size: number; }) {
 
     const wake = () => {
         setAwake(true);
-        peek(t("zzz… huh? nothing here. try another word 🐼"));
+        peek(t("zzz… huh? nothing here. try another word ☀️"));
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setAwake(false), 3_200);
     };
 
     return (
-        <button className={cl("sleepy")} aria-label={t("Boop the panda")} onClick={wake}>
+        <button className={cl("sleepy")} aria-label={t("Boop the sun")} onClick={wake}>
             <SunnycordMark width={size} asleep={!awake} />
         </button>
     );
 }
 
 export default definePlugin({
-    name: "PandaVisits",
-    description: "Now and then a panda flips along the bottom of Discord. Click it to catch it",
+    name: "SunVisits",
+    description: "Now and then a little sun flips along the bottom of Discord. Click it to catch it",
     authors: [Devs.rootpoi],
     hidden: true,
     enabledByDefault: true,
 
-    SleepyPanda,
+    SleepySun,
 
     start() {
         document.addEventListener("keydown", onKeyDown, { capture: true, passive: true });
-        Object.assign(window, { tumble: () => (roll(), "🐼") });
+        Object.assign(window, { tumble: () => (roll(), "☀️") });
         if (!IS_REPORTER) scheduleVisit(FIRST_VISIT);
     },
 

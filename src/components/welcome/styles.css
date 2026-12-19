@@ -181,7 +181,7 @@
     animation-delay: calc((var(--ec-base, 40ms) + var(--ec-i, 0) * var(--ec-gap, 45ms)) * var(--ec-wm, 1));
 }
 
-/* Hello screen: the sleeping panda (as on the installer's last screen) with the intro text centred below */
+/* Hello screen: the sleeping sun (as on the installer's last screen) with the intro text centred below */
 .ec-welcome-hello {
     --ec-base: 300ms;
     --ec-gap: 70ms;
@@ -210,14 +210,14 @@
     background: radial-gradient(closest-side, rgb(0 0 0 / 45%), transparent);
 }
 
-.ec-welcome-panda {
+.ec-welcome-sun {
     position: relative;
     display: grid;
     transform-origin: 50% 100%;
 }
 
 /* Squash and stretch on wake-up */
-.ec-welcome-stage-awake .ec-welcome-panda {
+.ec-welcome-stage-awake .ec-welcome-sun {
     animation: ec-welcome-wake calc(640ms * var(--ec-wm, 1)) var(--ec-spring);
 }
 
@@ -567,7 +567,7 @@ label.ec-welcome-row {
     white-space: nowrap;
 }
 
-/* Ready screen: the enabled plugin count (animated) and the panda hopping in */
+/* Ready screen: the enabled plugin count (animated) and the sun hopping in */
 .ec-welcome-done-head {
     display: flex;
     align-items: flex-start;
@@ -590,7 +590,7 @@ label.ec-welcome-row {
     margin-bottom: 0;
 }
 
-.ec-welcome-done-panda {
+.ec-welcome-done-sun {
     flex-shrink: 0;
     margin: 2px 4px 0 0;
     animation: ec-welcome-hop calc(780ms * var(--ec-wm, 1)) var(--ec-spring) calc(320ms * var(--ec-wm, 1)) backwards;

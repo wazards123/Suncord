@@ -5,7 +5,7 @@
  */
 
 import { enableScreenStyles } from "@api/Styles";
-import { useIdlePanda } from "@components/delight";
+import { useIdleSun } from "@components/delight";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { handleComponentFailed } from "@components/handleComponentFailed";
 import { SunnycordModal } from "@components/SunnycordModal";
@@ -17,7 +17,7 @@ import type { ComponentType, PropsWithChildren } from "react";
 
 export function SettingsTab({ children }: PropsWithChildren) {
     enableScreenStyles();
-    useIdlePanda();
+    useIdleSun();
 
     return (
         <section className={`vc-settings-tab ${SUNNYCORD_THEME}`}>{children}</section>

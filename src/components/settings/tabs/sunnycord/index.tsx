@@ -13,7 +13,7 @@ import { boop, floatHearts, tapVersion } from "@components/delight";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heart } from "@components/Heart";
 import { GithubIcon } from "@components/Icons";
-import { HEART_PALETTE, HEART_ROWS, PANDA_PALETTE, PANDA_ROWS, PixelArt, SpecialCard } from "@components/settings/SpecialCard";
+import { HEART_PALETTE, HEART_ROWS, PixelArt, SpecialCard,SUN_PALETTE, SUN_ROWS } from "@components/settings/SpecialCard";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
 import { openContributorModal } from "@components/settings/tabs/plugins/ContributorModal";
 import { CodeIcon, FolderPixelIcon, ListIcon, RestartPixelIcon,SunnycordMark, SunnycordWordmark } from "@components/SunnycordIcons";
@@ -224,7 +224,7 @@ function Appearance() {
                 { key: "useQuickCss", title: t("Enable Custom CSS") },
                 { key: "pixelStyle", title: t("Pixel style"), description: t("Pixel corners, icons and lettering in Sunnycord's screens, like the installer") },
                 { key: "uiSounds", title: t("Play quiet sounds in Sunnycord's settings"), description: t("A soft click on switches, and a tone when something succeeds or fails") },
-                { key: "pandaVisits", title: t("Panda visits"), description: t("Now and then a panda flips along the bottom of Discord. Click it to catch it") },
+                { key: "pandaVisits", title: t("Sun visits"), description: t("Now and then a little sun flips along the bottom of Discord. Click it to catch it") },
                 { key: "hideContributorBadge", title: t("Hide the Sunnycord badges"), description: t("Leaves the developer and contributor badges off every profile on this PC. Other people who use Sunnycord still see them") }
             ]} />
         </Group>
@@ -332,7 +332,7 @@ function Cards() {
                     title={t("Contributions")}
                     subtitle={t("Thank you for building Sunnycord")}
                     description={t("Your work ships to everyone who uses Sunnycord, and your profile carries the Sunnycord Contributor badge.")}
-                    art={<PixelArt rows={PANDA_ROWS} palette={PANDA_PALETTE} pixel={4} />}
+                    art={<PixelArt rows={SUN_ROWS} palette={SUN_PALETTE} pixel={4} />}
                     actions={
                         <button className="ec-card-button ec-card-button-primary" onClick={() => openContributorModal(user)}>
                             {t("See your plugins")}

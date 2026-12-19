@@ -388,11 +388,11 @@ namespace SunnycordInstaller.Localization
                 "Hum, pas de Discord ici");
 
             Add("empty.noDiscord.desc",
-                "If it lives somewhere special, show the panda with '+ Custom Path' below.",
-                "Başka bir yerdeyse aşağıdaki '+ Özel Konum' ile pandaya göster.",
-                "Если он в особом месте, покажите его панде через «+ Свой путь».",
-                "Si está en otro sitio, muéstraselo al panda con '+ Otra ruta'.",
-                "S'il est ailleurs, montrez-le au panda avec « + Autre chemin ».");
+                "If it lives somewhere special, point to it with '+ Custom Path' below.",
+                "Başka bir yerdeyse aşağıdaki '+ Özel Konum' ile yerini göster.",
+                "Если он в особом месте, укажите его через «+ Свой путь».",
+                "Si está en otro sitio, indícalo con '+ Otra ruta'.",
+                "S'il est ailleurs, indiquez-le avec « + Autre chemin ».");
 
             // Progress and done screens
             Add("prog.installingTitle",
@@ -430,11 +430,11 @@ namespace SunnycordInstaller.Localization
                 "Mullendo las almohadas...",
                 "On tapote les coussins...");
             Add("status.preparingUpdate",
-                "Fetching fresh bamboo...",
-                "Taze bambu getiriliyor...",
-                "Несём свежий бамбук...",
-                "Trayendo bambú fresco...",
-                "On apporte du bambou frais...");
+                "Catching some fresh sunshine...",
+                "Taze güneş ışığı toplanıyor...",
+                "Ловим свежие солнечные лучи...",
+                "Atrapando un poco de sol...",
+                "On attrape un peu de soleil...");
             Add("status.preparingRepair",
                 "Grabbing the toolbox...",
                 "Alet çantası alınıyor...",

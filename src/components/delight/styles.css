@@ -30,7 +30,7 @@
     }
 }
 
-/* The panda's visits (plugins/pandaVisits): flips along the bottom edge, over everything but out of the way of clicks */
+/* The sun's visits (plugins/sunVisits): flips along the bottom edge, over everything but out of the way of clicks */
 .ec-delight-rollers {
     position: fixed;
     right: 0;
@@ -93,7 +93,7 @@ button.ec-delight-roller-body {
     translate: -50% 0;
 }
 
-/* The Plugins tab's sleeping panda (plugins/pandaVisits) */
+/* The Plugins tab's sleeping sun (plugins/sunVisits) */
 .ec-delight-sleepy {
     padding: 0;
     line-height: 0;

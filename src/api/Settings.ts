@@ -70,7 +70,7 @@ export interface Settings {
     hideContributorBadge: boolean;
     /** How dates on badges are written, such as "Subscriber since" on Nitro */
     badgeDateFormat: BadgeDateFormat;
-    /** A panda flips along the bottom of Discord now and then (plugins/pandaVisits) */
+    /** A little sun flips along the bottom of Discord now and then (plugins/sunVisits; the key is from its first name) */
     pandaVisits: boolean;
     pluginDefaultsVersion: number;
     /** GPU rasterization and out-of-process canvas: smoother on some GPUs, but more memory in the GPU process */

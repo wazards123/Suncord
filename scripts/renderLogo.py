@@ -1,4 +1,4 @@
-"""Renders the Sunnycord sun logo (same pixel grid as PANDA_ROWS in src/components/settings/SpecialCard.tsx)
+"""Renders the Sunnycord sun logo (same pixel grid as SUN_ROWS in src/components/settings/SpecialCard.tsx)
 to assets/app_logo.png, assets/app_icon.ico, browser/icon.png and assets/sunnycord_logo.svg. Stdlib only."""
 import pathlib, struct, zlib
 

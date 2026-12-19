@@ -12,7 +12,7 @@ import { POPULAR_PLUGIN_ORDER } from "@api/PluginProfiles";
 import { IS_SAFE_MODE } from "@api/SafeMode";
 import { useSettings } from "@api/Settings";
 import { Card } from "@components/Card";
-import { EndOfListPanda, peek } from "@components/delight";
+import { EndOfListSun, peek } from "@components/delight";
 import { Divider } from "@components/Divider";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { HeadingTertiary } from "@components/Heading";
@@ -133,10 +133,10 @@ function PluginStats({ enabled, total, fresh, status, onSelect }: PluginStatsPro
     );
 }
 
-// Wakes when clicked (plugins/pandaVisits)
-function EmptyPanda() {
-    const { SleepyPanda } = Plugins.PandaVisits as { SleepyPanda?: ComponentType<{ size: number; }>; };
-    return SleepyPanda ? <SleepyPanda size={51} /> : <SunnycordMark width={51} asleep />;
+// Wakes when clicked (plugins/sunVisits)
+function EmptySun() {
+    const { SleepySun } = Plugins.SunVisits as { SleepySun?: ComponentType<{ size: number; }>; };
+    return SleepySun ? <SleepySun size={51} /> : <SunnycordMark width={51} asleep />;
 }
 
 function ExcludedPluginsList({ search }: { search: string; }) {
@@ -255,8 +255,8 @@ function PluginSettings() {
     const onSearch = (query: string) => {
         setSearchValue(prev => ({ ...prev, value: query }));
         const word = query.trim().toLowerCase();
-        if (word === "panda") peek(t("that's me! 🐼 no plugin, just a panda"));
-        else if (word === "bamboo") peek(t("no bamboo plugin… yet 🎋"));
+        if (word === "sun") peek(t("that's me! ☀️ no plugin, just the sun"));
+        else if (word === "sunshine") peek(t("no sunshine plugin… try SunsetGlow 🌇"));
     };
     const onStatSelect = (status: SearchStatus) => setSearchValue(prev => ({ ...prev, status: prev.status === status ? SearchStatus.ALL : status }));
     const isFiltering = search.length > 0 || searchValue.tags.length > 0 || searchValue.status !== SearchStatus.ALL;
@@ -462,13 +462,13 @@ function PluginSettings() {
                 )
                 : (
                     <div className={cl("empty")}>
-                        <EmptyPanda />
+                        <EmptySun />
                         <ExcludedPluginsList search={search} />
                     </div>
                 )
             }
 
-            {!isFiltering && drawn >= plugins.length && <EndOfListPanda />}
+            {!isFiltering && drawn >= plugins.length && <EndOfListSun />}
 
 
             <Divider className={Margins.top20} />

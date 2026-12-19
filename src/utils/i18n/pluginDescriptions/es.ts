@@ -14,7 +14,7 @@ export default (): LangTable => ({
     SmoothType: "Añade una animación fluida al cursor mientras escribes.",
     ViewIcons: "Hace que los avatares e iconos de servidor sean clicables para verlos en tamaño completo.",
     ThemeLibrary: "Una biblioteca de temas y fragmentos CSS para Sunnycord.",
-    oneko: "El panda de Sunnycord sigue a tu ratón. Desde los ajustes puedes sumarle un gato y un cachorro.",
+    oneko: "El sol de Sunnycord sigue a tu ratón. Puedes añadirle un gato y un cachorro en los ajustes.",
     PlatformIndicators: "Muestra indicadores de plataforma (Escritorio, Móvil, Web, Consola) junto a los usuarios.",
     RelationshipNotifier: "Te notifica cuando alguien te elimina de amigos o te expulsa de un servidor.",
     SilentTyping: "Oculta a los demás que estás escribiendo un mensaje.",

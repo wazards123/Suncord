@@ -54,7 +54,7 @@ function CheckBadge({ badge, author }: { badge: string; author: User; }): JSX.El
                 </span>
             );
         case "SunnycordContributor": {
-            // Only one fits in chat: the panda for developers, the bamboo for contributors
+            // Only one fits in chat: the sun for developers, the spark for contributors
             if (!isPluginDev(author.id) && !isSunnycordDeveloper(author.id)) return null;
             const developer = isSunnycordDeveloper(author.id);
             return (

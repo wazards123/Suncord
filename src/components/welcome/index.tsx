@@ -47,7 +47,7 @@ const RESIZE_TIME = 440;
 /** Minimum time the busy state shows, so it doesn't just flicker when the plugins start instantly */
 const MIN_BUSY_TIME = 900;
 const FADE_OUT_TIME = 300;
-/** Panda starts asleep, as in the installer, and wakes up after the card's entrance */
+/** The sun starts asleep, as in the installer, and wakes up after the card's entrance */
 const WAKE_AFTER = 1150;
 
 const prefersLessMotion = () => document.documentElement.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -140,7 +140,7 @@ function Hello({ pluginCount }: { pluginCount: number; }) {
             <span className={cl("stage", { "stage-awake": awake })} aria-hidden="true">
                 <span className={cl("floor")} />
                 <span className={cl("zz")}><span>z</span><span>z</span></span>
-                <span className={cl("panda")}><SunnycordMark width={102} asleep={!awake} /></span>
+                <span className={cl("sun")}><SunnycordMark width={102} asleep={!awake} /></span>
             </span>
             <h1 className={classes(cl("title"), cl("in"))} style={at(0)}>{t("Welcome to Sunnycord")}</h1>
             <p className={classes(cl("lead"), cl("in"))} style={at(1)}>
@@ -269,12 +269,12 @@ function Done({ added, restartNeeded }: { added: number; restartNeeded: boolean;
                         </p>
                     )}
                 </div>
-                <span className={cl("done-panda")} aria-hidden="true"><SunnycordMark width={68} /></span>
+                <span className={cl("done-sun")} aria-hidden="true"><SunnycordMark width={68} /></span>
             </div>
             <p className={classes(cl("label"), cl("in"))} style={at(3)}>{t("Good to know")}</p>
             <dl className={cl("facts")}>
                 <Fact index={4} label={t("Control Center")}>
-                    {t("The panda at the top of the window opens it: looks, profiles, Game Mode and memory in one place.")}
+                    {t("The sun at the top of the window opens it: looks, profiles, Game Mode and memory in one place.")}
                 </Fact>
                 {isPluginEnabled("CommandPalette") && (
                     <Fact index={5} label={paletteKeys.map(key => <kbd key={key} className={cl("key")}>{key}</kbd>)}>

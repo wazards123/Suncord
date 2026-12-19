@@ -8,7 +8,7 @@ import "./styles.css";
 
 import { getIsSunnycordHidden } from "@api/SunnycordVisibility";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { HEART_PALETTE, HEART_ROWS, PANDA_PALETTE, PANDA_ROWS, PixelArt } from "@components/settings/SpecialCard";
+import { HEART_PALETTE, HEART_ROWS, PixelArt, SUN_PALETTE, SUN_ROWS } from "@components/settings/SpecialCard";
 import { classNameFactory } from "@utils/css";
 import { t } from "@utils/i18n";
 import { createKeySequence } from "@utils/keySequence";
@@ -17,7 +17,7 @@ import { createRoot, useEffect, useMemo, useRef } from "@webpack/common";
 import type { ReactNode } from "react";
 
 // Easter eggs, the same ones the site has. Nothing here loads or sends anything, and everything except the idle
-// yawn is triggered by something the user did. The panda's visits are the hidden plugin PandaVisits
+// yawn is triggered by something the user did. The sun's visits are the hidden plugin SunVisits
 
 const cl = classNameFactory("ec-delight-");
 const logger = new Logger("Sunnycord", "#ffd27a");
@@ -33,9 +33,9 @@ const ROLL_TIME = 1_100;
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
-const BAMBOO_PALETTE = { G: "#74D49A", D: "#4FAE78", L: "#9CE8BB" };
-const BAMBOO_ROWS = ["...GG..", "...GD..", ".L.GG..", "LL.GD..", ".LLGG..", "...DD..", "...GG.L", "...GDLL", "...GGL.", "...GD..", "...GG..", "...DD.."];
-const LEAF_ROWS = ["......LL", "...LLLL.", ".LLGGL..", "LGGLL...", "LL......"];
+const SHINE_PALETTE = { Y: "#FFD23F", W: "#FFF6D8", O: "#FF8A1F" };
+const GLINT_ROWS = ["..Y..", "..Y..", "YYWYY", "..Y..", "..Y.."];
+const DOT_ROWS = [".O.", "OYO", ".O."];
 
 const prefersLessMotion = () => document.documentElement.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isTyping = (element: Element | null) => element instanceof HTMLElement && (element.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName));
@@ -76,19 +76,19 @@ export function seasonalLine(date: Date) {
     switch (day) {
         case "1-1": return t("happy new year! 🎆");
         case "2-14": return t("you're my favorite person to boop 💙");
-        case "4-1": return t("the panda is a raccoon now. (it isn't)");
+        case "4-1": return t("the sun is a moon now. (it isn't)");
         case "10-31": return t("boo! 🎃");
         case "12-24":
         case "12-25":
-        case "12-26": return t("merry bamboo! 🎄");
+        case "12-26": return t("sunny holidays! 🎄");
         default: return undefined;
     }
 }
 
-function BambooRain() {
+function SunshineRain() {
     const pieces = useMemo(() => Array.from({ length: RAIN_PIECES }, (_, index) => ({
-        rows: index % 5 === 3 ? PANDA_ROWS : index % 2 ? LEAF_ROWS : BAMBOO_ROWS,
-        palette: index % 5 === 3 ? PANDA_PALETTE : BAMBOO_PALETTE,
+        rows: index % 5 === 3 ? SUN_ROWS : index % 2 ? DOT_ROWS : GLINT_ROWS,
+        palette: index % 5 === 3 ? SUN_PALETTE : SHINE_PALETTE,
         pixel: index % 5 === 3 ? 2 : 3,
         style: {
             left: `${Math.random() * 100}vw`,
@@ -101,15 +101,15 @@ function BambooRain() {
     return <>{pieces.map(({ rows, palette, pixel, style }, index) => <span key={index} className={cl("fall")} style={style}><PixelArt rows={rows} palette={palette} pixel={pixel} /></span>)}</>;
 }
 
-export function bambooRain() {
+export function sunshineRain() {
     if (getIsSunnycordHidden()) return;
 
     if (prefersLessMotion()) {
-        peek(t("bamboo for everyone 🎋"));
+        peek(t("sunshine for everyone ☀️"));
         return;
     }
 
-    setTimeout(mount(<BambooRain />), RAIN_TIME);
+    setTimeout(mount(<SunshineRain />), RAIN_TIME);
 }
 
 /** Pixel hearts float up from an element */
@@ -146,7 +146,7 @@ export function tapVersion() {
 
     if (versionTaps === VERSION_TAPS) {
         versionTaps = 0;
-        peek(t("{version}, made with a lot of bamboo 🎋", { version: VERSION }));
+        peek(t("{version}, made with a lot of sunshine ☀️", { version: VERSION }));
     }
 }
 
@@ -154,7 +154,7 @@ let yawned = false;
 let greeted = false;
 
 /** One-time message after sitting idle in a settings tab */
-export function useIdlePanda() {
+export function useIdleSun() {
     useEffect(() => {
         // On special dates, the first settings tab opened in the session shows the message
         if (!greeted) {
@@ -192,7 +192,7 @@ export function useIdlePanda() {
 let reachedTheEnd = false;
 
 /** Footer for long lists, for the people who scroll all the way down */
-export function EndOfListPanda() {
+export function EndOfListSun() {
     const marker = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -203,7 +203,7 @@ export function EndOfListPanda() {
 
             reachedTheEnd = true;
             observer.disconnect();
-            peek(t("you made it to the end! 🐼"));
+            peek(t("you made it to the end! ☀️"));
         });
 
         observer.observe(marker.current);
@@ -214,15 +214,15 @@ export function EndOfListPanda() {
 }
 
 export function installDelight() {
-    const panda = createKeySequence([..."panda"], () => peek(t("you called? 🐼")));
+    const sunny = createKeySequence([..."sunny"], () => peek(t("you called? ☀️")));
     const konami = createKeySequence(KONAMI, () => {
-        bambooRain();
+        sunshineRain();
         setTimeout(() => peek(t("↑↑↓↓←→←→BA, a classic")), 1_400);
     });
     const typed = [
-        createKeySequence([..."bamboo"], bambooRain),
+        createKeySequence([..."sunshine"], sunshineRain),
         createKeySequence([..."sunnycord"], () => peek(t("that's my house! 🏠"))),
-        createKeySequence([..."zzz"], () => peek(t("shh… the panda is napping 💤"))),
+        createKeySequence([..."zzz"], () => peek(t("shh… the sun is napping 💤"))),
         createKeySequence([..."do a barrel roll"], () => {
             barrelRoll();
             if (prefersLessMotion()) peek(t("consider it rolled 🌀"));
@@ -234,25 +234,25 @@ export function installDelight() {
         if (!key || isTyping(document.activeElement)) return;
 
         const pressed = key.length === 1 ? key.toLowerCase() : key;
-        panda(pressed);
+        sunny(pressed);
         konami(pressed);
         typed.forEach(sequence => sequence(pressed));
 
-        if (key === "?" && isSettingsTabOpen()) peek(t("psst: type \"panda\", or try ↑↑↓↓←→←→BA"), 5_200);
+        if (key === "?" && isSettingsTabOpen()) peek(t("psst: type \"sunshine\", or try ↑↑↓↓←→←→BA"), 5_200);
     });
 
     // For people who open the console
     Object.assign(window, {
-        panda() {
-            logger.log(`\n${PANDA_ROWS.map(row => row.replace(/[KkE]/g, "█").replace(/[Ww]/g, "░").replace(/P/g, "▒").replace(/\./g, " ")).join("\n")}`);
-            return "🐼";
+        sun() {
+            logger.log(`\n${SUN_ROWS.map(row => row.replace(/[Ww]/g, "█").replace(/k/g, "▓").replace(/[KE]/g, "░").replace(/P/g, "▒").replace(/\./g, " ")).join("\n")}`);
+            return "☀️";
         },
-        bamboo() {
-            bambooRain();
-            return "🎋";
+        sunshine() {
+            sunshineRain();
+            return "🌻";
         },
         pet() {
-            peek(t("*happy panda noises*"));
+            peek(t("*happy sunny glow*"));
             return "💙";
         },
         roll() {
@@ -261,5 +261,5 @@ export function installDelight() {
         }
     });
 
-    logger.info("Hi there, curious one! Try panda(), bamboo(), pet() or roll() here.");
+    logger.info("Hi there, curious one! Try sun(), sunshine(), pet() or roll() here.");
 }

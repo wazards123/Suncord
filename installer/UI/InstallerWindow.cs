@@ -28,7 +28,7 @@ namespace SunnycordInstaller.UI
         Completed = 5
     }
 
-    // Palette and type, taken from the logo: ice-blue pixel letters, a cobalt shade, panda black and white.
+    // Palette and type, taken from the logo: ice-blue pixel letters, a cobalt shade, sun gold and orange.
     static class Ink
     {
         // Sunnycord's warm sunset palette (same as src/sunnycordUi.css)
@@ -1159,7 +1159,7 @@ namespace SunnycordInstaller.UI
             cta.Enabled = targets.Count > 0;
         }
 
-        // Install animation: speed lines run into the logo while the blocks fill; the panda stays asleep.
+        // Install animation: speed lines run into the logo while the blocks fill; the sun stays asleep.
         FrameworkElement BuildInstalling()
         {
             var g = new Grid();
@@ -1178,7 +1178,7 @@ namespace SunnycordInstaller.UI
                 stageArea.Children.Add(img);
                 if (!Motion.Disabled)
                 {
-                    // Slow breathing, so the panda looks asleep on the letters.
+                    // Slow breathing, so the sun looks asleep on the letters.
                     var st = new ScaleTransform(1, 1);
                     img.RenderTransformOrigin = new Point(0.5, 0.55);
                     img.RenderTransform = st;
@@ -1228,7 +1228,7 @@ namespace SunnycordInstaller.UI
             g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-            // Same stage as the progress screen, so the logo stays put and the panda gets to react.
+            // Same stage as the progress screen, so the logo stays put and the sun gets to react.
             var stageArea = new Grid { Margin = new Thickness(0, -10, 0, 0) };
             FrameworkElement hero;
             if (ok && _logo != null)
@@ -1291,7 +1291,7 @@ namespace SunnycordInstaller.UI
 
             if (ok)
             {
-                // Panda hop: squash, jump, land, then a burst of pixels.
+                // Sun hop: squash, jump, land, then a burst of pixels.
                 var tt = new TranslateTransform();
                 var st = new ScaleTransform(1, 1);
                 var grp = new TransformGroup();
@@ -2234,7 +2234,7 @@ namespace SunnycordInstaller.UI
         }
     }
 
-    // Pixel "z"s drifting up from the sleeping panda.
+    // Pixel "z"s drifting up from the sleeping sun.
     sealed class Snore : Canvas
     {
         public Snore()

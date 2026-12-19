@@ -16,48 +16,43 @@ function pixelArt(rows: string[], palette: Record<string, string>) {
     return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-// The developer badge: Sunnycord's panda, 20 by 17, about the size of the art in Discord's own badges. Its outline is
-// Sunnycord's ice blue: in navy it vanished on dark profiles, which left a white face with two dark holes that read as a
-// skull from a distance
+// The developer badge: the smiling sun from Sunnycord's logo, 18 by 15 (the logo's 17 columns and one blank, so the
+// art lands on whole pixels in the 22 grid)
 export const DEVELOPER_ICON = pixelArt([
-    "..LLL..........LLL..",
-    ".LKKKL........LKKKL.",
-    ".LKKKKLLLLLLLLKKKKL.",
-    ".LKKKWWWWWWWWWWKKKL.",
-    "..LKWWWWWWWWWWWWKL..",
-    ".LWWWWWWWWWWWWWWWWL.",
-    ".LWWKKKWWWWWWKKKWWL.",
-    "LWWKKKKKWWWWKKKKKWWL",
-    "LWWKEKKKWWWWKEKKKWWL",
-    "LWWKKKKKWWWWKKKKKWWL",
-    "LWWWKKKWWKKWWKKKWWWL",
-    ".LWWWWWWWKKWWWWWWWL.",
-    ".LWPPWWWKWWKWWWPPWL.",
-    "..LWWWWWWKKWWWWWWL..",
-    "...LWWWWWWWWWWWWL...",
-    "....LLWWWWWWWWLL....",
-    "......LLLLLLLL......"
-], { L: "#ffd27a", K: "#1e2740", W: "#f8fafe", E: "#ffffff", P: "#ff9db3" });
+    "........k.........",
+    "..k.....k.....k...",
+    "...k.........k....",
+    "......WWWWW.......",
+    "....WWWWWWWWw.....",
+    "...WWWWWWWWWWw....",
+    "...WWKKWWWKKWw....",
+    "kk.WWKEWWWKEWw.kk.",
+    "...WPPWWWWWPPw....",
+    "...WWWKWWWKWWw....",
+    "....WWWKKKWWw.....",
+    "......wwwww.......",
+    "...k.........k....",
+    "..k.....k.....k...",
+    "........k........."
+], { K: "#7A3410", k: "#FF8A1F", W: "#FFD23F", w: "#F5A623", E: "#FFFFFF", P: "#FF8FA3" });
 
-// Contributor badge: a bamboo stalk, 18x18, in Sunnycord's bamboo green with a lighter edge and darker rings at the
-// joints
+// Contributor badge: a four-pointed spark of sunlight, 18 by 17, golden with a white glint and an orange shaded edge
 export const CONTRIBUTOR_ICON = pixelArt([
-    "......OOOOOO....OO",
-    "......OHFFFO...OLO",
-    "......OHFFFO..OLLO",
-    "......OHFFFO.OLLO.",
-    "......OHFFFOOLLO..",
-    ".....ONNNNNNOLO...",
-    "......OHFFFO.O....",
-    "OO....OHFFFO......",
-    "OLO...OHFFFO......",
-    "OLLO..OHFFFO......",
-    ".OLLO.OHFFFO......",
-    "..OLLONNNNNNO.....",
-    "...OO.OHFFFO......",
-    "......OHFFFO......",
-    "......OHFFFO......",
-    "......OHFFFO......",
-    "......OHFFFO......",
-    "......OOOOOO......"
-], { O: "#1f5c3f", H: "#c6f6d8", F: "#74d49a", N: "#3f9e6c", L: "#5cc489" });
+    "........OO........",
+    ".......OFFO.......",
+    ".......OFFO.......",
+    "......OFHFFO......",
+    "......OFHFFO......",
+    ".....OFFHFFFO.....",
+    "..OOOFFFHFFFFOOO..",
+    "OOFFFFFFFFFFFFNNOO",
+    "OHHHHHHHFFFFFFFNNO",
+    "OOFFFFFFFFFFFFNNOO",
+    "..OOOFFFFFFFNOOO..",
+    ".....OFFFFFNO.....",
+    "......OFFFNO......",
+    "......OFFFNO......",
+    ".......OFNO.......",
+    ".......OFNO.......",
+    "........OO........"
+], { O: "#7A3410", F: "#FFD23F", H: "#FFF6D8", N: "#FF8A1F" });
