@@ -26,7 +26,7 @@ async function build() {
     if(rows.length<590)throw Error("Incomplete plugin catalog: "+rows.length);
     await esbuild.build({entryPoints:["mobile/studio.js"],outfile:out+"studio.js",bundle:true,minify:true,target:["safari16.4","chrome111"],
         define:{__CATALOG__:JSON.stringify(rows),__TOOLS__:JSON.stringify(names)}});
-    const files = ["index.html","studio.html","studio.css","studio.js","style.css","app.js","icon.png","app.webmanifest","LICENSE.txt"];
+    const files = ["index.html","tools.html","studio.css","studio.js","style.css","app.js","icon.png","app.webmanifest","LICENSE.txt"];
     for(const f of files) if(!f.endsWith(".js")) fs.copyFileSync(f==="icon.png"?"assets/app_logo.png":f==="LICENSE.txt"?"LICENSE":"mobile/"+f,out+f);
     const hash=crypto.createHash("sha256");
     for(const f of files) hash.update(fs.readFileSync(out+f));

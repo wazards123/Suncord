@@ -66,7 +66,7 @@ Run `pnpm testSunnycord` for the focused tests. The two Discord patches are chec
 | 🪟 Windows (zip) | [SunnycordInstaller.zip](https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordInstaller.zip) | Same installer, if your browser blocks the .exe |
 | 🍎 **macOS** | [install.sh](install.sh) | Discord, PTB or Canary in Applications |
 | 🐧 **Linux** | [install.sh](install.sh) | Official `.deb`, `.tar.gz` and Flatpak; not Snap |
-| 📱 **Android / iOS** | [Open Sunny Tools](https://wazards123.github.io/Sunnycord/) | 98 tools in a standalone web app. [Add to Home Screen](mobile/README.md). Does not modify Discord mobile. |
+| 📱 **Android / iOS** | [Open Sunny Tools](https://wazards123.github.io/Sunnycord/tools.html) | 98 tools in a standalone web app. [Add to Home Screen](mobile/README.md). Does not modify Discord mobile. |
 | 🌐 **Desktop browser** | [SunnycordWeb.zip](https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordWeb.zip) | Chrome, Edge, Brave, Opera |
 
 Desktop downloads are on the [latest release](https://github.com/wazards123/Sunnycord/releases/latest).

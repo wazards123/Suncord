@@ -54,7 +54,7 @@ function render(){
         const h=document.createElement("h3"),p=document.createElement("p"),a=document.createElement("a");
         h.textContent=name;p.textContent=desc;
         const isTool=tools.has(path);
-        a.href=isTool?"./index.html#"+encodeURIComponent(name):"https://github.com/wazards123/Sunnycord/tree/main/src/plugins/"+encodeURIComponent(path);
+        a.href=isTool?"./tools.html#"+encodeURIComponent(name):"https://github.com/wazards123/Sunnycord/tree/main/src/plugins/"+encodeURIComponent(path);
         a.textContent=isTool?"Try in Sunny Tools →":"View source ↗";
         article.append(h,p,a);$("cards").append(article);
     }

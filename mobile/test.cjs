@@ -18,7 +18,7 @@ server.listen(0,"127.0.0.1",async()=>{
         p.on("pageerror",e=>errors.push(e.message));
         const url="http://127.0.0.1:"+server.address().port+"/Sunnycord/";
         await p.setViewport({width:320,height:680,isMobile:true,hasTouch:true});
-        await p.goto(url);
+        await p.goto(url+"tools.html");
         await p.waitForSelector("#list button",{timeout:5000});
         assert.equal(await p.$$eval("#list button",b=>b.length),98);
         await p.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:5000});
@@ -64,7 +64,7 @@ server.listen(0,"127.0.0.1",async()=>{
         await p.tap("#chain");
         await p.waitForFunction(n=>location.hash==="#"+n,{},next);
         assert.equal(await p.$eval("#input",e=>e.value),output);
-        await p.goto(url+"studio.html");
+        await p.goto(url);
         await p.waitForSelector("#cards article",{timeout:5000});
         assert.equal(await p.$$eval("#swatches button",b=>b.length),10);
         assert.equal(await p.$$eval("#cards article",b=>b.length),12);
