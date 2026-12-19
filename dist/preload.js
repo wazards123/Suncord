@@ -1,5 +1,5 @@
-// Sunnycord bec95a5
-// Version: 1.0.9
+// Sunnycord c0c110f
+// Version: 1.0.10
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false
