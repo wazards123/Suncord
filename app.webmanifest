@@ -1,0 +1,16 @@
+{
+  "name": "Sunnycord • Sunny Tools",
+  "short_name": "Sunny Tools",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17131e",
+  "theme_color": "#17131e",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

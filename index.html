@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17131e"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sunny Tools · Sunnycord</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main>
+<header><img width="38" height="38" src="icon.png" alt="">Sunnycord <button id="install">Add to Home Screen</button></header>
+<section id="library">
+<div class="hero"><small>POCKET EDITION</small><h1>Sunny Tools</h1><p id="count">Local tools for Discord</p><div class="sun"></div></div>
+<input type="search" aria-label="Search tools" id="query" placeholder="Search tools or tasks…" autocomplete="off">
+<nav id="groups" aria-label="Categories"></nav>
+<div class="row"><h2 id="heading">All tools</h2><span id="matches"></span></div>
+<div id="list"></div></section>
+<section hidden id="work">
+<div class="row"><button id="back">← All tools</button><button id="favorite"></button></div>
+<small id="group"></small><h1 id="name"></h1><p id="description"></p>
+<div class="row"><label for="input">Input</label><button id="example">Try example</button></div>
+<textarea id="input" rows="5" spellcheck="false" maxlength="8000" autocapitalize="off"></textarea>
+<div class="row"><button id="undo">Undo</button><button id="clear">Clear</button><span id="length"></span></div>
+<label for="output">Result</label><textarea id="output" readonly rows="5" placeholder="Your result will appear here"></textarea>
+<div class="row"><button id="copy" class="primary">Copy result</button><button id="share">Share</button><button id="reuse">Use as input</button></div>
+<p role="status" id="status"></p></section>
+<footer>Independent companion · Works outside Discord<br>Text stays on this device until you copy or share it.<br><a href="https://github.com/wazards123/Sunnycord/tree/main/mobile">Source</a> · <a href="LICENSE.txt">GPL-3.0</a></footer>
+<dialog id="instructions"><h2>Add Sunny Tools</h2><p><b>iPhone · Safari</b><br>Tap Share, then Add to Home Screen. Enable Open as Web App if shown.</p><p><b>Android · Chrome</b><br>Open the ⋮ menu, tap Add to Home screen, then Install or Create shortcut.</p><p id="offline">Open online once to prepare offline access.</p><form method="dialog"><button class="primary">Got it</button></form></dialog>
+</main></body></html>
