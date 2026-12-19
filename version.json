@@ -1,32 +1,32 @@
 {
-  "version": "1.0.7",
-  "hash": "b5bc06b",
-  "updatedAt": 1797634375787,
-  "date": "2026-12-18T22:52:55.787Z",
+  "version": "1.0.8",
+  "hash": "bca3c68",
+  "updatedAt": 1797641616488,
+  "date": "2026-12-19T00:53:36.488Z",
   "downloadUrl": "https://github.com/wazards123/Sunnycord/releases/latest",
   "bundle": "https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordFiles.tar.gz",
-  "installerSha256": "4e9f6adaa142da02afb108bb0df7bc90ed3748e5ffb4ac36d20c65e7aed73d2b",
-  "signature": "MEUCIQDv5xTF3Eru7+6lWw0nrV+MnpQ3+W9nV1CqUlTZk7bgHQIgfu9fRS/W9hHOarUnB6hCia0EUqwhtlLwU/s6u0wJLJ0=",
+  "installerSha256": "f09e1588de3d82f24189b60489dc4b35e1df6a0ed90d723c5266419de6bae7e6",
+  "signature": "MEUCIHLTdmDT+mNPPCj81WtS+GXDY/6RB3zcGETgbD0V7lohAiEAmRhLeN2MqK+NBtWi6+uaxJPXPhK/aMG/zfvByLhCN48=",
   "assets": [
     {
       "name": "patcher.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/patcher.js",
-      "sha256": "d4e9f4349287ad3eb67f61ce8bc2793dfcb4f17da6c5326935d2fabec3df6a45"
+      "sha256": "4436224a68f069e0e51e2e9b34e3f89901b5c51b340ab5dd7b682f6753d0dc4c"
     },
     {
       "name": "preload.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/preload.js",
-      "sha256": "a0ed5273f92b7077cefd91372871a881c94cadc27549e476bc3784d9d2931bd9"
+      "sha256": "ed2c5cbdbe01ccafb1c03b14389ff5a9fc367d3092b7817373642ddf458b524e"
     },
     {
       "name": "renderer.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/renderer.js",
-      "sha256": "ba4a74ad4cf0726a1991a8255652896bbaa09373f65063a5d5faa286d53458a5"
+      "sha256": "b800a8e82695abb4ad9124fa0f5d0ecf7017b782afd31bbb58d030d4f43fbf53"
     },
     {
       "name": "renderer.css",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/renderer.css",
-      "sha256": "f20bc01eeef1c7b3a0fc90c1aed3e8d3596db347ea796fc2ded6b46e79f4cf10"
+      "sha256": "acbefab49fe45f2c73b5c5bbddb00c865283fe8e0a1dbc876838e4eefd73e9ad"
     }
   ]
 }
