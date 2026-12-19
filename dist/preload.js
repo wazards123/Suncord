@@ -1,5 +1,5 @@
-// Sunnycord bca3c68
-// Version: 1.0.8
+// Sunnycord bec95a5
+// Version: 1.0.9
 // Standalone: true
 // Platform: Universal
 // Updater Disabled: false

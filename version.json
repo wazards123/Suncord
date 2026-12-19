@@ -1,27 +1,27 @@
 {
-  "version": "1.0.8",
-  "hash": "bca3c68",
-  "updatedAt": 1797641616488,
-  "date": "2026-12-19T00:53:36.488Z",
+  "version": "1.0.9",
+  "hash": "bec95a5",
+  "updatedAt": 1797643867557,
+  "date": "2026-12-19T01:31:07.557Z",
   "downloadUrl": "https://github.com/wazards123/Sunnycord/releases/latest",
   "bundle": "https://github.com/wazards123/Sunnycord/releases/latest/download/SunnycordFiles.tar.gz",
-  "installerSha256": "f09e1588de3d82f24189b60489dc4b35e1df6a0ed90d723c5266419de6bae7e6",
-  "signature": "MEUCIHLTdmDT+mNPPCj81WtS+GXDY/6RB3zcGETgbD0V7lohAiEAmRhLeN2MqK+NBtWi6+uaxJPXPhK/aMG/zfvByLhCN48=",
+  "installerSha256": "4f105afada25501e31d730d1280cf73317ad33590f41d8435f5d6182d709b376",
+  "signature": "MEUCIBwSabcPIG75krFng9RKCm6DAMSiV4Us2a5/lF5APaCzAiEA0PSbq1hZDA6WhGvwk/ehOex1RzkCJTVG9Q9KFQqFqbc=",
   "assets": [
     {
       "name": "patcher.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/patcher.js",
-      "sha256": "4436224a68f069e0e51e2e9b34e3f89901b5c51b340ab5dd7b682f6753d0dc4c"
+      "sha256": "b7485ca2f89690d55efd39dba32596d3940ecb1325f4fd6dc5ea3f30b8abd7a3"
     },
     {
       "name": "preload.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/preload.js",
-      "sha256": "ed2c5cbdbe01ccafb1c03b14389ff5a9fc367d3092b7817373642ddf458b524e"
+      "sha256": "f57e14dee77484995c37211826110fc89fb4900f8dff368a93687c123fd781e7"
     },
     {
       "name": "renderer.js",
       "url": "https://raw.githubusercontent.com/wazards123/Sunnycord/main/dist/renderer.js",
-      "sha256": "b800a8e82695abb4ad9124fa0f5d0ecf7017b782afd31bbb58d030d4f43fbf53"
+      "sha256": "9d192781d752d8178416545855442197dcf60e1268c77c5f9fe5afb1a6554be8"
     },
     {
       "name": "renderer.css",
