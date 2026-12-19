@@ -1,7 +1,7 @@
 {
   "name": "Sunnycord • Sunny Tools",
   "short_name": "Sunny Tools",
-  "start_url": "./",
+  "start_url": "./tools.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#17131e",
