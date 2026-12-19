@@ -1,4 +1,4 @@
-const version='sunny-tools-367a26b77a6a5003', files=["index.html","style.css","app.js","icon.png","app.webmanifest","LICENSE.txt"];
+const version='sunny-tools-ac08d5fa5721a4ee', files=["index.html","studio.html","studio.css","studio.js","style.css","app.js","icon.png","app.webmanifest","LICENSE.txt"];
 // Only serve the public application shell. Never store user input.
 const base = self.registration.scope;
 const urls = files.map(f => new URL(f,base).href);
